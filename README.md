@@ -89,7 +89,7 @@ Replace all placeholders with your actual credentials. Do not commit secrets or 
 Start the development deployment using Skaffold:
 
 ```bash
-skaffold dev
+skaffold dev --cleanup=false
 ```
 
 Skaffold will build and deploy the application according to the project's configuration.
