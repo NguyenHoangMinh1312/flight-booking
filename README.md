@@ -17,7 +17,7 @@ kind create cluster --name flight-booking --config infra/kind/kind-config.yaml
 Apply the NGINX Ingress Controller manifest for Kind:
 
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.12.0/deploy/static/provider/kind/deploy.yaml
+kubectl apply -f infra/k8s-dev/ingress-controller.yaml
 ```
 
 ### Step 3: Wait for the Ingress Controller to Be Ready
@@ -124,7 +124,7 @@ kubectl get nodes
 Apply the production Ingress Controller configuration:
 
 ```bash
-kubectl apply -f deploy.yaml
+kubectl apply -f infra/k8s-prod/ingress-controller.yaml
 ```
 
 Ensure that the controller is running and that a DigitalOcean Load Balancer has been provisioned successfully.
@@ -196,7 +196,7 @@ Apply the Kubernetes manifests for the application and its production configurat
 
 ```bash
 kubectl apply -f infra/k8s
-kubectl apply -f infra/k8s-prod
+kubectl apply -f infra/k8s-prod/ingress-srv.yaml
 ```
 
 Verify the deployment status:
