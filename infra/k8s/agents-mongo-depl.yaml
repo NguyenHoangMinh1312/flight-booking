@@ -1,9 +1,22 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: agents-mongo-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: agents-mongo-depl
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: agents-mongo
@@ -12,6 +25,8 @@ spec:
       labels:
         app: agents-mongo
     spec:
+      securityContext:
+        fsGroup: 1001
       containers:
         - name: agents-mongo
           image: bitnami/mongodb:latest
@@ -27,6 +42,9 @@ spec:
           ports:
             - containerPort: 27017
               name: mongodb
+          volumeMounts:
+            - name: mongo-storage
+              mountPath: /bitnami/mongodb
           resources:
             requests:
               cpu: "75m"
@@ -34,6 +52,10 @@ spec:
             limits:
               cpu: "300m"
               memory: "512Mi"
+      volumes:
+        - name: mongo-storage
+          persistentVolumeClaim:
+            claimName: agents-mongo-pvc
 ---
 apiVersion: v1
 kind: Service
