@@ -1,0 +1,832 @@
+\documentclass[../Main.tex]{subfiles}
+\begin{document}
+
+\section{Architecture design}
+\label{sec:4.1_architecture_design}
+\subsection{Software architecture selection}
+\label{subsec:4.1.1_architecture_selection}
+% Mục này có độ dài từ một đến ba trang. Sinh viên cần lựa chọn kiến trúc phần mềm cho ứng dụng của mình như: kiến trúc ba lớp MVC, MVP, SOA, Microservice, v.v. rồi giải thích sơ bộ về kiến trúc đó (không giải thích chi tiết/dài dòng).
+% Sử dụng kiến trúc phần mềm đã chọn ở trên, sinh viên mô tả kiến trúc cụ thể cho ứng dụng của mình. Gợi ý: sinh viên áp dụng lý thuyết chung vào hệ thống/sản phẩm của mình như thế nào, có thay đổi, bổ sung hoặc cải tiến gì không. Ví dụ, thành phần M trong kiến trúc lý thuyết MVC sẽ là những thành phần cụ thể nào (ví dụ: là interface I + class C1 + class C2, v.v.) trong kiến trúc phần mềm của sinh viên.
+
+To satisfy the modularity, scalability, and fault tolerance requirements established in Chapter \ref{chapter:Related_works}, this project adopts a hybrid architectural approach at two levels:
+\begin{enumerate}
+	\item \textbf{System-Level Architecture}: An \textbf{Event-Driven Microservices Architecture} divides the application into independent domain services that communicate asynchronously.
+	\item \textbf{Service-Level Architecture}: A customized \textbf{Layered MVC-Service Architecture} organizes the internal source code of each microservice to maintain clear separation of concerns.
+\end{enumerate}
+
+\subsubsection{Theoretical Overview of Selected Architectures}
+\textbf{Event-Driven Microservices Architecture} combines Microservices Architecture and Event-Driven Architecture \cite{newman2021building, fowler2017event}. It decomposes an application into independent services, each responsible for a specific business domain and its own database. Services communicate asynchronously through events published to a message broker, allowing interested services to update their states independently. This improves scalability, fault isolation, and service autonomy.
+
+\textbf{Layered MVC-Service Architecture} extends the traditional MVC and Three-Tier patterns for RESTful backend development \cite{fowler2006patterns}. The frontend is separated from the backend, which exposes JSON-based REST APIs. On the backend, the Controller handles incoming requests, the Service Layer encapsulates business logic and workflows, and the Model manages data and persistence. This separation improves modularity, maintainability, and code organization.
+
+\subsubsection{System-Level Application: Event-Driven Microservices}
+The flight booking platform applies this architecture by decomposing the system into seven independent backend services, deployed on Kubernetes and exposed through an NGINX Ingress Controller acting as the API Gateway. Each service follows the \textbf{Database-per-Service} pattern, maintaining its own MongoDB instance. Table \ref{tab:system_microservices_mapping} summarizes the mapping between architectural roles and project components.
+
+\begin{table}[H]
+	\centering
+	\begin{tabularx}{\textwidth}{|l|l|X|}
+		\hline
+		\textbf{Architectural Role}   & \textbf{Project Component} & \textbf{Concrete Responsibility and Storage}                                                                                                         \\ \hline
+		\textbf{API Gateway}          & \texttt{ingress-nginx}     & Routes external HTTP requests by URL path (\texttt{/api/users/*}, \texttt{/api/flights/*}, etc.) to internal Kubernetes \texttt{ClusterIP} services. \\ \hline
+		\textbf{Presentation (View)}  & \texttt{client}            & Next.js frontend application providing separate interfaces for Customers and Managers.                                                               \\ \hline
+		\textbf{Identity Service}     & \texttt{auth}              & Manages user registration, sign-in, OTP verification, and JWT issuance (\texttt{auth-mongo}).                                                        \\ \hline
+		\textbf{Catalog Service}      & \texttt{flights}           & Manages airport data, flight schedules, seat generation, and ticket availability (\texttt{flights-mongo}).                                           \\ \hline
+		\textbf{Reservation Service}  & \texttt{orders}            & Coordinates ticket reservations, 15-minute payment windows, and order cancellations (\texttt{orders-mongo}, \texttt{orders-redis}).                  \\ \hline
+		\textbf{Billing Service}      & \texttt{payments}          & Processes Stripe payment intents, webhook callbacks, and automated refunds (\texttt{payments-mongo}, \texttt{payments-redis}).                       \\ \hline
+		\textbf{Notification Service} & \texttt{emails}            & Purely event-driven consumer that delivers transactional emails via Resend (\texttt{emails-mongo}, \texttt{emails-redis}).                           \\ \hline
+		\textbf{AI Assistant Service} & \texttt{agents}            & Provides a conversational support assistant using the OpenAI Agents SDK to query flights and orders (\texttt{agents-mongo}).                         \\ \hline
+		\textbf{Shared Kernel}        & \texttt{common}            & Private NPM package (\texttt{@mint1312-flight-booking/common}) sharing middlewares, error classes, and NATS event contracts.                         \\ \hline
+	\end{tabularx}
+	\caption{Mapping of system-level architectural components in the flight booking project}
+	\label{tab:system_microservices_mapping}
+\end{table}
+
+\subsubsection{Service-Level Application: Customized Layered MVC-Service Pattern}
+Each backend microservice (\texttt{auth}, \texttt{flights}, \texttt{orders}, \texttt{payments}, \texttt{emails}, and \texttt{agents}) adopts an extended MVC pattern, organized into six code packages to support business logic, event processing, and background tasks:
+
+\begin{enumerate}
+	\item \textbf{View Component ($V$)}: Implemented by the standalone Next.js \texttt{client} application, which provides the user interface, while backend controllers return JSON responses with appropriate HTTP status codes.
+
+	\item \textbf{Routing and Middleware Layer (\texttt{routes/})}: Defines Express routes and applies shared middlewares for JWT authentication, authorization, and request validation.
+
+	\item \textbf{Controller Layer (\texttt{controllers/})}: Handles validated HTTP requests, invokes Service functions, and formats responses. Controllers remain thin, without database queries or business logic.
+
+	\item \textbf{Service Layer (\texttt{services/})}: Encapsulates business rules, transactional workflows, and external integrations. For example, \texttt{createOrder} validates ticket availability, creates an order and its Outbox event atomically, and schedules order expiration. Interfaces such as \texttt{IPaymentClient} and \texttt{IEmailService} decouple external providers from business logic.
+
+	\item \textbf{Model Layer (\texttt{models/})}: Defines TypeScript interfaces and Mongoose schemas for data persistence. It also enforces data consistency through Optimistic Concurrency Control (OCC), partial unique indexes to prevent double-booking, and Outbox models for reliable event publishing.
+
+	\item \textbf{Event and Worker Layer (\texttt{events/} and \texttt{workers/})}: Extends MVC to support asynchronous processing. Event publishers and listeners handle communication through NATS JetStream, while Redis-backed Bull workers process background tasks such as order expiration, refunds, and email delivery. Outbox workers ensure domain events are published asynchronously.
+\end{enumerate}
+
+\subsection{Overall design}
+\label{subsec:4.1.2_overall_design}
+% Sinh viên vẽ biểu đồ gói UML (UML package diagram), nêu rõ sự phụ thuộc giữa các gói (package). SV cần vẽ các gói sao cho chúng được phân theo các tầng rõ ràng, không được sắp đặt package lộn xộn trong hình vẽ. Sinh viên chú ý các quy tắc thiết kế (Các gói không phụ thuộc lẫn nhau, gói tầng dưới không phụ thuộc gói tầng trên, không phụ thuộc bỏ qua tầng, v.v.) và cần giải thích sơ lược về mục đích/nhiệm vụ của từng package. SV tham khảo ví dụ minh họa trong Hình \ref{fig:Fig1}
+
+Based on the architectural patterns selected in Section \ref{subsec:4.1.1_architecture_selection}, the system's source code is organized into modular packages for both the backend microservices and the frontend client. All package dependencies follow strict design rules: dependencies flow in a single direction from higher-level packages to lower-level packages, circular dependencies between packages are avoided, and lower-level packages never depend on upper-level packages.
+
+\subsubsection{Backend Package Structure}
+Figure \ref{fig:backend_package_diagram} illustrates the overall package organization across the backend system. The backend consists of six independent service packages (\texttt{auth}, \texttt{flights}, \texttt{orders}, \texttt{payments}, \texttt{emails}, and \texttt{agent}) and one shared library package (\texttt{common}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/backend_package_diagram.png}
+	\caption{Backend Package Diagram}
+	\label{fig:backend_package_diagram}
+\end{figure}
+
+At the system level, the six microservices remain decoupled by depending exclusively on the shared \texttt{common} NPM package. This package provides reusable middlewares for authentication, authorization, and validation; standardized HTTP errors; NATS JetStream clients and domain event contracts; and shared TypeScript types.
+
+Within each microservice, packages follow a layered architecture:
+
+\begin{itemize}
+	\item \textbf{HTTP Request Layer (\texttt{routes} $\rightarrow$ \texttt{controllers} $\rightarrow$ \texttt{services})}: Used by REST-facing services (\texttt{auth}, \texttt{flights}, \texttt{orders}, \texttt{payments}, and \texttt{agent}). Routes define endpoints, controllers handle requests, and services implement business logic.
+
+	\item \textbf{Business Logic and Background Processing (\texttt{services}, \texttt{workers}, and \texttt{events})}: Services implement domain logic, interact with models, and publish events. Workers process asynchronous Bull jobs, while event publishers and listeners handle NATS communication and synchronize local data. The \texttt{emails} service omits routes and controllers because it operates entirely through asynchronous events. The \texttt{agent} service additionally includes a \texttt{tools} package for AI assistant functions.
+
+	\item \textbf{Data and Utility Layer (\texttt{models} and \texttt{utils})}: Models define Mongoose schemas and database operations, while utilities provide reusable helper functions. Both remain independent of upper layers.
+\end{itemize}
+
+\subsubsection{Frontend Package Structure}
+
+Figure \ref{fig:frontend_package_diagram} illustrates the package structure of the Next.js frontend application (\texttt{client}), organized into four main sub-packages under the root \texttt{app} package: \texttt{pages}, \texttt{components}, \texttt{types}, and \texttt{utils}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.9\textwidth]{Figure/frontend_package_diagram.png}
+	\caption{Frontend Package Diagram}
+	\label{fig:frontend_package_diagram}
+\end{figure}
+
+The packages follow a layered dependency structure:
+
+\begin{itemize}
+	\item \textbf{Pages (\texttt{pages})}: Defines application routes and page views, divided into two role-based groups: \texttt{manager} for administrative functions (dashboard, flight management, order inspection, and staff authentication) and \texttt{(customer)} for customer-facing features (flight search, booking, payment, order history, user profiles, and authentication).
+
+	\item \textbf{UI Components (\texttt{components})}: Provides reusable interface elements, including forms, tables, modals, and navigation bars. It is divided into \texttt{manager} and \texttt{customer} packages to separate role-specific components.
+
+	\item \textbf{Types (\texttt{types})}: Defines shared TypeScript interfaces for API responses, domain models (flights, tickets, orders, and users), and component props.
+
+	\item \textbf{Utilities (\texttt{utils})}: Provides shared helper functions, API client wrappers, and data formatting utilities.
+\end{itemize}
+
+Regarding dependencies, \texttt{pages} depends on \texttt{components}, \texttt{types}, and \texttt{utils}, while these lower-level packages remain independent of \texttt{pages}, promoting reuse and preventing circular dependencies.
+
+\subsection{Detailed package design}
+\label{subsec:4.1.3_detailed_package_design}
+% Sinh viên thiết kế và lần lượt vẽ biểu đồ thiết kế cho từng package, hoặc một nhóm các package liên quan để giải quyết một vấn đề gì đó. Khi vẽ thiết kế gói, sinh viên chỉ cần đưa tên lớp, không cần chỉ ra các thành viên phương thức và thuộc tính. SV tham khảo ví dụ minh họa trong Hình \ref{fig:Fig2}.
+
+% Sinh viên cần vẽ rõ ràng quan hệ giữa các lớp trong biểu đồ. Các quan hệ bao gồm: phụ thuộc (dependency), kết hợp (association), kết tập (aggregation), hợp thành (composition), kế thừa (inheritance), và thực thi (implementation). Các quan hệ này đều đã được minh họa trong \ref{fig:Fig2}.
+
+% Sau khi vẽ hình minh họa, sinh viên cần giải thích ngắn gọn về thiết kế của mình.
+
+\subsubsection{\texttt{agents} Service}
+Figure \ref{fig:agents_class_design} depicts the detailed package design of the \texttt{agents} service, which provides the AI-powered conversational assistant.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/agents_class_design.png}
+	\caption{\texttt{agents} service detailed package design}
+	\label{fig:agents_class_design}
+\end{figure}
+
+The \texttt{start} module initializes NATS, registers HTTP routes, and starts event listeners. Requests pass through \texttt{routes}, \texttt{controllers}, and \texttt{services}, where \texttt{chatService} invokes \texttt{FlightBookingAgent} and manages conversation history using \texttt{sliceChatHistory}. The agent uses \texttt{searchFlightTool} and \texttt{searchOrderTool} to retrieve flight and order data. The \texttt{models} package defines a one-to-many composition between \texttt{User} and \texttt{ChatSession}, while \texttt{UserCreatedListener} extends the common NATS listener and aggregates \texttt{NatsWrapper} to synchronize user records.
+
+\subsubsection{\texttt{auth} Service}
+Figure \ref{fig:auth_class_design} illustrates the internal structure of the \texttt{auth} service responsible for user identity, OTP verification, and session management.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/auth_class_design.png}
+	\caption{\texttt{auth} service detailed package design}
+	\label{fig:auth_class_design}
+\end{figure}
+
+Authentication and profile requests pass through \texttt{routes}, \texttt{controllers}, and business \texttt{services}, with shared middleware handling validation and \texttt{utils::Password} managing credential hashing. The \texttt{models} package defines a one-to-zero-or-one composition between \texttt{User} and \texttt{Otp}, alongside an \texttt{Outbox} model for reliable event persistence. The outbox publisher worker dispatches domain events through \texttt{UserCreatedPublisher} and \texttt{UserOtpRequestPublisher}, which extend the common NATS publisher and use event contracts from \texttt{common::events::auth}.
+
+\subsubsection{\texttt{common} Shared Package}
+Figure \ref{fig:common_class_design} shows the detailed design of the shared \texttt{common} library imported by all backend microservices.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/common_class_design.png}
+	\caption{\texttt{common} detailed package design}
+	\label{fig:common_class_design}
+\end{figure}
+
+The shared \texttt{common} library is organized into four sub-packages: \texttt{events}, \texttt{types}, \texttt{middlewares}, and \texttt{errors}. The \texttt{events::nats} package provides abstract \texttt{Listener} and \texttt{Publisher} classes based on the \texttt{Event} type and \texttt{Subjects} enum, with domain-specific events organized into \texttt{auth}, \texttt{orders}, \texttt{flights}, and \texttt{payments}. The \texttt{types} package defines shared status and refund enumerations. The \texttt{middlewares} package provides reusable Express middleware for request validation, authentication, authorization, and error handling, relying on the \texttt{errors} hierarchy, where \texttt{CustomError} extends the native \texttt{Error} class and serves as the base for six HTTP error classes.
+
+\subsubsection{\texttt{emails} Service}
+Figure \ref{fig:emails_class_design} presents the detailed design of the \texttt{emails} notification service.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/emails_class_design.png}
+	\caption{\texttt{emails} detailed package design}
+	\label{fig:emails_class_design}
+\end{figure}
+
+As an event-driven service, \texttt{emails} omits \texttt{routes} and \texttt{controllers}. The \texttt{start} module initializes NATS, registers four event listeners, and starts \texttt{EmailSendWorker}. These listeners extend the common NATS listener, aggregate \texttt{NatsWrapper}, synchronize recipient data in \texttt{models::User}, and enqueue email delivery jobs. To decouple email processing from external providers, \texttt{EmailSendWorker} depends on the \texttt{IEmailService} interface, implemented by \texttt{ResendEmailService}.
+
+\subsubsection{\texttt{flights} Service}
+Figure \ref{fig:flights_class_design} illustrates the detailed package design of the \texttt{flights} catalog service.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/flights_class_design.png}
+	\caption{\texttt{flights} detailed package design}
+	\label{fig:flights_class_design}
+\end{figure}
+
+The \texttt{start} module initializes NATS, the outbox publisher worker, event listeners, and seven REST routers. Requests flow through \texttt{routes}, \texttt{controllers}, and \texttt{services} to manipulate domain entities in \texttt{models}. A \texttt{Flight} is associated with two \texttt{Airport} entities and composes one or more \texttt{Ticket} entities, alongside an \texttt{Outbox} model. Asynchronous synchronization is handled by \texttt{OrderCreatedListener} and \texttt{OrderCanceledListener}, which update seat availability, while three ticket publishers handle ticket events. All publishers and listeners extend the common NATS event classes, with \texttt{OutboxPublisherWorker} ensuring reliable event dispatch.
+
+\subsubsection{\texttt{orders} Service}
+Figure \ref{fig:orders_class_design} details the package design of the \texttt{orders} reservation service, which coordinates ticket holds, order lifecycles, and payment windows.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/orders_class_design.png}
+	\caption{\texttt{orders} detailed package design}
+	\label{fig:orders_class_design}
+\end{figure}
+
+Order requests pass through \texttt{routes}, \texttt{controllers}, and four business services for creating, viewing, searching, and canceling orders. The \texttt{models} package defines a composition relationship between \texttt{Order} and replicated \texttt{Ticket} data, alongside an \texttt{Outbox} collection. The \texttt{createOrderService} schedules expiration tasks through \texttt{OrderExpirationWorker} to enforce the 15-minute reservation window, while \texttt{OutboxPublisherWorker} reliably dispatches five domain publishers. Six NATS listeners consume ticket, payment, and refund events to synchronize local state and trigger subsequent order state transitions.
+
+\subsubsection{\texttt{payments} Service}
+Figure \ref{fig:payments_class_design} shows the detailed package design of the \texttt{payments} billing service, handling Stripe payment intents, webhooks, and refunds.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/payments_class_design.png}
+	\caption{\texttt{payments} detailed package design}
+	\label{fig:payments_class_design}
+\end{figure}
+
+Payment requests flow through \texttt{routes}, \texttt{controllers}, and \texttt{services} for payment creation, confirmation, webhook processing, and order lookup. The \texttt{payment-clients} package defines the \texttt{IPaymentClient} interface, implemented by \texttt{StripeClient}, which is used by \texttt{createPaymentService} and \texttt{RefundWorker} to decouple provider integration from business logic. The \texttt{models} package defines an association between \texttt{Payment} and replicated \texttt{Order} data, alongside an \texttt{Outbox} model. Five order lifecycle listeners synchronize order snapshots and trigger refunds when required, while \texttt{OutboxPublisherWorker} and \texttt{RefundWorker} publish payment and refund outcomes through three domain publishers.
+
+\section{Detailed design}
+\label{sec:4.2_detailed_design}
+\subsection{User interface design}
+\label{subsec:4.2.1_ui_design}
+% Phần này có độ dài từ hai đến ba trang. Sinh viên đặc tả thông tin về màn hình mà ứng dụng của mình hướng tới, bao gồm độ phân giải màn hình, kích thước màn hình, số lượng màu sắc hỗ trợ, v.v. Tiếp đến, sinh viên đưa ra các thống nhất/chuẩn hóa của mình khi thiết kế giao diện như thiết kế nút, điều khiển, vị trí hiển thị thông điệp phản hồi, phối màu, v.v. Sau cùng sinh viên đưa ra một số hình ảnh minh họa thiết kế giao diện cho các chức năng quan trọng nhất. Lưu ý, sinh viên không nhầm lẫn giao diện thiết kế với giao diện của sản phẩm sau cùng.
+
+\subsubsection{Target Display Specifications}
+The frontend is a responsive web application built with Next.js and Tailwind CSS, designed for desktop browsers first while remaining usable on tablets and mobile devices. Table \ref{tab:ui_screen_specs} summarizes the target display specifications.
+
+\begin{table}[H]
+	\centering
+	\begin{tabularx}{\textwidth}{|l|X|}
+		\hline
+		\textbf{Specification} & \textbf{Target Value}                                                                                       \\ \hline
+		Platform               & Modern web browsers (Chrome, Firefox, Edge, Safari)                                                         \\ \hline
+		Primary Resolution     & Desktop and laptop screens: 1920$\times$1080 and 1366$\times$768 (content centered with a 1280px max width) \\ \hline
+		Responsive Support     & Adapts to tablet ($\ge 768$px) and mobile ($\ge 375$px) screens using flexible grids                        \\ \hline
+		Color Depth            & 24-bit True Color (sRGB, 16.7 million colors)                                                               \\ \hline
+	\end{tabularx}
+	\caption{Target display specifications for the web interface}
+	\label{tab:ui_screen_specs}
+\end{table}
+
+\subsubsection{UI Design Standards and Conventions}
+The following design conventions ensure consistency and usability across customer and manager interfaces:
+
+\begin{itemize}
+	\item \textbf{Layout and Navigation}: All pages share a fixed-height navigation bar with the logo on the left and account actions on the right. Customer and manager views use consistent card-based layouts with separate navigation menus. A floating AI chat button is available to signed-in customers.
+
+	\item \textbf{Color Scheme}: The interface uses a \texttt{slate-50} background, white cards, and \texttt{slate-900} text. \texttt{sky-600} serves as the primary brand and action color, while green, amber, and red indicate success, pending states, and errors or destructive actions, respectively. Seat classes use amber, orange, and sky blue for First, Business, and Economy Class.
+
+	\item \textbf{Buttons and Form Controls}: Rounded buttons follow a visual hierarchy: solid sky blue for primary actions, gray or outlined for secondary actions, and red for destructive actions. Form fields include labels, icons, validation messages, and loading or disabled states to prevent duplicate submissions.
+
+	\item \textbf{Feedback Messages}: Toast notifications appear in the top-right corner to report action results. Time-sensitive states, such as seat reservation countdowns and payment confirmation, are communicated through status badges and alert banners at the top of the page.
+\end{itemize}
+
+\subsubsection{Key Interface Designs}
+The figures below outline the planned interface layouts for the core workflows of the system.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Figure/mockup_customer_home.png}
+	\caption{Mockup design for customer flight search and flight listing}
+	\label{fig:mockup_customer_home}
+\end{figure}
+
+The home page places a multi-filter search bar (departure airport, arrival airport, date, flight number, and max price) above a paginated list of flight cards. Each card shows the route, schedule, available seats, and starting price.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Figure/mockup_seat_selection.png}
+	\caption{Mockup design for flight details and interactive seat selection}
+	\label{fig:mockup_seat_selection}
+\end{figure}
+
+The Flight Details page displays the full flight details alongside an interactive cabin seat map grouped by class (First, Business, Economy). Clicking an available seat highlights it, shows the ticket price, and enables the booking button in the footer.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Figure/mockup_order_payment.png}
+	\caption{Mockup design for reservation review, countdown timer, and Stripe checkout}
+	\label{fig:mockup_order_payment}
+\end{figure}
+
+The Order Review page shows a top status banner with a live 15-minute countdown timer, followed by flight and ticket summary cards and an embedded Stripe payment form.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Figure/mockup_manager_flights.png}
+	\caption{Mockup design for manager flight management and creation}
+	\label{fig:mockup_manager_flights}
+\end{figure}
+
+The Manager Home page provides staff with a dedicated dashboard to search flights, inspect seat occupancy, create or update flights using structured form cards, and review or cancel customer orders.
+
+\subsection{Layer design}
+\label{subsec:4.2.2_layer_design}
+% Để minh họa thiết kế lớp, sinh viên thiết kế luồng truyền thông điệp giữa các đối tượng tham gia cho 2 đến 3 use case quan trọng nào đó bằng biểu đồ trình tự (hoặc biểu đồ giao tiếp).
+To illustrate cross-service collaboration and asynchronous event flows, this section presents sequence diagrams for four core use cases: placing an order, paying for an order, creating a flight, and canceling a flight. Across all workflows, state changes are persisted atomically with Outbox records before being published through NATS JetStream to guarantee reliable delivery.
+
+\subsubsection{Place Order}
+Figure \ref{fig:place_order_sd} illustrates the ticket reservation and automatic expiration workflow.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/place_order_sd.png}
+	\caption{Sequence diagram for place order use case.}
+	\label{fig:place_order_sd}
+\end{figure}
+
+When a customer sends \texttt{POST /api/orders/\{ticketId\}}, the \texttt{orders} service validates the request, persists the order with \texttt{status = Created} and a 15-minute expiration timestamp, records an \texttt{order:created} Outbox event, schedules a 15-minute delayed expiration job in Redis, and responds with \texttt{201 Created}. Asynchronously via NATS JetStream, the \texttt{flights} service consumes \texttt{order:created}, locks the seat by assigning \texttt{ticket.orderId}, and emits \texttt{ticket:updated} so \texttt{orders} synchronizes its local ticket copy. If the order remains unpaid after 15 minutes, Redis triggers expiration; \texttt{orders} marks the order as \texttt{canceled} and publishes \texttt{order:canceled}, prompting \texttt{flights} to release the ticket (\texttt{orderId = undefined}) and emit \texttt{ticket:updated}, \texttt{payments} to update its order snapshot, and \texttt{emails} to send a cancellation notice.
+
+\subsubsection{Pay Order}
+Figure \ref{fig:pay_order_sd} shows the Stripe payment confirmation and order completion flow.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/pay_order_sd.png}
+	\caption{Sequence diagram for pay order use case.}
+	\label{fig:pay_order_sd}
+\end{figure}
+
+The customer initiates payment via \texttt{POST /api/payments}, prompting the \texttt{payments} service to validate the request, create a Stripe \texttt{PaymentIntent}, and return a \texttt{clientSecret}. After the customer confirms card payment directly with Stripe, Stripe invokes the \texttt{POST /api/payments/stripe-webhook} endpoint. The \texttt{payments} service validates the payload and order, persists the payment record, writes a \texttt{payment:created} event to its Outbox, and replies \texttt{200 OK}. Once published through NATS JetStream, the \texttt{orders} service consumes \texttt{payment:created}, updates the order to \texttt{complete}, and publishes \texttt{order:complete}, which updates the order snapshot in \texttt{payments} and triggers a confirmation email from \texttt{emails}.
+
+\subsubsection{Create Flight}
+Figure \ref{fig:create_flight_sd} depicts flight creation and ticket inventory replication.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/create_flight_sd.png}
+	\caption{Sequence diagram for create flight use case.}
+	\label{fig:create_flight_sd}
+\end{figure}
+
+A manager submits flight details (\texttt{flightNumber}, \texttt{route}, \texttt{schedule}, \texttt{rows}, and \texttt{classConfig}) via \texttt{POST /api/flights}. The \texttt{flights} service validates the input, saves the flight along with its generated tickets, stores \texttt{ticket:created} events in its Outbox, and returns \texttt{201 Created}. In the background, \texttt{flights} publishes a \texttt{ticket:created} event to NATS JetStream for each generated ticket, and the \texttt{orders} service validates, saves, and acknowledges every ticket to keep its local reservation catalog synchronized.
+
+\subsubsection{Cancel Flight}
+Figure \ref{fig:cancel_flight_sd} illustrates flight cancellation, cascading order cancellation, and automated Stripe refunds.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/cancel_flight_sd.png}
+	\caption{Sequence diagram for cancel flight use case.}
+	\label{fig:cancel_flight_sd}
+\end{figure}
+
+When a manager invokes \texttt{DELETE /api/flights/\{flightId\}}, the \texttt{flights} service marks the flight and all associated tickets as \texttt{canceled}, records \texttt{ticket:canceled} Outbox events, and returns \texttt{200 OK}. As each \texttt{ticket:canceled} event is delivered via NATS JetStream, the \texttt{orders} service marks its local ticket as \texttt{canceled} and handles any linked order based on its status:
+\begin{itemize}
+	\item \textbf{Unpaid orders (\texttt{created})}: \texttt{orders} marks the order \texttt{canceled} and publishes \texttt{order:canceled}, causing \texttt{flights} to release the ticket and emit \texttt{ticket:updated}, \texttt{payments} to sync its order record, and \texttt{emails} to notify the customer.
+	\item \textbf{Paid orders (\texttt{complete} or \texttt{refund-failed})}: \texttt{orders} sets the status to \texttt{awaiting-refund} and publishes \texttt{order:awaiting-refund}. The \texttt{payments} service enqueues a refund job to call Stripe. If the refund succeeds, \texttt{payments} emits \texttt{payment:refund-complete}, prompting \texttt{orders} to cancel the order and publish \texttt{order:canceled} for ticket release and customer email notification. If the refund fails, \texttt{payments} emits \texttt{payment:refund-failed}, and \texttt{orders} marks the order as \texttt{refund-failed} and emits \texttt{order:refund-failed} to synchronize \texttt{payments}.
+\end{itemize}
+
+\subsection{Database design}
+% Phần này có độ dài từ hai đến bốn trang. Sinh viên thiết kế, vẽ và giải thích biểu đồ thực thể liên kết (E-R diagram). Từ đó, sinh viên thiết kế cơ sở dữ liệu tùy theo hệ quản trị cơ sở dữ liệu mà mình sử dụng (SQL, NoSQL, Firebase, v.v.)
+Following the database-per-service pattern, each microservice owns an isolated MongoDB database. Cross-service data dependencies are decoupled through local read replicas synchronized via NATS JetStream events, while services that publish domain events maintain a standalone \texttt{outboxes} collection to support the Transactional Outbox pattern.
+
+\subsubsection{Agents Service Database}
+Figure \ref{fig:agents_erd} illustrates the database schema of the \texttt{agents} service. It stores a local \texttt{users} replica synchronized from the \texttt{auth} service via \texttt{user:created} events and a \texttt{chatsessions} collection where each user can own zero or more AI conversation sessions. Each session maintains an indexed \texttt{user} reference, an array of serialized conversation turns (\texttt{history}), and creation/update timestamps.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.5\textwidth]{Figure/agents_erd.png}
+	\caption{ERD Diagram for \texttt{agents} service.}
+	\label{fig:agents_erd}
+\end{figure}
+
+\subsubsection{Auth Service Database}
+Figure \ref{fig:auth_erd} shows the schema of the \texttt{auth} service. The \texttt{users} collection stores account credentials (hashed passwords), user roles (\texttt{manager} or \texttt{customer}), and verification flags. The \texttt{otps} collection is logically linked to \texttt{users} via \texttt{email} and uses a MongoDB TTL index on \texttt{expiresAt} to automatically purge expired verification codes while tracking retry \texttt{attempts} and resend cooldowns (\texttt{lastSentAt}). The \texttt{outboxes} collection stores \texttt{user:created} and \texttt{user:otp-requested} events atomically with account mutations.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.6\textwidth]{Figure/auth_erd.png}
+	\caption{ERD Diagram for \texttt{auth} service.}
+	\label{fig:auth_erd}
+\end{figure}
+
+\subsubsection{Emails Service Database}
+Figure \ref{fig:emails_erd} presents the lightweight schema of the \texttt{emails} service, which contains only a \texttt{users} replica populated by \texttt{user:created} events. Storing the mapping between user IDs and email addresses locally enables the service to dispatch OTP and order notification emails without synchronous queries to the \texttt{auth} service.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.3\textwidth]{Figure/emails_erd.png}
+	\caption{ERD Diagram for \texttt{emails} service.}
+	\label{fig:emails_erd}
+\end{figure}
+
+\subsubsection{Flights Service Database}
+Figure \ref{fig:flights_erd} depicts the schema of the \texttt{flights} service. The \texttt{airports} collection enforces a unique IATA \texttt{code} referenced by both the \texttt{departure} and \texttt{arrival} routes of each document in \texttt{flights}. Each flight embeds a \texttt{classConfig} array defining cabin tiers (\texttt{first}, \texttt{business}, \texttt{economy}), row ranges, seat columns, and pricing, and owns one or more generated \texttt{tickets}. Each ticket tracks seat coordinates, status, an optional cross-service \texttt{orderId}, and an optimistic concurrency \texttt{version} field. Domain events (\texttt{ticket:created}, \texttt{ticket:updated}, \texttt{ticket:canceled}) are persisted in \texttt{outboxes}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/flights_erd.png}
+	\caption{ERD Diagram for \texttt{flights} service.}
+	\label{fig:flights_erd}
+\end{figure}
+
+\subsubsection{Orders Service Database}
+Figure \ref{fig:orders_erd} illustrates the schema of the \texttt{orders} service. A local \texttt{tickets} replica mirrors ticket metadata and concurrency versions from \texttt{flights}. The \texttt{orders} collection references \texttt{tickets} in a one-to-many relationship for historical bookings while enforcing a partial unique index on \texttt{ticket} so that at most one active (non-\texttt{canceled}) order can reserve a ticket at any time. Orders also track \texttt{userId}, lifecycle \texttt{status}, \texttt{expiresAt}, optional \texttt{refundReason}, optimistic concurrency \texttt{version}, and timestamps, with order lifecycle events recorded in \texttt{outboxes}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/orders_erd.png}
+	\caption{ERD Diagram for \texttt{orders} service.}
+	\label{fig:orders_erd}
+\end{figure}
+
+\subsubsection{Payments Service Database}
+Figure \ref{fig:payments_erd} shows the schema of the \texttt{payments} service. The \texttt{orders} collection maintains a synchronized replica of order IDs, user IDs, prices, statuses, and versions from the \texttt{orders} service. Each order is associated with zero or one record in \texttt{payments}, which stores the payment \texttt{provider} (\texttt{Stripe}), external \texttt{transactionId}, and concurrency \texttt{version}. Payment and refund outcomes (\texttt{payment:created}, \texttt{payment:refund-complete}, \texttt{payment:refund-failed}) are persisted in \texttt{outboxes} for reliable publication.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/payments_erd.png}
+	\caption{ERD Diagram for \texttt{payments} service.}
+	\label{fig:payments_erd}
+\end{figure}
+
+\section{Application Building}
+\subsection{Libraries and Tools}
+% Sinh viên liệt kê các công cụ, ngôn ngữ lập trình, API, thư viện, IDE, công cụ kiểm thử, v.v. mà mình sử dụng để phát triển ứng dụng. Mỗi công cụ phải được chỉ rõ phiên bản sử dụng. SV nên kẻ bảng mô tả tương tự như Bảng \ref{table:my_label}. Nếu có nhiều nội dung trình bày, sinh viên cần xoay ngang bảng.
+The flight booking platform is built on a TypeScript-based full-stack architecture running on Node.js, combining Express microservices on the backend, Next.js on the frontend, MongoDB and Redis for persistence and queuing, NATS JetStream for event streaming, and Kubernetes for orchestration. Tables \ref{tab:app_libraries} and \ref{tab:infra_testing_tools} summarize the programming languages, frameworks, libraries, external APIs, testing frameworks, and infrastructure tools used in the project along with their respective versions.
+
+\begin{table}[!htbp]
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|l|X|}
+		\hline
+		\textbf{Purpose}          & \textbf{Library / Tool (Version)}                                                 \\ \hline
+		Runtime Environment       & Node.js 22 (\texttt{node:22-alpine})                                              \\ \hline
+		Programming Language      & TypeScript 6.0.2 (backend), 5.x (client), 7.0.2 (common)                          \\ \hline
+		TypeScript Runner         & \texttt{tsx} 4.23.15                                                              \\ \hline
+		Backend Web Framework     & Express 5.2.1                                                                     \\ \hline
+		MongoDB ODM               & Mongoose 9.0.1 (\texttt{mongodb} 7.5.0)                                           \\ \hline
+		Request Validation        & \texttt{express-validator} 7.3.2, Zod 4.6.5                                       \\ \hline
+		Authentication \& Session & \texttt{jsonwebtoken} 9.0.3, \texttt{cookie-session} 2.1.1                        \\ \hline
+		Background Job Queue      & Bull 4.16.5                                                                       \\ \hline
+		NATS Client Library       & \texttt{nats} 2.29.3                                                              \\ \hline
+		Shared Internal Package   & \texttt{@mint1312-flight-booking/common} 1.0.37                                   \\ \hline
+		Frontend Framework        & Next.js 16.3.5, React 19.2.8                                                      \\ \hline
+		UI Styling                & Tailwind CSS 4.x                                                                  \\ \hline
+		Frontend Payment UI       & \texttt{@stripe/stripe-js} 9.17.0, \texttt{@stripe/react-stripe-js} 6.11.0        \\ \hline
+		UI Utilities              & \texttt{react-icons} 5.7.0, \texttt{react-markdown} 10.1.0, \texttt{sonner} 2.0.8 \\ \hline
+	\end{tabularx}
+	\caption{Programming languages, frameworks, and application libraries used in the project.}
+	\label{tab:app_libraries}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|l|X|}
+		\hline
+		\textbf{Purpose}            & \textbf{Library / Tool (Version)}                           \\ \hline
+		NoSQL Database              & MongoDB (\texttt{bitnami/mongodb})                          \\ \hline
+		In-Memory Queue Store       & Redis 7.4 (\texttt{redis:7.4-alpine})                       \\ \hline
+		Event Streaming Broker      & NATS Server 2.10 with JetStream (\texttt{nats:2.10-alpine}) \\ \hline
+		Payment Gateway API         & Stripe Node SDK 22.7.0-beta.1                               \\ \hline
+		Transactional Email API     & Resend SDK 6.35.0                                           \\ \hline
+		AI Agent Framework          & OpenAI Agents SDK (\texttt{@openai/agents} 0.20.0)          \\ \hline
+		Unit \& Integration Testing & Jest 30.5.1, \texttt{ts-jest} 29.4.12, Supertest 7.2.2      \\ \hline
+		In-Memory Test Database     & \texttt{mongodb-memory-server} 11.2.0                       \\ \hline
+		Code Linting                & ESLint 9.x (\texttt{eslint-config-next} 16.3.5)             \\ \hline
+		Containerization            & Docker                                                      \\ \hline
+		Container Orchestration     & Kubernetes, Ingress-NGINX Controller v1.15.1                \\ \hline
+		Local K8s Development       & Skaffold (\texttt{skaffold/v4beta14})                       \\ \hline
+		CI/CD Automation            & GitHub Actions                                              \\ \hline
+	\end{tabularx}
+	\caption{Databases, external APIs, testing frameworks, and infrastructure tools used in the project.}
+	\label{tab:infra_testing_tools}
+\end{table}
+
+\subsection{Achievement}
+% Sinh viên trước tiên mô tả kết quả đạt được của mình là gì, ví dụ như các sản phẩm được đóng gói là gì, bao gồm những thành phần nào, ý nghĩa, vai trò?
+
+% Sinh viên cần thống kê các thông tin về ứng dụng của mình như: số dòng code, số lớp, số gói, dung lượng toàn bộ mã nguồn, dung lượng của từng sản phẩm đóng gói, v.v. Tương tự như phần liệt kê về công cụ sử dụng, sinh viên cũng nên dùng bảng để mô tả phần thông tin thống kê này.
+
+The implementation produced a containerized, cloud-native flight booking platform comprising four deliverable groups:
+\begin{enumerate}
+	\item \textbf{Six Backend Microservices (\texttt{auth}, \texttt{flights}, \texttt{orders}, \texttt{payments}, \texttt{emails}, and \texttt{agents})}: Independently deployable Node.js/TypeScript containers, each owning a MongoDB database and communicating through NATS JetStream and the Transactional Outbox pattern.
+
+	\item \textbf{Frontend Application (\texttt{client})}: A responsive Next.js interface supporting customer flight booking, seat selection, payments, order tracking, and AI assistance, alongside manager flight and order management.
+
+	\item \textbf{Shared NPM Library (\texttt{@mint1312-flight-booking/common})}: A versioned TypeScript package (\texttt{v1.0.37}) providing shared middlewares, HTTP errors, NATS abstractions, and domain event contracts.
+
+	\item \textbf{Kubernetes Infrastructure (\texttt{infra})}: Declarative manifests for local Kind/Skaffold development and DigitalOcean Kubernetes (DOKS) deployment, covering application services, MongoDB, Redis, NATS JetStream, and Ingress-NGINX.
+\end{enumerate}
+
+Table \ref{tab:microservice_descriptions} details the functional role, architectural components, API and event footprint, and persistence infrastructure of each microservice and system deliverable, while Table \ref{tab:codebase_metrics} summarizes the quantitative codebase statistics across the entire repository.
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|p{2cm}|p{2.3cm}|X|p{4.6cm}|}
+		\hline
+		\textbf{Component}                                                                                                                    & \textbf{Role}                          & \textbf{Responsibilities} & \textbf{Interfaces \& Data Stores} \\ \hline
+
+		\texttt{auth}                                                                                                                         & Identity \& Access Service             &
+		Handles authentication, OTP email verification, password hashing, JWT sessions, and user profiles.                                    &
+		7 REST routes, 3 models, 2 NATS publishers, 1 Outbox worker; MongoDB.                                                                                                                                                                           \\ \hline
+
+		\texttt{flights}                                                                                                                      & Flight Catalog \& Inventory Service    &
+		Manages airports, flight schedules, cabin configurations, ticket generation, flight search, cancellation, and OCC-based seat locking. &
+		7 REST routes, 4 models, 2 listeners, 3 publishers, 1 Outbox worker; MongoDB.                                                                                                                                                                   \\ \hline
+
+		\texttt{orders}                                                                                                                       & Reservation \& Order Lifecycle Service &
+		Manages seat reservations, prevents double-booking, schedules payment expiration, and coordinates order and refund lifecycles.        &
+		5 REST routes, 3 models, 6 listeners, 5 publishers, 2 workers; MongoDB, Redis.                                                                                                                                                                  \\ \hline
+
+		\texttt{payments}                                                                                                                     & Billing \& Refund Service              &
+		Integrates Stripe payments and webhooks, records transactions, and processes automated refunds through background queues.             &
+		4 REST routes, 3 models, 5 listeners, 3 publishers, 2 workers; MongoDB, Redis.                                                                                                                                                                  \\ \hline
+
+		\texttt{emails}                                                                                                                       & Asynchronous Notification Service      &
+		Synchronizes user contact information and sends transactional emails via Resend using a Redis-backed queue.                           &
+		0 REST routes, 1 model, 4 listeners, 1 Bull worker; MongoDB, Redis.                                                                                                                                                                             \\ \hline
+
+		\texttt{agents}                                                                                                                       & AI Conversational Assistant Service    &
+		Provides a context-aware chatbot with multi-turn history and tools for querying flight availability and order status.                 &
+		2 REST routes, 2 models, 1 listener, 2 AI tools; MongoDB.                                                                                                                                                                                       \\ \hline
+
+		\texttt{common}                                                                                                                       & Shared Kernel Library                  &
+		Provides shared authentication, validation, error handling, NATS abstractions, and domain event contracts.                            &
+		4 sub-packages; version \texttt{v1.0.37} (\textasciitilde39 KB).                                                                                                                                                                                \\ \hline
+
+		\texttt{client}                                                                                                                       & Web Presentation Application           &
+		Provides customer and manager interfaces, seat maps, payment checkout, countdown timers, and an AI chat widget.                       &
+		15 page routes, 46 UI components, 7 type definitions, 5 utility modules.                                                                                                                                                                        \\ \hline
+
+		\texttt{infra}                                                                                                                        & Orchestration \& Deployment            &
+		Defines Kubernetes resources, databases, message broker, and Ingress configurations for local and cloud environments.                 &
+		19 core manifests, dev/prod Ingress overlays, Skaffold pipeline.                                                                                                                                                                                \\ \hline
+	\end{tabularx}
+	\caption{Roles, responsibilities, and technical specifications of system components.}
+	\label{tab:microservice_descriptions}
+\end{table}
+
+\begin{table}[h]
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|X|l|l|l|l|l|}
+		\hline
+		\textbf{Component} & \textbf{Pkgs} & \textbf{Src Files} & \textbf{Test Files} & \textbf{LOC}    & \textbf{Source Size} \\ \hline
+		\texttt{auth}      & 8             & 27                 & 8                   & 1,618           & 43.5 KB              \\ \hline
+		\texttt{flights}   & 8             & 34                 & 10                  & 2,913           & 76.8 KB              \\ \hline
+		\texttt{orders}    & 7             & 36                 & 12                  & 3,014           & 84.8 KB              \\ \hline
+		\texttt{payments}  & 7             & 32                 & 10                  & 2,233           & 64.6 KB              \\ \hline
+		\texttt{emails}    & 5             & 13                 & 5                   & 653             & 19.7 KB              \\ \hline
+		\texttt{agents}    & 8             & 18                 & 0                   & 695             & 23.1 KB              \\ \hline
+		\texttt{common}    & 4             & 34                 & 0                   & 555             & 16.0 KB              \\ \hline
+		\texttt{client}    & 4             & 78                 & 0                   & 8,965           & 460.4 KB             \\ \hline
+		\texttt{infra}     & 4             & 20                 & 0                   & 957             & 21.6 KB              \\ \hline
+		\textbf{Total}     & \textbf{55}   & \textbf{292}       & \textbf{45}         & \textbf{21,603} & \textbf{810.5 KB}    \\ \hline
+	\end{tabularx}
+	\caption{Codebase statistics by microservice and project deliverables.}
+	\label{tab:codebase_metrics}
+\end{table}
+
+Across the entire repository, the project comprises 55 internal packages and 337 source and test files totaling 21,603 lines of code (810.5 KB of raw source code). The six backend microservices and shared library account for 6,511 lines of production TypeScript code and 5,170 lines of automated Jest and Supertest integration test code (an almost 1:1 test-to-code ratio across the core transactional services \texttt{auth}, \texttt{flights}, \texttt{orders}, \texttt{payments}, and \texttt{emails}), while the Next.js frontend accounts for 8,965 lines of TypeScript/React code and the Kubernetes infrastructure definitions comprise 957 lines of YAML configuration.
+
+\subsection{Illustration of main functions}
+% Sinh viên lựa chọn và đưa ra màn hình cho các chức năng chính, quan trọng, và thú vị nhất. Mỗi giao diện cần phải có lời giải thích ngắn gọn. Khi giải thích, sinh viên có thể kết hợp với các chú thích ở trong hình ảnh giao diện.
+\subsubsection{Home Page}
+Figure \ref{fig:customer_home_page} shows the customer home page. Customers can filter flights by departure airport, arrival airport, departure date, flight number, and max price. Matching flights appear as cards showing the flight number, availability status, route, schedule, and starting price. A floating Flight Assistant chat box in the bottom-right corner lets signed-in users ask questions about available flights and their orders in natural language.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Figure/customer_home_page.png}
+	\caption{Customer home page.}
+	\label{fig:customer_home_page}
+\end{figure}
+
+\subsubsection{Customer's Flight Details Page}
+Figure \ref{fig:customer_flight_details_page} shows the flight details and seat selection page. The left panel renders an interactive seat map grouped by cabin class (First, Business, and Economy), with color-coded available seats and grayed-out taken seats (such as \texttt{1A}). The right panel displays the flight route and schedule. Selecting an available seat (such as \texttt{1B}) highlights it and enables the bottom \textbf{Order} button to reserve the ticket.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Figure/customer_flight_details_page.png}
+	\caption{Customer's flight details page.}
+	\label{fig:customer_flight_details_page}
+\end{figure}
+
+\subsubsection{Customer Stripe Payment Page}
+Figure \ref{fig:customer_stripe_page} displays the checkout view after reserving a seat. Behind the modal, the reservation review page tracks the 15-minute payment countdown timer and summarizes the flight and seat details. Clicking pay opens the Stripe payment modal, where the customer enters their card details to pay the ticket total and complete the booking.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Figure/customer_stripe_page.png}
+	\caption{Customer Stripe payment page.}
+	\label{fig:customer_stripe_page}
+\end{figure}
+
+\subsubsection{Manager Create Flight Page}
+Figure \ref{fig:manager_create_flight_page} shows the form for creating a new flight. Managers enter the flight number, description, departure and arrival airports, and timestamps, then set the total cabin rows and toggle which cabin classes (First, Business, Economy) to include with their row ranges, seats per row, and ticket prices. Submitting the form creates the flight and generates all seat tickets automatically.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Figure/manager_create_flight_page.png}
+	\caption{Manager create flight page.}
+	\label{fig:manager_create_flight_page}
+\end{figure}
+
+\subsubsection{Manager Update Flight Page}
+Figure \ref{fig:manager_update_flight_page} shows the flight update form. Core fields such as flight number, route, schedule, and seat layout are locked in read-only mode to avoid breaking existing reservations, while managers can edit the flight description and ticket prices for each cabin class.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Figure/manager_update_flight_page.png}
+	\caption{Manager update flight page.}
+	\label{fig:manager_update_flight_page}
+\end{figure}
+
+\section{Testing}
+\label{sec:4.4_testing}
+% Phần này có độ dài từ hai đến ba trang. Sinh viên thiết kế các trường hợp kiểm thử cho hai đến ba chức năng quan trọng nhất. Sinh viên cần chỉ rõ các kỹ thuật kiểm thử đã sử dụng. Chi tiết các trường hợp kiểm thử khác, nếu muốn trình bày, sinh viên đưa vào phần phụ lục.
+% Sinh viên sau cùng tổng kết về số lượng các trường hợp kiểm thử và kết quả kiểm thử. Sinh viên cần phân tích lý do nếu kết quả kiểm thử không đạt.
+
+To ensure functional correctness, transactional integrity, and reliable asynchronous synchronization across independent microservices, an automated integration and unit testing suite was developed using Jest, \texttt{ts-jest}, Supertest, and \texttt{mongodb-memory-server}. This section describes the testing environment, the formal software testing techniques applied, the detailed test case specifications for three critical system workflows, and the overall test execution summary across all backend services.
+
+\subsection{Testing Environment and Methodology}
+\label{subsec:4.4.1_testing_methodology}
+
+Each backend microservice runs tests in an isolated environment using a shared Jest setup (\texttt{src/test/setup.ts}). A single-node \texttt{MongoMemoryReplSet} provides an in-memory replica set for testing ACID transactions, OCC, partial unique indexes, and Outbox persistence. Collections and mocks are reset before each test. External dependencies, including NATS, Bull queues, Stripe, and Resend, are replaced with Jest mocks under \texttt{src/\_\_mocks\_\_/}. A shared \texttt{signin(role)} helper generates JWT session cookies for testing Customer and Manager authorization.
+
+Four software testing techniques are applied:
+\begin{enumerate}
+	\item \textbf{Equivalence Partitioning (EP)}: Divides inputs into valid and invalid classes to test email formats, cabin classes, refund reasons, and access roles.
+
+	\item \textbf{Boundary Value Analysis (BVA)}: Tests critical boundaries, including the 3-hour booking and cancellation cutoff, seat column limits ($[1,26]$), positive row counts and prices, cabin row intervals, and OTP cooldown and retry limits.
+
+	\item \textbf{State Transition and Concurrency Testing}: Verifies valid and invalid order status transitions, duplicate reservation prevention, ticket re-booking after cancellation, and sequential OCC version checks ($v_{\text{event}} = v_{\text{local}} + 1$).
+
+	\item \textbf{White-Box and Side-Effect Verification}: Inspects database state and asynchronous operations, including Outbox persistence, Bull job enqueueing, and NATS message acknowledgments (\texttt{msg.ack()}) after successful or idempotent processing.
+\end{enumerate}
+
+\subsection{Test Case Design for Core Functionalities}
+\label{subsec:4.4.2_core_test_cases}
+
+Following the methodology above, Tables \ref{tab:tc_create_flight}, \ref{tab:tc_order_lifecycle}, and \ref{tab:tc_payment_refund} present the representative test cases designed for the three most critical functionalities of the platform: (i) flight creation and cabin ticket inventory generation in the \texttt{flights} service, (ii) ticket reservation and order cancellation in the \texttt{orders} service, and (iii) Stripe webhook payment confirmation and asynchronous event-driven refund orchestration across the \texttt{payments} and \texttt{orders} services.
+
+\begin{table}[H]
+	\centering
+	\footnotesize
+	\begin{tabularx}{\textwidth}{|p{2.5cm}|p{5cm}|X|}
+		\hline
+		\textbf{Technique} & \textbf{Test Scenario}                                                                              & \textbf{Expected Output} \\ \hline
+
+		EP (Auth)          & \texttt{POST /api/flights} without authentication.                                                  &
+		\texttt{401 Unauthorized}; no records created.                                                                                                      \\ \hline
+
+		EP (RBAC)          & Request authenticated as \texttt{Customer}.                                                         &
+		\texttt{403 Forbidden}; manager access enforced.                                                                                                    \\ \hline
+
+		EP                 & Missing required fields or invalid ISO-8601 timestamps.                                             &
+		\texttt{400 Bad Request}; request validation fails.                                                                                                 \\ \hline
+
+		BVA (Time)         & Departure time $\ge$ arrival time.                                                                  &
+		\texttt{400 Bad Request}; invalid flight duration rejected.                                                                                         \\ \hline
+
+		EP (Ref)           & Unregistered departure or arrival airport code.                                                     &
+		\texttt{400 Bad Request}; referential integrity enforced.                                                                                           \\ \hline
+
+		BVA (Range)        & Invalid rows, columns ($\notin [1,26]$), cabin tiers, or non-positive prices.                       &
+		\texttt{400 Bad Request}; invalid cabin configuration rejected.                                                                                     \\ \hline
+
+		BVA (Interval)     & Invalid, overlapping, or out-of-bounds cabin row intervals.                                         &
+		\texttt{400 Bad Request}; invalid seat coordinates rejected.                                                                                        \\ \hline
+
+		EP + White-Box     & Valid manager request for \texttt{VN123}, with First ($1\times2$) and Business ($1\times4$) cabins. &
+		\texttt{201 Created}; 1 flight, 6 tickets, and 6 \texttt{ticket:created} Outbox events persisted.                                                   \\ \hline
+
+		EP                 & Valid request without optional \texttt{description}.                                                &
+		\texttt{201 Created}; flight and tickets persisted.                                                                                                 \\ \hline
+	\end{tabularx}
+	\caption{Test cases for flight creation and automated ticket generation (\texttt{flights} service).}
+	\label{tab:tc_create_flight}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\footnotesize
+	\begin{tabularx}{\textwidth}{|p{2,5cm}|p{5cm}|X|}
+		\hline
+		\textbf{Technique}  & \textbf{Test Scenario}                                                                                & \textbf{Expected Output} \\ \hline
+
+		EP (Auth/Input)     & Unauthenticated request, missing \texttt{ticketId}, or non-existent ticket.                           &
+		\texttt{401}, \texttt{400}, or \texttt{404}; no order created.                                                                                         \\ \hline
+
+		State               & Reserve a ticket on a canceled flight.                                                                &
+		\texttt{400 Bad Request}; booking rejected.                                                                                                            \\ \hline
+
+		BVA (Time)          & Reserve a ticket departing within 3 hours.                                                            &
+		\texttt{400 Bad Request}; booking cutoff enforced.                                                                                                     \\ \hline
+
+		State / Concurrency & Reserve a ticket held by another active order.                                                        &
+		\texttt{400 Bad Request}; double-booking prevented.                                                                                                    \\ \hline
+
+		White-Box           & Reserve an available ticket departing in 5 hours.                                                     &
+		\texttt{201 Created}; creates an order, schedules one 15-minute expiration job, and persists one \texttt{order:created} Outbox event.                  \\ \hline
+
+		State Transition    & Re-book a ticket from a canceled order.                                                               &
+		\texttt{201 Created}; released ticket becomes available.                                                                                               \\ \hline
+
+		EP (RBAC)           & Customer cancels another user's order or uses the manager-only \texttt{FlightCanceled} reason.        &
+		\texttt{401 Unauthorized} or \texttt{400 Bad Request}; ownership and role restrictions enforced.                                                       \\ \hline
+
+		BVA                 & Cancel an order within 3 hours of departure or one already \texttt{Canceled}/\texttt{AwaitingRefund}. &
+		\texttt{400 Bad Request}; late and duplicate cancellations rejected.                                                                                   \\ \hline
+
+		State + White-Box   & Cancel an unpaid \texttt{Created} order.                                                              &
+		\texttt{200 OK}; transitions to \texttt{Canceled} and persists one \texttt{order:canceled} Outbox event.                                               \\ \hline
+
+		State + White-Box   & Cancel a paid or \texttt{RefundFailed} order, or a flight-canceled order by Manager.                  &
+		\texttt{200 OK}; transitions to \texttt{AwaitingRefund}, records the reason, and persists one \texttt{order:awaiting-refund} Outbox event.             \\ \hline
+	\end{tabularx}
+	\caption{Test cases for ticket reservation and order cancellation (\texttt{orders} service).}
+	\label{tab:tc_order_lifecycle}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\footnotesize
+	\begin{tabularx}{\textwidth}{|p{2.5cm}|p{5cm}|X|}
+		\hline
+		\textbf{Technique}  & \textbf{Test Scenario}                                                                                                  & \textbf{Expected Output} \\ \hline
+
+		EP (Security)       & Missing or invalid \texttt{stripe-signature} header.                                                                    &
+		\texttt{400 Bad Request}; forged webhooks rejected.                                                                                                                      \\ \hline
+
+		EP / State          & Unsupported event, missing metadata, or canceled order.                                                                 &
+		\texttt{200 OK}; no Payment or Outbox records created.                                                                                                                   \\ \hline
+
+		State (Idempotency) & Duplicate \texttt{payment\_intent.succeeded} for an existing transaction.                                               &
+		\texttt{200 OK}; no duplicate Payment or Outbox records.                                                                                                                 \\ \hline
+
+		White-Box           & Valid payment confirmation for a \texttt{Created} order.                                                                &
+		\texttt{200 OK}; persists Payment and one \texttt{payment:created} Outbox event.                                                                                         \\ \hline
+
+		BVA (OCC)           & Listeners receive duplicate ($v \le v_{\text{local}}$) or out-of-order ($v > v_{\text{local}}+1$) events.               &
+		Duplicates are acknowledged and ignored; out-of-order events are rejected without acknowledgment for redelivery.                                                         \\ \hline
+
+		State + White-Box   & \texttt{TicketCanceledListener} processes valid events for unreserved, unpaid, paid, and \texttt{RefundFailed} tickets. &
+		Updates ticket status and acknowledges the event; emits \texttt{order:canceled} or \texttt{order:awaiting-refund} as required.                                           \\ \hline
+
+		White-Box           & Refund processing from \texttt{order:awaiting-refund} through completion or failure.                                    &
+		Enqueues Bull refund job; updates order to \texttt{Canceled} or \texttt{RefundFailed} and publishes the corresponding event.                                             \\ \hline
+	\end{tabularx}
+	\caption{Test cases for Stripe payment confirmation and event-driven refund orchestration (\texttt{payments} and \texttt{orders} services).}
+	\label{tab:tc_payment_refund}
+\end{table}
+
+\subsection{Summary of Test Results}
+\label{subsec:4.4.3_test_summary}
+
+Table \ref{tab:test_execution_summary} summarizes the automated test suites, test case distribution across REST endpoints and NATS event listeners, and execution outcomes across all tested backend microservices.
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|X|l|l|l|l|}
+		\hline
+		\textbf{Microservice} & \textbf{Total Cases} & \textbf{Passed} & \textbf{Failed} & \textbf{Pass Rate} \\ \hline
+		\texttt{auth}         & 40                   & 40              & 0               & 100\%              \\ \hline
+		\texttt{flights}      & 46                   & 46              & 0               & 100\%              \\ \hline
+		\texttt{orders}       & 60                   & 60              & 0               & 100\%              \\ \hline
+		\texttt{payments}     & 49                   & 49              & 0               & 100\%              \\ \hline
+		\texttt{emails}       & 10                   & 10              & 0               & 100\%              \\ \hline
+	\end{tabularx}
+	\caption{Summary of automated integration and unit test execution results across backend microservices.}
+	\label{tab:test_execution_summary}
+\end{table}
+
+\section{Deployment}
+\label{sec:4.5_deployment}
+% Sinh viên trình bày mô hình và/hoặc cách thức triển khai thử nghiệm/thực tế. Ứng dụng của sinh viên được triển khai trên server/thiết bị gì, cấu hình như thế nào. Kết quả triển khai thử nghiệm nếu có (số lượng người dùng, số lượng truy cập, thời gian phản hồi, phản hồi người dùng, khả năng chịu tải, các thống kê, v.v.)
+
+The flight booking platform is deployed as a containerized cloud-native application on DigitalOcean Kubernetes (DOKS). This section details the cloud infrastructure specifications, Kubernetes cluster topology, Ingress routing and secrets configuration, and the automated Continuous Integration and Continuous Deployment (CI/CD) pipeline.
+
+\subsection{Infrastructure and Cluster Configuration}
+\label{subsec:4.5.1_cluster_config}
+
+The system is hosted on a managed DigitalOcean Kubernetes (DOKS) cluster named \texttt{flight-booking}. To support the 17 concurrently running application, database, queue, and message-broker pods without memory contention, the worker pool is provisioned with 5 Droplet nodes, each configured with 1 vCPU and 2 GB of RAM (yielding an aggregate cluster capacity of 5 vCPUs and 10 GB of RAM). Table \ref{tab:deployment_specs} summarizes the hardware, networking, and container runtime specifications of the DOKS deployment environment.
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|p{4.2cm}|X|}
+		\hline
+		\textbf{Infrastructure Parameter} & \textbf{Configuration / Specification}                                                                                                                 \\ \hline
+		Cloud Provider \& Platform        & DigitalOcean Kubernetes (DOKS), cluster \texttt{flight-booking}                                                                                        \\ \hline
+		Worker Node Pool                  & 5 Nodes $\times$ Basic Droplet (1 vCPU, 2 GB RAM per node)                                                                                             \\ \hline
+		Total Cluster Capacity            & 5 vCPUs, 10 GB RAM                                                                                                                                     \\ \hline
+		Container Registry \& Base Images & Docker Hub (\texttt{mint1312/*}), built on \texttt{node:22-alpine}, \texttt{redis:7.4-alpine}, \texttt{nats:2.10-alpine}, and \texttt{bitnami/mongodb} \\ \hline
+		External Entrypoint \& Gateway    & DigitalOcean Cloud Load Balancer $\rightarrow$ Ingress-NGINX Controller (\texttt{v1.15.1})                                                             \\ \hline
+		Production Domain                 & \texttt{flight-booking.shop}                                                                                                                           \\ \hline
+		CI/CD Runner Environment          & GitHub Actions (\texttt{ubuntu-24.04}), \texttt{doctl}, \texttt{kubectl}, Docker CLI                                                                   \\ \hline
+	\end{tabularx}
+	\caption{Hardware and infrastructure configuration for the DigitalOcean Kubernetes (DOKS) deployment.}
+	\label{tab:deployment_specs}
+\end{table}
+
+\subsection{Kubernetes Deployment Topology }
+\label{subsec:4.5.2_k8s_topology}
+
+All workloads inside the DOKS cluster are declared through 19 base Kubernetes manifests in \texttt{infra/k8s/} and the production Ingress configuration in \texttt{infra/k8s-prod/}. Internal communication is strictly isolated within the cluster network using Kubernetes \texttt{ClusterIP} services, while external HTTP/HTTPS traffic enters solely through the Ingress-NGINX controller provisioned via \texttt{deploy.yaml}. The deployed workloads are organized into four operational tiers:
+
+\begin{enumerate}
+	\item \textbf{Ingress Gateway Tier (\texttt{ingress-srv})}: Ingress-NGINX receives traffic from the DigitalOcean Load Balancer for \texttt{flight-booking.shop} and routes requests to internal services on port \texttt{3000}:
+	      \begin{itemize}
+		      \item \texttt{/api/users} $\rightarrow$ \texttt{auth-srv}
+		      \item \texttt{/api/flights} $\rightarrow$ \texttt{flights-srv}
+		      \item \texttt{/api/orders} $\rightarrow$ \texttt{orders-srv}
+		      \item \texttt{/api/payments} $\rightarrow$ \texttt{payments-srv}
+		      \item \texttt{/api/agents} $\rightarrow$ \texttt{agents-srv}
+		      \item \texttt{/} $\rightarrow$ \texttt{client-srv}
+	      \end{itemize}
+
+	\item \textbf{Application Workload Tier (7 Deployments)}: Runs six backend microservices and the Next.js frontend. The AI agent also communicates with \texttt{flights-srv} and \texttt{orders-srv} via internal cluster DNS for tool execution.
+
+	\item \textbf{Persistence and Caching Tier (9 Deployments)}: Six dedicated MongoDB deployments (\texttt{bitnami/mongodb}) implement Database-per-Service, each configured as a single-node replica set (\texttt{rs0}) to support ACID transactions and Outbox persistence. Three Redis deployments (\texttt{redis:7.4-alpine}) support Bull queues for order expiration, refunds, and email delivery.
+
+	\item \textbf{Event Streaming Tier (\texttt{nats-depl})}: Runs NATS Server 2.10 with JetStream persistence enabled, exposed internally through \texttt{nats-srv} on client port \texttt{4222} and monitoring port \texttt{8222}.
+\end{enumerate}
+
+\subsection{Secrets Management}
+\label{subsec:4.5.3_secret_management}
+Sensitive credentials are stored in five Kubernetes \texttt{Secret} objects rather than source files or Docker images, and injected into pods via \texttt{secretKeyRef}:
+\begin{itemize}
+	\item \texttt{jwt-secret}: JWT signing and verification key.
+	\item \texttt{manager-secret}: Default manager account credentials.
+	\item \texttt{stripe-secret}: Stripe API and webhook credentials.
+	\item \texttt{resend-secret}: Resend email API key.
+	\item \texttt{openai-secret}: OpenAI API key for the AI assistant.
+\end{itemize}
+
+\subsection{Automated CI/CD Pipeline}
+\label{subsec:4.5.4_cicd_pipeline}
+
+GitHub Actions workflows under \texttt{.github/workflows/} automate CI and CD:
+
+\begin{enumerate}
+	\item \textbf{Continuous Integration (6 workflows)}: Service-specific workflows trigger on pull requests modifying their respective directories. They install dependencies and run Jest tests or frontend build verification on \texttt{ubuntu-24.04} runners, preventing regressions from reaching \texttt{main}.
+
+	\item \textbf{Continuous Deployment (7 workflows)}: Service-specific workflows trigger on pushes to \texttt{main}. They build and push Docker images to Docker Hub, authenticate with DigitalOcean, and restart the corresponding Kubernetes deployments to perform rolling updates on DOKS.
+
+	\item \textbf{Infrastructure Deployment (1 workflow)}: Changes to \texttt{infra/**} trigger deployment of Kubernetes manifests using \texttt{kubectl apply} for both base and production configurations, synchronizing cluster resources with the repository.
+\end{enumerate}
+
+\end{document}

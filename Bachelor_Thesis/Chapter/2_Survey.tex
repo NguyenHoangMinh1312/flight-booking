@@ -1,0 +1,366 @@
+\documentclass[../Main.tex]{subfiles}
+\begin{document}
+% Chương này có độ dài từ 9 đến 11 trang.
+
+% Với phương pháp phân tích thiết kế hướng đối tượng, sinh viên sử dụng biểu đồ use case theo hướng dẫn của template này. Với các phương pháp khác, sinh viên trao đổi với giáo viên hướng dẫn để đổi tên và sắp xếp lại đề mục cho phù hợp. Ví dụ, thay vì sử dụng biểu đồ use case, sinh viên đi theo hướng tiếp cận Agile có thể dùng User Story.
+
+
+% \textbf{Lưu ý}: Mỗi chương nên có thêm 1 đoạn mở đầu chương và kết thúc chương, mở đầu giới thiệu những nội dung sẽ trình bày trong chương, kết thúc tổng kết lại các nội dung đã trình bày.
+
+\section{Status survey}
+
+\label{section:2.1}
+
+\subsection{Survey of Existing Flight Booking Systems}
+\label{subsection:2.1.1}
+\subsubsection{Vietnam Airlines}
+Vietnam Airlines provides an official online booking platform through its website and mobile application. The system allows customers to search for flights based on departure locations, destinations, travel dates, and passenger information. After selecting a suitable flight, customers can proceed with ticket booking and online payment.
+
+In addition to flight reservations, the platform provides several booking management features, including itinerary lookup, seat selection, additional service purchases, online check-in, flight changes, and refund requests. Customers can retrieve their reservations using their booking reference or e-ticket number together with their family name. These features allow passengers to manage their travel arrangements through a centralized platform without necessarily contacting airline offices directly.
+\subsubsection{Traveloka}
+Traveloka is an online travel agency that provides flight booking services alongside other travel-related products. Unlike airline-operated platforms, Traveloka integrates flight information from multiple airlines and presents available options through a unified interface.
+
+Customers can search for flights, compare available itineraries, select preferred flights, enter passenger information, and complete payments through the platform. Traveloka also provides booking management capabilities, including ticket information lookup, seat selection for eligible flights, flight rescheduling, cancellation, and refund requests.
+
+One notable feature of Traveloka is its refund management process. Customers can submit refund requests through their accounts, review estimated refund amounts, and track the progress of their requests. However, the eligibility and processing of refunds depend on the applicable airline policies and booking conditions.
+
+\subsection{Analysis and Evaluation of Existing Solutions}
+\label{subsection:2.1.2}
+Table~\ref{tab:existing_system_comparison} summarizes the functional capabilities of Vietnam Airlines and Traveloka. Both platforms support core end-user operations, such as search, seat selection, ticketing, payment, order tracking, and refund processing. However, as an airline operator, Vietnam Airlines directly handles backend flight and schedule management, whereas Traveloka operates solely as a third-party aggregator.
+
+\begin{table}[H]
+	\centering
+	\begin{tabularx}{\textwidth}{|X|l|l|}
+		\hline
+		\textbf{Functionality} & \textbf{Vietnam Airlines} & \textbf{Traveloka} \\ \hline
+		Flight Search          & Yes                       & Yes                \\ \hline
+		Seat Selection         & Yes                       & Yes                \\ \hline
+		Ticket Booking         & Yes                       & Yes                \\ \hline
+		Online Payment         & Yes                       & Yes                \\ \hline
+		Order Management       & Yes                       & Yes                \\ \hline
+		Flight Cancellation    & Yes                       & Yes                \\ \hline
+		Refund Management      & Yes                       & Yes                \\ \hline
+		Flight Management      & Yes                       & No                 \\ \hline
+	\end{tabularx}
+	\caption{Comparison of Existing Flight Booking Systems}
+	\label{tab:existing_system_comparison}
+\end{table}
+
+\subsection{Identified Problems and Proposed Requirements}
+\label{subsection:2.1.3}
+\subsubsection{Identified Problems}
+The following problems are considered important when developing a flight booking system:
+\begin{itemize}
+	\item \textbf{Handling concurrent booking requests}: Simultaneous requests require robust concurrency control to prevent race conditions, such as double-booking seats or displaying stale availability.
+
+	\item \textbf{Maintaining transactional data consistency}: Multi-step workflows (reservation, payment, ticketing) require distributed coordination to prevent inconsistent states if an intermediate step fails.
+
+	\item \textbf{Managing service dependencies and failures}: Tightly coupled components (e.g., auth, payment, notifications) risk cascading failures; subsystems must be isolated to maintain overall system availability.
+
+	\item \textbf{Supporting granular scalability}: The system must support independent scaling for high-traffic operations (e.g., flight searches) to handle surges without wastefully scaling the entire application.
+
+	\item \textbf{Ensuring reliable inter-service communication}: Over-reliance on synchronous calls introduces latency and availability risks; resilient or asynchronous messaging is essential when downstream services become unresponsive.
+\end{itemize}
+
+\subsubsection{Proposed Requirements}
+To address the identified problems, the proposed flight booking system is designed with the following requirements:
+
+\begin{itemize}
+	\item \textbf{Functional scope}: The application provides core capabilities, including authentication, flight search, seat selection, ticketing, payment processing, order management, cancellations, refunds, and flight administration.
+	\item \textbf{Modularity}: Domain capabilities are decomposed into autonomous, decoupled services with independent business logic.
+	\item \textbf{Asynchronous communication}: The system uses event-driven messaging via a broker to coordinate workflows without synchronous coupling.
+	\item \textbf{Data consistency}: Maintain distributed transactional integrity and reliable event processing across multi-step workflows.
+	\item \textbf{Scalability}: Individual services can be scaled independently based on workload demand.
+	\item \textbf{Fault tolerance}: Component failures are isolated to prevent service interruptions from disrupting the end-to-end booking process.
+	\item \textbf{Deployability and maintainability}: Using containerization and orchestration to support independent service testing, deployment, and lifecycle management.
+\end{itemize}
+
+Based on these requirements, an Event-Driven Microservices Architecture is selected as the architectural approach for the proposed system. By organizing the application into independent services and using asynchronous event-based communication, the system aims to improve modularity, scalability, and fault isolation while providing mechanisms to maintain consistency throughout the flight booking process.
+\section{Functional Overview}
+\label{section:2.2}
+% Phần \ref{section:2.2} này có nhiệm vụ tóm tắt các chức năng của phần mềm. Trong phần này, sinh viên lưu ý chỉ mô tả chức năng mức cao (tổng quan) mà không đặc tả chi tiết cho từng chức năng. Đặc tả chi tiết được trình bày trong phần \ref{section:2.3}.
+
+\subsection{General use case diagram}
+\label{subsection:2.2.1}
+% Sinh viên vẽ biểu đồ use case tổng quan và giải thích các tác nhân tham gia là gì, nêu vai trò của từng tác nhân, và mô tả ngắn gọn các use case chính.
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{Figure/General UseCase Diagram.png}
+	\caption{General use case diagram}
+	\label{fig:general_ucd}
+\end{figure}
+
+The Flight Booking system primarily involves two actors: \textbf{Customer} and \textbf{Manager}. Customers can register for an account, sign in, and perform a series of use cases to search for flights and purchase tickets. They can also request ticket refunds, provided that the specified refund conditions are satisfied. Meanwhile, Managers have elevated privileges, allowing them to perform administrative operations, particularly flight management.
+
+\textbf{Stripe Webhooks} play an important role in handling payment-related processes. They facilitate the asynchronous processing of payment events and support transaction-related use cases, including \textit{Pay Order} and \textit{Cancel Order}.
+
+% \subsection{Detailed use case diagram}
+% \label{subsection:2.2.2}
+% % Với mỗi use case mức cao trong biểu đồ use case tổng quan, sinh viên tạo một mục riêng như mục \ref{subsection:2.2.2} và tiến hành phân rã use case đó. Lưu ý tên use case cần phân rã trong biểu đồ use case tổng quan phải khớp với tên đề mục.
+
+% % Trong mỗi mục như vậy, sinh viên vẽ và giải thích ngắn gọn các use case phân rã.
+% \subsubsection{Pay Order}
+% \begin{figure}[H]
+% 	\centering
+% 	\includegraphics[width=0.8\textwidth]{Figure/Pay Order Detailed UCD.png}
+% 	\caption{Pay Order detailed use case diagram}
+% 	\label{fig:pay_order_ucd}
+% \end{figure}
+% When customers pay for an order, the payment request is handled by Stripe. This operation is described inside the \textit{Perform transaction} use case.
+% \subsubsection{Cancel Order}
+% \begin{figure}[htbp]
+% 	\centering
+% 	\includegraphics[width=0.8\textwidth]{Figure/Cancel Flight Detailed UCD.png}
+% 	\caption{Cancel Flight detailed use case diagram}
+% 	\label{fig:cancel_flight_ucd}
+% \end{figure}
+% When the manager wants to cancel a flight, if there is any paid order associated with it, the \textit{Refund payment} use case will be triggered.
+
+\subsection{Business process}
+\label{subsection:2.2.3}
+% Nếu sản phẩm/hệ thống cần xây dựng có quy trình nghiệp vụ quan trọng/đáng chú ý, sinh viên cần mô tả và vẽ biểu đồ hoạt động minh họa quy trình nghiệp vụ đó. Sinh viên lưu ý đây không phải là luồng sự kiện của từng use case, mà là luồng hoạt động kết hợp nhiều use case để thực hiện một nghiệp vụ nào đó.
+
+% Ví dụ, một hệ thống quản lý thư viện có quy trình nghiệp vụ mượn trả với mô tả sơ bộ như sau: Sinh viên làm thẻ mượn, sau đó sinh viên đăng ký mượn sách, thủ thư cho mượn, và cuối cùng sinh viên trả lại sách cho thư viện. Một hệ thống có thể có một vài quy trình nghiệp vụ quan trọng như vậy.
+\subsubsection{Purchase a ticket}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/Purchase a ticket AD.png}
+	\caption{Purchase ticket process}
+	\label{fig:purchase_ticket_process}
+\end{figure}
+The following diagram illustrates the interactions between the customer and the microservices during the ticket purchasing process. Key features include event emission between the \textit{Order} and \textit{Payment} microservices, as well as an automatic 15-minute order expiration window if payment is not successfully processed.
+
+\subsubsection{Refund order}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/Refund order AD.png}
+	\caption{Refund order process}
+	\label{fig:refund_order_process}
+\end{figure}
+The diagram below details the interaction between the customer and microservices during the order refund process. Key features include inter-service event emission and a restriction preventing customers from canceling overdue orders. If the Stripe refund fails, the order status updates to \textit{Refund failed}, allowing the customer to retry the request.
+
+\subsubsection{Cancel flight}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{Figure/Cancel flight AD.png}
+	\caption{Cancel flight process}
+	\label{fig:cancel_flight_process}
+\end{figure}
+The diagram below details the interaction between the manager and microservices during the flight cancellation process. Key features include inter-service event emission and the automatic processing of refunds for any paid orders associated with the flight.
+\section{Functional description}
+\label{section:2.3}
+% Sinh viên lựa chọn từ 4 đến 7 use case quan trọng nhất của đồ án để đặc tả chi tiết. Mỗi đặc tả bao gồm ít nhất các thông tin sau: (i) Tên use case, (ii) Luồng sự kiện (chính và phát sinh), (iii) Tiền điều kiện, và (iv) Hậu điều kiện. Sinh viên chỉ vẽ bổ sung biểu đồ hoạt động khi đặc tả use case phức tạp.
+\subsection{Description of use case Sign up}
+\begin{itemize}
+	\item Actors: Customers
+	\item Preconditions:
+	      \begin{itemize}
+		      \item The customer is at the Sign up page.
+	      \end{itemize}
+	\item Basic flows of events:
+	      \begin{enumerate}
+		      \item The customer fills in the email and password.
+		      \item The customer presses the \textit{Sign up button}
+		      \item The system routes the customer to \textit{Verify code} page.
+		      \item The system sends a 6-digit code to the customer's email.
+		      \item The customer checks the email and types in the corresponding code.
+		      \item The system routes the customer to \textit{Home} page.
+	      \end{enumerate}
+
+	\item Alternative flows
+	      \begin{table}[H]
+		      \centering
+		      \begin{tabularx}{\textwidth}{|l|X|X|l|}
+			      \hline
+			      \textbf{Location} & \textbf{Condition}                   & \textbf{Action}                                                                & \textbf{Resume Location} \\ \hline
+
+			      Step 1            & Required fields are blank or invalid & The system highlights and shows the error field                                & Step 1                   \\ \hline
+
+			      Step 5            & The customer types in invalid code   & The system shows an notification error. Customer can choose to resend the code & Step 5                   \\ \hline
+		      \end{tabularx}
+		      \caption{Alternative flows for \textit{Sign up} use case}
+		      \label{tab:placeholder}
+	      \end{table}
+
+	\item Post conditions:
+	      \begin{itemize}
+		      \item Customer data is saved to the \textit{Authentication} service database, with the password encrypted to prevent security leaks.
+		      \item The customer receives a JWT token, stored in the browser's cookie, which authorizes access to other services.
+	      \end{itemize}
+\end{itemize}
+
+\subsection{Description of use case Pay order}
+\begin{itemize}
+	\item Actors:
+	      \begin{itemize}
+		      \item Primary actor: Customers
+		      \item Secondary actor: Stripe
+	      \end{itemize}
+	\item Preconditions:
+	      \begin{itemize}
+		      \item The customer is at the Order review page.
+		      \item Order status is \textit{created}.
+	      \end{itemize}
+	\item Basic flows of events:
+	      \begin{enumerate}
+		      \item The customer clicks \textit{Pay order}.
+		      \item The system shows a Stripe payment pop up.
+		      \item The customer enters the credit card information.
+		      \item The customer presses \textit{Pay}.
+		      \item The system routes the customer to \textit{Payment success} page, notifying that the ticket is successfully ordered.
+		      \item The system sends an email to the customer.
+	      \end{enumerate}
+
+	\item Alternative flows
+	      \begin{table}[H]
+		      \centering
+		      \begin{tabularx}{\textwidth}{|l|X|X|l|}
+			      \hline
+			      \textbf{Location} & \textbf{Condition}                   & \textbf{Action}                                                          & \textbf{Resume Location} \\ \hline
+
+			      Step 3            & Required fields are blank or invalid & Stripe highlights and shows the error field                              & Step 3                   \\ \hline
+
+			      Step 4            & The payment failed                   & The Stripe pop up closes, then the system will display an error message. & Step 1                   \\ \hline
+		      \end{tabularx}
+		      \caption{Alternative flows for \textit{Pay order} use case}
+		      \label{tab:placeholder}
+	      \end{table}
+
+	\item Post conditions:
+	      \begin{itemize}
+		      \item Payment data, including the order ID and Stripe payment intent ID, are saved to the database of \textit{the Payment} service.
+		      \item If the payment is successful, the order status is set to \textit{complete}.
+	      \end{itemize}
+\end{itemize}
+\subsection{Description of use case Refund order}
+\label{2.3.3:Description of use case Refund order}
+\begin{itemize}
+	\item Actors:
+	      \begin{itemize}
+		      \item Primary actor: Customers
+		      \item Secondary actor: Stripe
+	      \end{itemize}
+	\item Preconditions:
+	      \begin{itemize}
+		      \item The customer is at the Order details page.
+	      \end{itemize}
+	\item Basic flows of events:
+	      \begin{enumerate}
+		      \item The customer presses \textit{Refund} button at the \textit{Order details} page.
+		      \item The system validates the refund request.
+		      \item The system sets the order status to \textit{awaiting refund}.
+		      \item The system initiates a refund request via Stripe, deducting a 5,000 VND cancellation fee.
+		      \item Stripe refunds the money back to the customer's credit card.
+		      \item The system sets the order status to \textit{canceled}.
+		      \item The system sends an email to the customer, notifying that the order is canceled.
+	      \end{enumerate}
+
+	\item Alternative flows
+	      \begin{table}[H]
+		      \centering
+		      \begin{tabularx}{\textwidth}{|l|X|X|l|}
+			      \hline
+			      \textbf{Location} & \textbf{Condition}                                                 & \textbf{Action}                        & \textbf{Resume Location} \\ \hline
+
+			      Step 2            & Request is invalid: order does not exists, or it not been paid yet & The system shows an error notification & The use case ends        \\ \hline
+
+			      Step 2            & The refund request is later than 3 hours before departure time     & The system shows an error notification & The use case ends        \\ \hline
+
+			      Step 5            & Stripe fails to refund                                             & The system shows an error notification & The use case ends        \\ \hline
+		      \end{tabularx}
+		      \caption{Alternative flows for \textit{Refund order} use case}
+		      \label{tab:placeholder}
+	      \end{table}
+\end{itemize}
+\subsection{Description of use case Update flight}
+\begin{itemize}
+	\item Actors:
+	      \begin{itemize}
+		      \item Managers
+	      \end{itemize}
+	\item Preconditions:
+	      \begin{itemize}
+		      \item The manager is at the Update flight page.
+	      \end{itemize}
+	\item Basic flows of events:
+	      \begin{enumerate}
+		      \item The manager updates permitted flights information, including flight description and ticket price.
+		      \item The manager presses \textit{Submit}.
+		      \item The system updates the flight description, and the ticket price associated with that flight.
+		      \item If a ticket is already purchased, then its price remains unchanged.
+	      \end{enumerate}
+
+	\item Alternative flows
+	      \begin{table}[H]
+		      \centering
+		      \begin{tabularx}{\textwidth}{|l|X|X|l|}
+			      \hline
+			      \textbf{Location} & \textbf{Condition}                   & \textbf{Action}                                 & \textbf{Resume Location} \\ \hline
+
+			      Step 1            & Required fields are blank or invalid & The system highlights and shows the error field & Step 1                   \\ \hline
+		      \end{tabularx}
+		      \caption{Alternative flows for \textit{Update flight} use case}
+		      \label{tab:placeholder}
+	      \end{table}
+\end{itemize}
+\subsection{Description of use case Cancel flight}
+\begin{itemize}
+	\item Actors:
+	      \begin{itemize}
+		      \item Managers
+	      \end{itemize}
+	\item Preconditions:
+	      \begin{itemize}
+		      \item The manager is at the Flight details page.
+	      \end{itemize}
+	\item Basic flows of events:
+	      \begin{enumerate}
+		      \item The manager presses \textit{Cancel flight} button at the \textit{Flight details} page.
+		      \item The system validates the request.
+		      \item The system sets the tickets associated with that flight to \textit{canceled}.
+		      \item The system refunds any orders associated with the flight, as described in \ref{2.3.3:Description of use case Refund order}
+	      \end{enumerate}
+
+	\item Alternative flows
+	      \begin{table}[H]
+		      \centering
+		      \begin{tabularx}{\textwidth}{|l|X|X|l|}
+			      \hline
+			      \textbf{Location} & \textbf{Condition}                   & \textbf{Action}                   & \textbf{Resume Location} \\ \hline
+
+			      Step 2            & The flight has already been canceled & The system shows a error messages & The use case ends        \\ \hline
+		      \end{tabularx}
+		      \caption{Alternative flows for \textit{Cancel flight} use case}
+		      \label{tab:placeholder}
+	      \end{table}
+\end{itemize}
+\section{Non-functional requirement}
+\label{section:2.4}
+\subsection{Reliability \& Fault Tolerance}
+\subsubsection{High Availability and Service Isolation}
+\begin{itemize}
+	\item The overall application availability target is 99.9\% uptime in production.
+	\item Failure or degradation of a service shall not impede other business workflows.
+\end{itemize}
+\subsubsection{Distributed Data Consistency}
+\begin{itemize}
+	\item Distributed system data consistency refers to the state where all nodes or replicas in a distributed architecture reflect the same data at any given point in time, ensuring users receive accurate and reliable information despite concurrent updates or network delays.
+\end{itemize}
+\subsection{Security \& Data Privacy}
+\begin{itemize}
+	\item Authentication shall be implemented via JSON Web Tokens (JWT) signed with a high-entropy secret key.
+	\item Passwords must never be stored in plain text. Passwords shall be salted with a cryptographically secure 8-byte random salt and hashed using the cryptographic key derivation function.
+	\item The system establishes distinct permission boundaries: Customer \& Manager. Access control is enforced at the gateway and service levels.
+\end{itemize}
+\subsection{Scalability}
+\begin{itemize}
+	\item Every microservice is packaged as a stateless container and can be scaled horizontally.
+	\item Each microservice maintains its own dedicated database instance. This eliminates cross-service database locks, prevents noisy-neighbor resource contention, and enables database sharding or scaling on a per-domain basis.
+\end{itemize}
+\subsection{Usability \& User Experience}
+\begin{itemize}
+	\item The UI is built with a responsive design, supporting standard mobile screens (375px+), tablets, and high-resolution desktop viewports.
+	\item Asynchronous operations (flight seat updates, successful payments, validation errors) provide immediate visual feedback.
+	\item Critical and irreversible operations (e.g. cancel flight, cancel order) shall show a warning box to prevent users from pressing by mistake.
+\end{itemize}
+\end{document}

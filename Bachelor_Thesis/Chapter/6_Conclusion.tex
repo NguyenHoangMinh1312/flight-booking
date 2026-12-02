@@ -1,0 +1,50 @@
+\documentclass[../Main.tex]{subfiles}
+\begin{document}
+
+\section{Conclusion}
+\label{sec:6.1_conclusion}
+
+This thesis built and deployed a web-based flight booking system using an Event-Driven Microservices Architecture. The project solved common problems in booking systems, such as race conditions during seat booking, data sync issues across separate databases, and slow responses caused by third-party services.
+
+\subsection{Comparison with Existing Systems}
+Compared to commercial platforms surveyed in Chapter \ref{chapter:Related_works}, such as Vietnam Airlines and Traveloka, the system covers the core booking flow: flight search, cabin seat selection, ticket hold, online payment, order cancellation, and automated refunds. In addition, it includes both customer-facing tools (including an AI chat assistant) and a manager portal for managing flights and orders, whereas third-party platforms like Traveloka only serve end users. However, unlike large commercial systems, this project only handles direct single-leg flights and does not connect to global airline distribution networks (GDS).
+
+\subsection{Achieved Results and Key Contributions}
+The main results of the project are:
+\begin{itemize}
+	\item \textbf{Decoupled Microservices System}: Split the application into a Next.js frontend (\texttt{client}) and six independent backend services (\texttt{auth}, \texttt{flights}, \texttt{orders}, \texttt{payments}, \texttt{emails}, and \texttt{agents}), each with its own MongoDB database.
+	\item \textbf{Reliable Event Sync and Concurrency Control}: Used the Transactional Outbox Pattern with NATS JetStream so no events are lost if the message broker goes down, and used Optimistic Concurrency Control (OCC) version checks with unique indexes to stop double-bookings and out-of-order updates.
+	\item \textbf{Automated Background Workflows}: Used Redis and Bull queues to expire unpaid bookings after 15 minutes, process Stripe refunds (for both user cancellations and manager flight cancellations), and send emails via Resend in the background.
+	\item \textbf{Shared NPM Library}: Published \texttt{@mint1312-flight-booking/common} to share middlewares, error classes, and NATS event types across all services, saving over 2,500 lines of repeated code.
+	\item \textbf{Automated Testing and Cloud Deployment}: Passed 205 automated unit and integration tests (100\% pass rate across five backend test suites), set up 14 path-filtered GitHub Actions CI/CD workflows, and deployed 17 pods on a 5-node DigitalOcean Kubernetes (DOKS) cluster.
+\end{itemize}
+
+\subsection{Current Limitations}
+Despite meeting the core goals, the system still has several limitations:
+\begin{itemize}
+	\item \textbf{Booking Scope}: Each order only books one seat on a single flight. Users cannot book round-trip tickets, connecting flights, or multiple seats in a single checkout.
+	\item \textbf{Testing Scope}: Automated tests only cover five backend services. The \texttt{agents} service and Next.js frontend were only tested manually, and no load tests were run on the Kubernetes cluster.
+	\item \textbf{Database Setup and Observability}: Although \texttt{PersistentVolumeClaim}s (DigitalOcean Block Storage) preserve data across pod restarts and configuration updates, all six MongoDB instances and NATS still run as single-replica pods inside the cluster without automated off-cluster backups, multi-node failover, central logging, or performance alerts.
+\end{itemize}
+
+\subsection{Lessons Learned}
+Building this system highlighted three practical lessons:
+\begin{itemize}
+	\item Asynchronous events require strict version checks and database transactions; without the Outbox Pattern and OCC, network delays quickly cause data mismatches between services.
+	\item Sharing TypeScript event interfaces through a common NPM package prevents most integration bugs before the code even runs.
+	\item Splitting CI/CD pipelines by folder path saves significant build and test time when working with multiple microservices in a single repository.
+\end{itemize}
+
+\section{Future Work}
+\label{sec:6.2_future_work}
+
+\begin{itemize}
+	\item \textbf{Expand Automated Testing}: Add load tests to measure how many concurrent bookings the cluster can handle.
+	\item \textbf{Harden Security}: Add API rate limiting at the NGINX Ingress Gateway to block spam requests and move JWT signing to asymmetric keys (RS256).
+	\item \textbf{Managed Databases and Automated Backups}: Migrate MongoDB to \textbf{MongoDB Atlas}. This reduces cluster memory usage by 1.5--2 GB, potentially scaling DOKS from 5 to 2--3 worker nodes, while enabling automated failover, scheduled backups to object storage, and Point-in-Time Recovery (PITR).
+	\item \textbf{Multi-Passenger and Multi-Leg Bookings}: Update the \texttt{orders} and \texttt{flights} services to allow booking multiple seats, round-trip tickets, and connecting flights in one order.
+	\item \textbf{Dynamic Pricing and Extra Add-ons}: Adjust ticket prices based on remaining seats and time before departure, and let users buy extra baggage or meals during checkout.
+	\item \textbf{Smarter AI Assistant}: Upgrade the \texttt{agents} service so the chatbot can hold seats, apply refund requests, and notify users about flight changes directly in the chat window.
+\end{itemize}
+
+\end{document}

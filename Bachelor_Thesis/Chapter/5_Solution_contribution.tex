@@ -1,0 +1,259 @@
+\documentclass[../Main.tex]{subfiles}
+\begin{document}
+
+Based on the system design and test results in Chapters \ref{chapter:Methodology} and \ref{chapter:Experiment}, this chapter summarizes the five main technical contributions of the thesis. Each section covers the problem faced, the solution implemented, and the results achieved.
+
+\section{Event-Driven Microservices Architecture over Monolithic Design}
+\label{sec:5.1_microservices_vs_monolith}
+
+\subsection{Problem Statement}
+\label{subsec:5.1.1_microservices_problem}
+
+In a traditional monolithic design, all features, including login, flight search, seat booking, payments, emails, and the AI chatbot---run inside one application and share a single database. While a monolith is easy to start with, it causes four major problems for a flight booking system:
+
+\begin{enumerate}
+	\item \textbf{Single Point of Failure}: In a single Node.js process, all modules share the same memory and event loop. If a slow task like sending an email or waiting for an OpenAI response crashes or runs out of memory, the entire system goes down, blocking users from booking tickets or paying.
+	\item \textbf{Database Bottlenecks}: A shared database handles both heavy read traffic (searching flights and seat maps) and critical write traffic (locking seats and creating orders). During busy periods, heavy searches can slow down checkout transactions.
+	\item \textbf{Inefficient Scaling}: Users search for flights and chat with the AI much more often than they buy tickets. With a monolith, scaling up the search feature requires copying the entire application, wasting server resources.
+	\item \textbf{Risky Deployments}: Even a small change, such as updating an email template or an AI prompt, requires rebuilding and redeploying the entire system.
+\end{enumerate}
+
+\subsection{Proposed Architectural Solution}
+\label{subsec:5.1.2_microservices_solution}
+
+To solve these issues, the platform is split into six backend microservices (\texttt{auth}, \texttt{flights}, \texttt{orders}, \texttt{payments}, \texttt{emails}, and \texttt{agents}) and one Next.js frontend (\texttt{client}), placed behind an NGINX Ingress API Gateway \cite{newman2021building, fowler2017event}. The architecture relies on three main ideas:
+
+First, \textbf{Service Isolation} keeps core booking features separate from background tasks. Each service runs in its own Docker container and Kubernetes Pod. The \texttt{emails} service runs purely in the background with no HTTP endpoints, so slow email delivery never delays user requests. Likewise, the \texttt{agents} service runs OpenAI chat requests in its own container, ensuring AI calls never slow down ticket bookings or payments.
+
+Second, \textbf{Database-per-Service with Local Data Copies} removes shared database bottlenecks. Each microservice has its own MongoDB database and dedicated Redis instances for background queues. Instead of making direct HTTP calls to other services during a user request, services keep local copies of the data they need, updated through NATS JetStream events.
+
+Third, \textbf{Event-Driven Workflows} connect services asynchronously through NATS JetStream \cite{nats2024}. Multi-step processes like expiring unpaid bookings after 15 minutes or canceling a flight and automatically refunding paid orders are handled entirely through background events.
+
+\subsection{Achieved Results}
+\label{subsec:5.1.3_microservices_results}
+
+Table \ref{tab:monolith_vs_microservices_results} compares a standard monolithic setup with the implemented microservices system.
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|p{3.4cm}|X|X|}
+		\hline
+		\textbf{Area}                  & \textbf{Monolithic Approach}                                             & \textbf{Implemented Microservices Solution}                                                                                                  \\ \hline
+		\textbf{Fault Isolation}       & One process; a crash in the email or AI module brings down checkout.     & 6 separate backend pods; issues in \texttt{emails} or \texttt{agents} do not affect \texttt{flights}, \texttt{orders}, or \texttt{payments}. \\ \hline
+		\textbf{Checkout Speed}        & Shared database locks and cross-table queries slow down bookings.        & No cross-service calls during checkout; 100\% local database reads across 6 separate MongoDB instances.                                      \\ \hline
+		\textbf{Service Availability}  & All modules must be online at the same time for a request to work.       & NATS JetStream stores events if a service is down and processes them once it recovers.                                                       \\ \hline
+		\textbf{Scaling}               & Must duplicate the entire application to scale one busy feature.         & Each service and NATS worker group can be scaled independently in Kubernetes.                                                                \\ \hline
+		\textbf{Testing \& Deployment} & One large test suite; every small change requires a full system release. & 5 separate Jest test suites (205 passing tests) and independent updates for each service.                                                    \\ \hline
+	\end{tabularx}
+	\caption{Comparison between a monolithic setup and the implemented Event-Driven Microservices platform.}
+	\label{tab:monolith_vs_microservices_results}
+\end{table}
+
+With this setup, when a customer books a seat, they only wait for \texttt{orders-srv} to check its local database and save the order. Locking the seat in \texttt{flights}, preparing payment records in \texttt{payments}, and sending emails in \texttt{emails} all happen in the background without making the user wait.
+
+\section{Efficient Asynchronous Event Handling Using OCC and the Transactional Outbox Pattern}
+\label{sec:5.2_occ_and_outbox}
+
+\subsection{Problem Statement}
+\label{subsec:5.2.1_occ_outbox_problem}
+
+Giving each microservice its own database and connecting them through background events creates two common data consistency problems:
+
+\begin{enumerate}
+	\item \textbf{The Dual-Write Problem}: When a service handles an action (like booking a seat or canceling a flight), it needs to do two things: save the change to its MongoDB database and send an event to NATS JetStream. If the database save succeeds, but the service crashes or loses network connection before sending the NATS event, other services never find out about the change (for example, an order is created in \texttt{orders}, but the seat is never locked in \texttt{flights}).
+	\item \textbf{Out-of-Order and Duplicate Events}: NATS JetStream guarantees that messages are delivered at least once \cite{nats2024}. However, if a record changes quickly, for example, a manager updates a ticket's price ($v_0 \rightarrow v_1$) right before a customer books it ($v_1 \rightarrow v_2$), then a network delays can cause version $v_2$ to arrive at another service before $v_1$. If the receiving service processes $v_1$ after $v_2$, it will overwrite the newer booking state with old data. In addition, NATS may deliver the same event twice if an acknowledgment (\texttt{ack}) is delayed.
+\end{enumerate}
+
+\subsection{Proposed Solution}
+\label{subsec:5.2.2_occ_outbox_solution}
+
+To prevent lost events and out-of-order updates, the system uses the \textbf{Transactional Outbox Pattern} on the sending side and \textbf{Optimistic Concurrency Control (OCC)} on the receiving side \cite{richardson2018microservices, kung1981optimistic}.
+
+\subsubsection{Producer-Side: Transactional Outbox and Background Worker}
+Each service that publishes events (\texttt{auth}, \texttt{flights}, \texttt{orders}, and \texttt{payments}) has an \texttt{outboxes} collection in its MongoDB database.
+
+When a service updates data, it starts a MongoDB transaction. Inside this single transaction, it saves the main data change (which also increases the record's \texttt{version} number by 1) and inserts an \texttt{Outbox} record containing the event details. Both writes either succeed together or fail together).
+
+A background worker (\texttt{outboxPublisherWorker}) runs every 1 second in each service to send these saved events to NATS JetStream.
+
+\subsubsection{Consumer-Side: Version Checking with OCC}
+On the receiving side, replicated records (e.g. \texttt{Ticket} in \texttt{orders} and \texttt{Order} in \texttt{payments}) track a \texttt{version} number.
+
+When an event with version $v_{\text{event}}$ arrives for a local record currently at version $v_{\text{local}}$, the listener follows three simple rules:
+\begin{equation}
+	\label{eq:occ_decision}
+	\text{Action}(v_{\text{event}}, v_{\text{local}}) =
+	\begin{cases}
+		\text{Skip duplicate } (\texttt{msg.ack()}), & \text{if } v_{\text{event}} \le v_{\text{local}}   \\
+		\text{Apply update } (\texttt{msg.ack()}),   & \text{if } v_{\text{event}} = v_{\text{local}} + 1 \\
+		\text{Retry later } (\texttt{msg.nak()}),    & \text{if } v_{\text{event}} > v_{\text{local}} + 1
+	\end{cases}
+\end{equation}
+
+\subsection{Achieved Results}
+\label{subsec:5.2.3_occ_outbox_results}
+
+Table \ref{tab:occ_outbox_verification} summarizes how the Outbox Pattern, OCC version checks, and unique database index handle common failure cases during automated testing.
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|p{3.6cm}|X|X|}
+		\hline
+		\textbf{Scenario}                                                            & \textbf{Without OCC \& Outbox}                                        & \textbf{With Implemented Solution}                                                                                                    \\ \hline
+		\textbf{Database save fails during booking}                                  & Event might still be sent to NATS, locking a seat for a failed order. & MongoDB transaction rolls back; no outbox record is saved and no event is sent.                                                       \\ \hline
+		\textbf{NATS is down right after database save}                              & The event is lost, leaving services out of sync.                      & The event stays safely in the \texttt{outboxes} table until the background worker can send it.                                        \\ \hline
+		\textbf{Events arrive out of order ($v_3$ before $v_2$)}                     & Old data in $v_2$ overwrites newer data from $v_3$.                   & $v_3$ is rejected with \texttt{msg.nak()}; $v_2$ is applied first ($1 \rightarrow 2$), and $v_3$ is applied next ($2 \rightarrow 3$). \\ \hline
+		\textbf{Duplicate event delivered ($v_{\text{event}} \le v_{\text{local}}$)} & Service runs the logic again, risking duplicate refunds or emails.    & Listener sees the version was already processed and calls \texttt{msg.ack()} without touching the database.                           \\ \hline
+	\end{tabularx}
+	\caption{Failure and concurrency scenarios solved by the Transactional Outbox and OCC implementation.}
+	\label{tab:occ_outbox_verification}
+\end{table}
+
+\section{Cross-Service Code Reuse and Type-Safe Event Contracts via a Shared NPM Package}
+\label{sec:5.3_common_npm_package}
+
+\subsection{Problem Statement}
+\label{subsec:5.3.1_common_problem}
+
+With six separate TypeScript backend services, several core features, including login checks, error formatting, and NATS event handling are needed everywhere. Copy-pasting these files into each service creates three major problems:
+
+\begin{enumerate}
+	\item \textbf{Mismatched Event Formats}: Services communicate using different NATS events. If a developer changes an event field in \texttt{orders} but forgets to update the matching file in \texttt{payments} or \texttt{emails}, TypeScript will not catch the mistake and the services will fail at runtime.
+	\item \textbf{Inconsistent Security and Errors}: Every REST API service needs to verify JWT login cookies, check user roles (\texttt{Customer} vs. \texttt{Manager}), validate request bodies, and return errors in the exact JSON format (\texttt{\{ errors: [\{ message, field? \}] \}}) expected by the frontend. Duplicating this code across five services makes bugs hard to fix everywhere.
+\end{enumerate}
+
+\subsection{Proposed Solution}
+\label{subsec:5.3.2_common_solution}
+
+To share code cleanly without tying the services together, a shared library was built and published to NPM as \texttt{@mint1312-flight-booking/common}. Written in TypeScript and compiled with type definitions (\texttt{.d.ts}), the package provides four main modules:
+
+\begin{enumerate}
+	\item \textbf{Standard Error Classes}: A base \texttt{CustomError} class ensures all errors return an HTTP status code and a error details. It includes subclasses for common errors such as \texttt{BadRequestError} (\texttt{400}), \texttt{NotFoundError} (\texttt{404}), \texttt{DatabaseConnectionError} (\texttt{500}).
+	\item \textbf{Express Middlewares (\texttt{middlewares/})}: Shared middlewares handle common HTTP tasks.
+	\item \textbf{Type-Safe NATS Base Classes and Events (\texttt{events/})}: A central \texttt{Subjects} list defines all event names, and TypeScript interfaces define the exact data fields for each event. The generic \texttt{Publisher<T>} and \texttt{Listener<T>} base classes handle all low-level NATS JetStream setup and force every publisher and listener to match its event interface at compile time.
+	\item \textbf{Shared Status Enums (\texttt{types/})}: Provides shared constants for \texttt{OrderStatus}, \texttt{FlightStatus}, and \texttt{RefundReason} so services never rely on raw strings that could be misspelled.
+\end{enumerate}
+
+\subsection{Achieved Results}
+\label{subsec:5.3.3_common_results}
+
+Table \ref{tab:common_package_impact} shows how much duplicate code was removed by using \texttt{@mint1312-flight-booking/common}.
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|p{3cm}|l|l|X|}
+		\hline
+		\textbf{Module}                              & \textbf{Files in Package}     & \textbf{Used By}         & \textbf{Benefit}                                                                                              \\ \hline
+		\textbf{Error Classes} (\texttt{errors/})    & 7 files                       & 5 services               & Removes 28 duplicate files; keeps error responses identical across all 25 API endpoints.                      \\ \hline
+		\textbf{Middlewares} (\texttt{middlewares/}) & 5 files                       & 5 services               & Removes 20 duplicate files; keeps JWT authentication and role checks in one place.                            \\ \hline
+		\textbf{NATS \& Events} (\texttt{events/})   & 19 files                      & All 6 services           & Checks event types at compile time across 13 publishers and 18 listeners; saves $\approx 90$ duplicate files. \\ \hline
+		\textbf{Status Enums} (\texttt{types/})      & 3 files                       & All 6 services           & Prevents typos in order, flight, and refund statuses.                                                         \\ \hline
+		\textbf{Total}                               & \textbf{34 files (555 lines)} & \textbf{6 Microservices} & \textbf{Avoids over 2,500 lines of repeated code across the backend.}                                         \\ \hline
+	\end{tabularx}
+	\caption{Code savings from using the common NPM package.}
+	\label{tab:common_package_impact}
+\end{table}
+
+\section{Cloud-Native Deployment Process on DigitalOcean Kubernetes (DOKS)}
+\label{sec:5.4_digitalocean_deployment}
+
+\subsection{Problem Statement}
+\label{subsec:5.4.1_deployment_problem}
+
+Moving the platform from a local test cluster to a live cloud server involves five practical challenges:
+
+\begin{enumerate}
+	\item \textbf{Managing 17 Containers on a Budget}: The full system runs 17 pods. Fitting all of these onto a cloud cluster without running out of memory requires careful sizing.
+	\item \textbf{Running MongoDB Replica Sets in Containers}: The default MongoDB image does not supports multi-document transactions, which is needed for the Outbox Pattern.
+	\item \textbf{Ephemeral Container Storage and Data Loss on Pod Restart}: By default, Kubernetes containers write to an ephemeral filesystem. Without persistent storage attached to \texttt{/bitnami/mongodb}, re-applying a Kubernetes manifest, rescheduling a pod, or restarting a container wipes the database clean and deletes all flights, orders, and user records.
+	\item \textbf{Single Public Domain and Webhook Routing}: Users and external webhooks (like Stripe calling \texttt{POST /api/payments/stripe-webhook}) must reach the right microservice through a single domain (\texttt{flight-booking.shop}) while keeping databases and message brokers private. The load balancer must also preserve original client headers so Stripe signature checks pass.
+	\item \textbf{Keeping API Keys Safe}: Secret keys for Stripe, Resend, OpenAI, and JWT signing must never be hardcoded in Docker images or Git files.
+\end{enumerate}
+
+\subsection{Proposed Solution}
+\label{subsec:5.4.2_deployment_solution}
+
+The platform is deployed on \textbf{DigitalOcean Kubernetes (DOKS)} \cite{digitalocean2024, burns2016borg} using Kubernetes configuration files:
+
+\begin{enumerate}
+	\item \textbf{Cost-Effective Cluster Sizing}: The production cluster (\texttt{flight-booking}) uses a 5-node worker pool of Basic Droplets (1 vCPU and 2 GB RAM per node, giving 5 vCPUs and 10 GB RAM in total). Spreading the 17 pods across 5 small nodes prevents memory crashes while keeping costs low.
+	\item \textbf{Cloud Load Balancer with Proxy Protocol}: Applying \texttt{deploy.yaml} sets up the Ingress-NGINX controller and instructs DigitalOcean to create a Regional Cloud Load Balancer. CORS is configured on Ingress-NGINX controller properly so that HTTP headers are passed through intact.
+	\item \textbf{Pre-Configured MongoDB Replica Sets}: Each MongoDB deployment uses the \texttt{bitnami/mongodb} image instead of official version so that transaction support works automatically on startup.
+	\item \textbf{Persistent Database Volumes}: Each of the six MongoDB deployments defines a \texttt{PersistentVolumeClaim} mounted to \texttt{/bitnami/mongodb}. This allows Kubernetes to automatically provision DigitalOcean Block Storage on DOKS, which prevents data loss when pod restarts.
+	\item \textbf{Lightweight Alpine Images}: All services use small Alpine Linux images (\texttt{node:22-alpine}, \texttt{redis:7.4-alpine}, \texttt{nats:2.10-alpine}) to keep containers small and fast to start.
+	\item \textbf{Kubernetes Secrets}: Sensitive keys (\texttt{jwt-secret}, \texttt{stripe-secret}, \texttt{resend-secret}, \texttt{manager-secret}, and \texttt{openai-secret}) are stored directly in the cluster as Kubernetes Secrets and injected as environment variables at runtime.
+\end{enumerate}
+
+\subsection{Achieved Results}
+\label{subsec:5.4.3_deployment_results}
+
+The platform was deployed to DOKS and made available at \texttt{flight-booking.shop}. Table \ref{tab:doks_deployment_outcomes} summarizes the deployment results.
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|p{4.2cm}|X|}
+		\hline
+		\textbf{Area}                  & \textbf{Production Result}                                                                                                            \\ \hline
+		\textbf{Cluster Stability}     & All 17 pods and the NGINX Ingress controller run smoothly across the 5-node cluster (5 vCPUs, 10 GB RAM) without memory crashes.      \\ \hline
+		\textbf{Network Security}      & Only 1 public LoadBalancer IP (ports 80/443) is exposed; all databases, services, and NATS communicate over private internal network. \\ \hline
+		\textbf{Database Transactions} & All 6 MongoDB containers automatically start as \texttt{rs0} replica sets, supporting full Outbox transactions.                       \\ \hline
+		\textbf{Data Persistence}      & 6 DigitalOcean Block Storage PVCs preserve all flights, orders, payments, and user records across pod restarts and re-applies.        \\ \hline
+	\end{tabularx}
+	\caption{Results of deploying the platform on DigitalOcean Kubernetes (DOKS).}
+	\label{tab:doks_deployment_outcomes}
+\end{table}
+
+\section{Automated Path-Filtered CI/CD Pipeline Using GitHub Actions}
+\label{sec:5.5_cicd_github_actions}
+
+\subsection{Problem Statement}
+\label{subsec:5.5.1_cicd_problem}
+
+Managing seven application containers (\texttt{auth}, \texttt{flights}, \texttt{orders}, \texttt{payments}, \texttt{emails}, \texttt{agents}, and \texttt{client}) and 20 Kubernetes files in one repository creates two main workflow problems:
+
+\begin{enumerate}
+	\item \textbf{Slow and Risky Manual Releases}: Running tests, building Docker images, pushing to Docker Hub, and restarting Kubernetes pods by hand for seven services takes a lot of time and makes it easy to deploy untested code by mistake.
+	\item \textbf{Unnecessary Rebuilds in a Monorepo}: If a single CI/CD workflow ran everything on every commit, changing one line in \texttt{emails} would re-run all 205 tests and rebuild all seven Docker images, wasting time and restarting unchanged services in production.
+\end{enumerate}
+
+\subsection{Proposed Solution}
+\label{subsec:5.5.2_cicd_solution}
+
+To automate releases while only touching the services that actually changed, path-filtered GitHub Actions workflows are created in \texttt{.github/workflows/} \cite{githubactions2024}, grouped into three stages:
+
+\begin{enumerate}
+	\item \textbf{Automated Testing on Pull Requests (6 Workflows)}: Six test workflows watch only their own folder (for example, \texttt{paths: ["orders/**"]}). When a pull request changes files in a service, only that service's workflow runs. If any test fails, the pull request is blocked.
+	\item \textbf{Service Deployment on Merge to Main (7 Workflows)}: Seven deployment workflows are triggered when changes to their folder are merged into \texttt{main}. Each workflow:
+	      \begin{enumerate}
+		      \item Checks out the code and builds the production Docker image.
+		      \item Logs into Docker Hub and pushes the new image.
+		      \item Connects to the DigitalOcean cluster.
+		      \item Runs \texttt{kubectl rollout restart deployment <service>-depl} to perform a zero-downtime update, replacing the old pod only after the new one is ready.
+	      \end{enumerate}
+	\item \textbf{Infrastructure Sync (1 Workflow)}: This workflow watches the \texttt{infra/**} folder on \texttt{main} branch. Whenever a Kubernetes YAML file is updated, it automatically re-apllies these changes to the cluster.
+\end{enumerate}
+
+\subsection{Achieved Results}
+\label{subsec:5.5.3_cicd_results}
+
+Table \ref{tab:cicd_pipeline_results} summarizes the 14 GitHub Actions workflows and their benefits.
+
+\begin{table}[H]
+	\centering
+	\small
+	\begin{tabularx}{\textwidth}{|p{4cm}|p{4cm}|X|}
+		\hline
+		\textbf{Workflow Group}                                            & \textbf{Trigger}                                        & \textbf{Benefit}                                                               \\ \hline
+		\textbf{CI Test Workflows} (\texttt{tests-*.yml}, 6 files)         & \texttt{pull\_request} on \texttt{<service>/**}         & Runs up to 205 tests; skips unchanged services to cut test time by up to 80\%. \\ \hline
+		\textbf{CD Service Workflows} (\texttt{deploy-*.yml}, 7 files)     & \texttt{push} to \texttt{main} on \texttt{<service>/**} & Zero-downtime updates in 1--2 minutes for only the changed service.            \\ \hline
+		\textbf{CD Infra Workflow} (\texttt{deploy-manifests.yml}, 1 file) & \texttt{push} to \texttt{main} on \texttt{infra/**}     & Automatically syncs all 20 Kubernetes YAML files with the live cluster.        \\ \hline
+	\end{tabularx}
+	\caption{Summary of the 14 path-filtered GitHub Actions CI/CD workflows.}
+	\label{tab:cicd_pipeline_results}
+\end{table}
+
+\end{document}

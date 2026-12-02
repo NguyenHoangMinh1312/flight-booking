@@ -1,0 +1,22 @@
+\documentclass[../DoAn.tex]{subfiles}
+\begin{document}
+
+\begin{center}
+    \Large{\textbf{ABSTRACT}}\\
+\end{center}
+\vspace{1cm}
+
+Flight ticket booking systems must manage flight schedules, seat availability, reservations, payments, and cancellations reliably. Traditional monolithic architectures can become difficult to maintain and scale as system complexity grows. Although microservices architecture improves modularity and independent deployment, synchronous communication and distributed data management can introduce tight dependencies and consistency challenges.
+
+This thesis adopts an event-driven microservices architecture to reduce service coupling and improve communication between distributed components. Asynchronous event-based communication enables services to operate independently while coordinating business processes such as ticket booking, payment processing, and order cancellation.
+
+The proposed system is a web-based flight ticket booking platform developed using the MERN stack and a messaging system. The application is divided into independent services responsible for specific business functions. Docker is used for containerization, Kubernetes manages deployment and orchestration, and GitHub Actions automates the CI/CD pipeline. The system is deployed on DigitalOcean Kubernetes.
+
+The main contributions include the design and implementation of an event-driven flight booking platform, the integration of asynchronous communication between microservices, and the establishment of an automated deployment workflow. The final system demonstrates the practical application of the proposed architecture, providing a modular foundation for maintainability, independent deployment, and future scalability. Testing and deployment validate the integration of the selected technologies in a working application.
+\begin{flushright}
+\begin{tabular}{@{}c@{}}
+Student\\
+\textit{(Signature and full name)}
+\end{tabular}
+\end{flushright}
+\end{document}
