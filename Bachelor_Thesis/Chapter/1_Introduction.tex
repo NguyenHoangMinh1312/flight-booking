@@ -1,0 +1,75 @@
+\documentclass[../Main.tex]{subfiles}
+\begin{document}
+
+% Lưu ý: \textbf{Trước khi viết ĐATN, sinh viên cần đọc kỹ hướng dẫn và quy định chi tiết} về cách viết ĐATN trong Phụ lục A. Sinh viên tuân theo mẫu tài liệu này để viết báo cáo đồ án tốt nghiệp, vì tài liệu này đã được căn chỉnh, chỉnh sửa theo đúng chuẩn báo cáo kỹ thuật đồ án tốt nghiệp (ISO 7144:1986). Sinh viên viết trực tiếp vào file này, chỉ chỉnh sửa nội dung, và không viết trên file mới.
+
+% \textbf{Khi đóng quyển ĐATN}, sinh viên cần lưu ý tuân thủ hướng dẫn ở phụ lục A.9
+
+% \textbf{SV cần đặc biệt lưu ý cách hành văn}. Mỗi đoạn văn không được quá dài và cần có ý tứ rõ ràng, bao gồm duy nhất một ý chính và các ý phân tích bổ trợ để làm rõ hơn ý chính. Các câu văn trong đoạn phải đầy đủ chủ ngữ vị ngữ, cùng hướng đến chủ đề chung. Câu sau phải liên kết với câu trước, đoạn sau liên kết với đoạn trước. Trong văn phong khoa học, sinh viên không được dùng từ trong văn nói, không dùng các từ phóng đại, thái quá, các từ thiếu khách quan, thiên về cảm xúc, về quan điểm cá nhân như “tuyệt vời”, “cực hay”, “cực kỳ hữu ích”, v.v. Các câu văn cần được tối ưu hóa, đảm bảo rất khó để thể thêm hoặc bớt đi được dù chỉ một từ. Cách diễn đạt cần ngắn gọn, súc tích, không dài dòng.
+
+% Mẫu ĐATN này được thiết kế phù hợp nhất với đa số các đề tài xây dựng phần mềm ứng dụng. Với các dạng đề tài khác (giải pháp, nghiên cứu, phần mềm đặc thù, v.v.), sinh viên dựa trên cấu trúc và hướng dẫn của báo cáo này để đề xuất và trao đổi với giáo viên hướng dẫn để thiết kế khung báo cáo đồ án cho phù hợp. Sinh viên lưu ý \textbf{trong mọi trường hợp, SV luôn phải sử dụng định dạng báo cáo này, và phải đọc kỹ toàn bộ các hướng dẫn từ đầu tới cuối.} Các hướng dẫn không chỉ áp dụng riêng cho đề tài ứng dụng, mà còn phù hợp với các dạng đề tài khác. Ngoài ra, trong mẫu ĐATN này đã được tích hợp một số hướng dẫn dành riêng cho đề tài nghiên cứu.
+
+% Chương 1 có độ dài từ 3 đến 6 trang với các nội dung sau đây
+
+\section{Motivation}
+\label{section:1.1}
+The aviation industry plays an important role in modern transportation, connecting people and businesses across geographical boundaries. As demand for air travel continues to grow, online flight booking services have become increasingly essential, allowing passengers to search for flights, compare prices, reserve seats, and manage their tickets conveniently.
+
+However, managing flight reservations involves several interconnected operations, including seat selection, ticket booking, payment processing, cancellations, and refunds. These operations introduce significant challenges in maintaining data consistency and transaction reliability. For example, simultaneous booking requests may result in double bookings, while payment failures or flight schedule changes may cause inconsistencies in reservation information. Such issues become more difficult to manage during periods of high demand, when systems must process numerous transactions concurrently.
+
+These challenges can lead to financial losses, increased operational
+costs, and dissatisfied customers, affecting both passengers and airlines. Similar problems also exist in other reservation-based industries, such as hotel booking and event ticketing, where transaction reliability and resource availability are essential. Therefore, ensuring the accuracy, reliability, and consistency of flight booking operations is an important challenge in modern digital services.
+
+\section{Objectives and scope of the graduation thesis}
+\label{section:1.2}
+% Sinh viên trước tiên cần trình bày tổng quan các kết quả của các nghiên cứu hiện nay cho bài toán giới thiệu ở phần \ref{section:1.1} (đối với đề tài nghiên cứu), hoặc về các sản phẩm hiện tại/về nhu cầu của người dùng (đối với đề tài ứng dụng). Tiếp đến, sinh viên tiến hành so sánh và đánh giá tổng quan các sản phẩm/nghiên cứu này.
+
+% Dựa trên các phân tích và đánh giá ở trên, sinh viên khái quát lại các hạn chế hiện tại đang gặp phải. Trên cơ sở đó, sinh viên sẽ hướng tới giải quyết vấn đề cụ thể gì, khắc phục hạn chế gì, phát triển phần mềm \textbf{có các chức năng chính gì}, tạo nên đột phá gì, v.v.
+
+% Trong phần này, sinh viên lưu ý chỉ trình bày tổng quan, không đi vào chi tiết của vấn đề hoặc giải pháp. Nội dung chi tiết sẽ được trình bày trong các chương tiếp theo, đặc biệt là trong Chương 5.
+
+Nowadays, many airlines and online travel agencies provide digital platforms that allow customers to search for flights, compare ticket prices, select seats, make payments, and manage reservations. Examples include Vietnam Airlines, Emirates, Lufthansa, and Expedia. These platforms demonstrate the importance of online booking services in modern air transportation and provide a wide range of functionalities to improve customer convenience and operational efficiency.
+
+As the scale and complexity of online services increase, distributed system architectures have become increasingly important in software development. By dividing an application into multiple independent services, distributed systems allow different business functionalities to be developed, deployed, and maintained separately. This approach also provides greater flexibility in scaling individual services according to workload, improving fault isolation, and supporting continuous system development.
+
+In particular, event-driven communication enables independent services to exchange information through asynchronous events. This approach is valuable in flight booking applications, where operations such as ticket reservation, payment processing, booking confirmation, and cancellation involve multiple business components. It allows these operations to coordinate without requiring every service to communicate synchronously with one another.
+
+Based on these concepts, this thesis focuses on developing a flight booking system using an event-driven microservices architecture. The system incorporates essential functionalities, including user authentication, flight searching, seat selection, ticket booking, payment processing, booking management, and cancellation and refund operations. The project aims to demonstrate the applicability of distributed system principles in building a modular, scalable, and reliable flight booking application.
+
+\section{Tentative solution}
+\label{section:1.3}
+% Từ việc xác định rõ nhiệm vụ cần giải quyết ở phần \ref{section:1.2}, sinh viên đề xuất định hướng giải pháp của mình theo trình tự sau: (i) Sinh viên trước tiên trình bày sẽ giải quyết vấn đề theo định hướng, phương pháp, thuật toán, kỹ thuật, hay công nghệ nào; Tiếp theo, (ii) sinh viên mô tả ngắn gọn giải pháp của mình là gì (khi đi theo định hướng/phương pháp nêu trên); và sau cùng, (iii) sinh viên trình bày đóng góp chính của đồ án là gì, kết quả đạt được là gì.
+
+% Sinh viên lưu ý không giải thích hoặc phân tích chi tiết công nghệ/thuật toán trong phần này. Sinh viên chỉ cần nêu tên định hướng công nghệ/thuật toán, mô tả ngắn gọn trong một đến hai câu và giải thích nhanh lý do lựa chọn.
+To address the challenges identified in the previous sections, this project adopts an event-driven microservices architecture to develop a flight booking system. The application is divided into independent services, each responsible for a specific business domain. Services communicate through asynchronous events, allowing business operations to be coordinated while maintaining loose coupling and independent scalability.
+
+The system is developed using the MERN stack, consisting of MongoDB, Express.js, React.js, and Node.js. MongoDB is selected for data storage due to its flexible document-based structure, while React.js provides an interactive user interface. Express.js and Node.js are used to develop the backend services and handle API requests.
+
+Docker and Kubernetes are used for containerization and orchestration, providing consistent deployment environments and facilitating service management and scalability. In addition, NATS JetStream is employed as the messaging infrastructure to support asynchronous communication and event delivery between services. GitHub Actions is used to automate the CI/CD pipeline, while DigitalOcean Kubernetes (DOKS) provides the cloud environment for deploying the application.
+
+The proposed system provides essential flight booking functionalities, including user authentication, flight searching, seat selection, ticket reservation, payment processing, booking management, and cancellation and refund operations. These functionalities are distributed across independent services that coordinate through event-driven communication.
+
+The primary contributions of this project include:
+\begin{itemize}
+    \item Designing and implementing a flight booking system based on an event-driven microservices architecture.
+    \item Applying asynchronous messaging to coordinate business operations across independent services.
+    \item Integrating payment processing and managing booking-related workflows, including cancellations and refunds.
+    \item Establishing an automated CI/CD pipeline and deploying the application to a Kubernetes-based cloud environment.
+\end{itemize}
+The final result is a functional flight booking application that demonstrates the practical application of event-driven microservices, containerization, and cloud-native deployment in a reservation-based system.
+\section{Thesis organization}
+\label{section:1.4}
+
+The remainder of this thesis is organized as follows.
+
+Chapter \ref{chapter:Related_works} surveys existing flight booking platforms, identifies key technical problems in online reservation systems, and defines the functional and non-functional requirements of the project. It also presents the use case diagrams, core business processes, and detailed use case descriptions for customer and manager roles.
+
+Chapter \ref{chapter:Methodology} covers the theoretical background and technical trade-offs behind the chosen technology stack. It compares alternatives and explains why Docker, Kubernetes, MongoDB, NATS JetStream, Redis, Express.js, Next.js, GitHub Actions, and DigitalOcean Kubernetes were selected to meet the system requirements.
+
+Chapter \ref{chapter:Experiment} details the system design, implementation, testing, and cloud deployment. It describes the Event-Driven Microservices Architecture, package and class structures, user interface design, sequence diagrams, and MongoDB database schemas, followed by the implementation of each service, the 205 automated unit and integration tests, and the deployment setup on DigitalOcean Kubernetes.
+
+Chapter \ref{chapter:SolutionAndContribution} summarizes the five main technical contributions of the thesis. It explains how the project solved monolithic bottlenecks with microservices, prevented lost or out-of-order events using the Transactional Outbox Pattern and Optimistic Concurrency Control (OCC), eliminated duplicate code with a shared NPM package, deployed 17 containers on a budget Kubernetes cluster, and automated releases with path-filtered GitHub Actions workflows.
+
+Chapter \ref{chapter:conclusion} concludes the thesis by comparing the developed platform with commercial booking systems, summarizing the achieved results, current limitations, and lessons learned, and outlining future improvements and new features.
+
+\end{document}

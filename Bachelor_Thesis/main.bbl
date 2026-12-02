@@ -1,0 +1,269 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated as
+% required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+\datalist[entry]{none/global//global/global/global}
+  \entry{richardson2018microservices}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=RC}{%
+         family={Richardson},
+         familyi={R\bibinitperiod},
+         given={Chris},
+         giveni={C\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{2}{%
+      {Simon}%
+      {Schuster}%
+    }
+    \strng{namehash}{RC1}
+    \strng{fullhash}{RC1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Microservices patterns: with examples in Java}
+    \field{year}{2018}
+  \endentry
+
+  \entry{express2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=O}{%
+         family={{OpenJS Foundation}},
+         familyi={O\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{O1}
+    \strng{fullhash}{O1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Express: Fast, unopinionated, minimalist web framework for
+  Node.js}
+    \verb{url}
+    \verb https://expressjs.com/
+    \endverb
+    \field{year}{2024}
+    \field{urlday}{15}
+    \field{urlmonth}{03}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{digitalocean2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=D}{%
+         family={{DigitalOcean LLC}},
+         familyi={D\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{D1}
+    \strng{fullhash}{D1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{DigitalOcean Kubernetes (DOKS) Documentation}
+    \verb{url}
+    \verb https://docs.digitalocean.com/products/kubernetes/
+    \endverb
+    \field{year}{2024}
+    \field{urlday}{15}
+    \field{urlmonth}{03}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{newman2021building}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=NS}{%
+         family={Newman},
+         familyi={N\bibinitperiod},
+         given={Sam},
+         giveni={S\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {O'Reilly Media}%
+    }
+    \strng{namehash}{NS1}
+    \strng{fullhash}{NS1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{edition}{2nd}
+    \field{title}{Building microservices: designing fine-grained systems}
+    \field{year}{2021}
+  \endentry
+
+  \entry{fowler2017event}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=FM}{%
+         family={Fowler},
+         familyi={F\bibinitperiod},
+         given={Martin},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{FM1}
+    \strng{fullhash}{FM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{What do you mean by ``Event-Driven''?}
+    \verb{url}
+    \verb https://martinfowler.com/articles/201701-event-driven.html
+    \endverb
+    \field{year}{2017}
+    \field{urlday}{15}
+    \field{urlmonth}{03}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{fowler2006patterns}{book}{}{}
+    \name{author}{1}{}{%
+      {{hash=FM}{%
+         family={Fowler},
+         familyi={F\bibinitperiod},
+         given={Martin},
+         giveni={M\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {Addison-Wesley}%
+    }
+    \strng{namehash}{FM1}
+    \strng{fullhash}{FM1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{Patterns of enterprise application architecture}
+    \field{year}{2002}
+  \endentry
+
+  \entry{nats2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=S}{%
+         family={{Synadia Communications}},
+         familyi={S\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{S1}
+    \strng{fullhash}{S1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{NATS JetStream: Distributed persistence engine}
+    \verb{url}
+    \verb https://docs.nats.io/nats-concepts/jetstream
+    \endverb
+    \field{year}{2024}
+    \field{urlday}{15}
+    \field{urlmonth}{03}
+    \field{urlyear}{2026}
+  \endentry
+
+  \entry{kung1981optimistic}{article}{}{}
+    \name{author}{2}{}{%
+      {{hash=KHT}{%
+         family={Kung},
+         familyi={K\bibinitperiod},
+         given={Hsiang-Tsung},
+         giveni={H\bibinithyphendelim T\bibinitperiod},
+      }}%
+      {{hash=RJT}{%
+         family={Robinson},
+         familyi={R\bibinitperiod},
+         given={John\bibnamedelima T},
+         giveni={J\bibinitperiod\bibinitdelim T\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {ACM New York, NY, USA}%
+    }
+    \strng{namehash}{KHTRJT1}
+    \strng{fullhash}{KHTRJT1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{2}
+    \field{pages}{213\bibrangedash 226}
+    \field{title}{On optimistic methods for concurrency control}
+    \field{volume}{6}
+    \field{journaltitle}{ACM Transactions on Database Systems (TODS)}
+    \field{year}{1981}
+  \endentry
+
+  \entry{burns2016borg}{article}{}{}
+    \name{author}{5}{}{%
+      {{hash=BB}{%
+         family={Burns},
+         familyi={B\bibinitperiod},
+         given={Brendan},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=GB}{%
+         family={Grant},
+         familyi={G\bibinitperiod},
+         given={Brian},
+         giveni={B\bibinitperiod},
+      }}%
+      {{hash=OD}{%
+         family={Oppenheimer},
+         familyi={O\bibinitperiod},
+         given={David},
+         giveni={D\bibinitperiod},
+      }}%
+      {{hash=BE}{%
+         family={Brewer},
+         familyi={B\bibinitperiod},
+         given={Eric},
+         giveni={E\bibinitperiod},
+      }}%
+      {{hash=WJ}{%
+         family={Wilkes},
+         familyi={W\bibinitperiod},
+         given={John},
+         giveni={J\bibinitperiod},
+      }}%
+    }
+    \list{publisher}{1}{%
+      {ACM New York, NY, USA}%
+    }
+    \strng{namehash}{BB+1}
+    \strng{fullhash}{BBGBODBEWJ1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{number}{5}
+    \field{pages}{50\bibrangedash 57}
+    \field{title}{Borg, omega, and kubernetes}
+    \field{volume}{59}
+    \field{journaltitle}{Communications of the ACM}
+    \field{year}{2016}
+  \endentry
+
+  \entry{githubactions2024}{misc}{}{}
+    \name{author}{1}{}{%
+      {{hash=G}{%
+         family={{GitHub Inc.}},
+         familyi={G\bibinitperiod},
+      }}%
+    }
+    \strng{namehash}{G1}
+    \strng{fullhash}{G1}
+    \field{labelnamesource}{author}
+    \field{labeltitlesource}{title}
+    \field{title}{GitHub Actions: Automate your workflow from idea to
+  production}
+    \verb{url}
+    \verb https://docs.github.com/en/actions
+    \endverb
+    \field{year}{2024}
+    \field{urlday}{15}
+    \field{urlmonth}{03}
+    \field{urlyear}{2026}
+  \endentry
+\enddatalist
+\endinput
