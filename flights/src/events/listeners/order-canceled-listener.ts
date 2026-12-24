@@ -27,8 +27,12 @@ export class OrderCanceledListener extends Listener<OrderCanceledEvent> {
     try {
       session.startTransaction();
 
-      // save the ticket
-      ticket.set({ orderId: undefined });
+      // Set the order id associated with the ticket to undefined
+      // We also update the ticket price, in case the order is refunded after a flight ticket price is updated
+      const mapping = new Map();
+      const classConfig = ticket.flight.classConfig;
+      classConfig.forEach((item) => mapping.set(item.class, item.price));
+      ticket.set({ orderId: undefined, price: mapping.get(ticket.class) });
       await ticket.save({ session });
 
       // save event to outbox

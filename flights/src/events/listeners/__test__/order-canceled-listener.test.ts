@@ -132,3 +132,40 @@ it("Acks the message without updating the ticket or saving an outbox event if or
   expect(outboxEvents).toHaveLength(0);
   expect(msg.ack).toHaveBeenCalledTimes(1);
 });
+
+it("Updates the ticket price and outbox payload to match the flight's updated class price", async () => {
+  const { listener, flight, ticket, data, msg } = await setup();
+
+  const updatedPrice = 300000;
+  flight.set({
+    classConfig: flight.classConfig.map((item) =>
+      item.class === FlightClass.Economy
+        ? { ...item, price: updatedPrice }
+        : item,
+    ),
+  });
+  await flight.save();
+
+  await listener.onMessage(data, msg);
+
+  const updatedTicket = await Ticket.findById(ticket.id);
+  expect(updatedTicket).toBeDefined();
+  expect(updatedTicket!.orderId).toBeUndefined();
+  expect(updatedTicket!.price).toEqual(updatedPrice);
+  expect(updatedTicket!.version).toEqual(ticket.version + 1);
+
+  const outboxEvents = await Outbox.find({});
+  expect(outboxEvents).toHaveLength(1);
+  expect(outboxEvents[0]!.eventType).toEqual(Subjects.TicketUpdated);
+  expect(outboxEvents[0]!.payload).toMatchObject({
+    id: ticket.id,
+    version: ticket.version + 1,
+    price: updatedPrice,
+    class: ticket.class,
+    status: ticket.status,
+    seat: ticket.seat,
+    departureAirport: flight.departure.airport,
+    arrivalAirport: flight.arrival.airport,
+  });
+  expect(msg.ack).toHaveBeenCalledTimes(1);
+});
