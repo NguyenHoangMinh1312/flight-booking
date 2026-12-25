@@ -1,0 +1,161 @@
+\ttl@change@i {\@ne }{chapter}{0.0cm}{\bfseries \vspace {0.3cm}}{{\bfseries {\scshape } CHAPTER \thecontentslabel .\ }}{}{\titlerule *[0.3pc]{.}\contentspage }\relax 
+\ttl@change@v {chapter}{}{}{}\relax 
+\ttl@change@i {\@ne }{section}{0.0cm}{\vspace {0.3cm}}{\thecontentslabel \ }{}{\titlerule *[0.3pc]{.}\contentspage }\relax 
+\ttl@change@v {section}{}{}{}\relax 
+\ttl@change@i {\@ne }{subsection}{1.0cm}{\vspace {0.3cm}}{\thecontentslabel \ }{}{\titlerule *[0.3pc]{.}\contentspage }\relax 
+\ttl@change@v {subsection}{}{}{}\relax 
+\thispagestyle {empty}
+\contentsline {chapter}{\numberline {1}INTRODUCTION}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Motivation}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Objectives and scope of the graduation thesis}{1}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Tentative solution}{2}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Thesis organization}{3}{section.1.4}%
+\contentsline {chapter}{\numberline {2}REQUIREMENT SURVEY AND ANALYSIS}{5}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Status survey}{5}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Survey of Existing Flight Booking Systems}{5}{subsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {a}Vietnam Airlines}{5}{subsubsection.2.1.1.1}%
+\contentsline {subsubsection}{\numberline {b}Traveloka}{5}{subsubsection.2.1.1.2}%
+\contentsline {subsection}{\numberline {2.1.2}Analysis and Evaluation of Existing Solutions}{5}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}Identified Problems and Proposed Requirements}{6}{subsection.2.1.3}%
+\contentsline {subsubsection}{\numberline {a}Identified Problems}{6}{subsubsection.2.1.3.1}%
+\contentsline {subsubsection}{\numberline {b}Proposed Requirements}{6}{subsubsection.2.1.3.2}%
+\contentsline {section}{\numberline {2.2}Functional Overview}{8}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}General use case diagram}{8}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Business process}{9}{subsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {a}Purchase a ticket}{9}{subsubsection.2.2.2.1}%
+\contentsline {subsubsection}{\numberline {b}Refund order}{10}{subsubsection.2.2.2.2}%
+\contentsline {subsubsection}{\numberline {c}Cancel flight}{10}{subsubsection.2.2.2.3}%
+\contentsline {section}{\numberline {2.3}Functional description}{11}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Description of use case Sign up}{11}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}Description of use case Pay order}{12}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}Description of use case Refund order}{12}{subsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.3.4}Description of use case Update flight}{13}{subsection.2.3.4}%
+\contentsline {subsection}{\numberline {2.3.5}Description of use case Cancel flight}{14}{subsection.2.3.5}%
+\contentsline {section}{\numberline {2.4}Non-functional requirement}{14}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Reliability \& Fault Tolerance}{14}{subsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {a}High Availability and Service Isolation}{14}{subsubsection.2.4.1.1}%
+\contentsline {subsubsection}{\numberline {b}Distributed Data Consistency}{15}{subsubsection.2.4.1.2}%
+\contentsline {subsection}{\numberline {2.4.2}Security \& Data Privacy}{15}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Scalability}{15}{subsection.2.4.3}%
+\contentsline {subsection}{\numberline {2.4.4}Usability \& User Experience}{15}{subsection.2.4.4}%
+\contentsline {chapter}{\numberline {3}THEORETICAL BACKGROUND AND TECHNOLOGIES}{16}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Docker}{16}{section.3.1}%
+\contentsline {subsection}{\numberline {3.1.1}Theoretical Background}{16}{subsection.3.1.1}%
+\contentsline {subsection}{\numberline {3.1.2}Mapping Solutions to Chapter 2 Requirements}{16}{subsection.3.1.2}%
+\contentsline {subsection}{\numberline {3.1.3}Alternative Approaches and Selection Justification}{16}{subsection.3.1.3}%
+\contentsline {section}{\numberline {3.2}Kubernetes}{17}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Theoretical Background}{17}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Problem-Solution Mapping to Chapter 2 Requirements}{18}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Alternative Approaches and Selection Justification}{18}{subsection.3.2.3}%
+\contentsline {section}{\numberline {3.3}MongoDB}{18}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Theoretical Background}{18}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Problem-Solution Mapping to Chapter 2 Requirements}{19}{subsection.3.3.2}%
+\contentsline {subsection}{\numberline {3.3.3}Alternative Approaches and Selection Justification}{19}{subsection.3.3.3}%
+\contentsline {section}{\numberline {3.4}NATS JetStream}{19}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Theoretical Background}{19}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Problem-Solution Mapping to Chapter 2 Requirements}{19}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Alternative Approaches and Selection Justification}{20}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5}Redis and In-Memory Job Processing}{20}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Theoretical Background}{20}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Problem-Solution Mapping to Chapter 2 Requirements}{20}{subsection.3.5.2}%
+\contentsline {subsection}{\numberline {3.5.3}Alternative Approaches and Selection Justification}{21}{subsection.3.5.3}%
+\contentsline {section}{\numberline {3.6}Transactional Outbox Pattern}{22}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Theoretical Background}{22}{subsection.3.6.1}%
+\contentsline {section}{\numberline {3.7}Optimistic Concurrency Control (OCC)}{22}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Theoretical Background}{22}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Problem-Solution Mapping to Chapter 2 Requirements}{23}{subsection.3.7.2}%
+\contentsline {section}{\numberline {3.8}Express.js and TypeScript Backend Ecosystem}{23}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Theoretical Background}{23}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Problem-Solution Mapping to Chapter 2 Requirements}{23}{subsection.3.8.2}%
+\contentsline {subsection}{\numberline {3.8.3}Alternative Approaches and Selection Justification}{24}{subsection.3.8.3}%
+\contentsline {section}{\numberline {3.9}GitHub Actions for CI/CD Automation}{24}{section.3.9}%
+\contentsline {subsection}{\numberline {3.9.1}Theoretical Background}{24}{subsection.3.9.1}%
+\contentsline {subsection}{\numberline {3.9.2}Problem-Solution Mapping to Chapter 2 Requirements}{24}{subsection.3.9.2}%
+\contentsline {section}{\numberline {3.10}DigitalOcean Cloud Platform}{25}{section.3.10}%
+\contentsline {subsection}{\numberline {3.10.1}Theoretical Background}{25}{subsection.3.10.1}%
+\contentsline {subsection}{\numberline {3.10.2}Problem-Solution Mapping to Chapter 2 Requirements}{25}{subsection.3.10.2}%
+\contentsline {subsection}{\numberline {3.10.3}Alternative Approaches and Selection Justification}{25}{subsection.3.10.3}%
+\contentsline {chapter}{\numberline {4}DESIGN, IMPLEMENTATION, AND EVALUATION}{26}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Architecture design}{26}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Software architecture selection}{26}{subsection.4.1.1}%
+\contentsline {subsubsection}{\numberline {a}Theoretical Overview of Selected Architectures}{26}{subsubsection.4.1.1.1}%
+\contentsline {subsubsection}{\numberline {b}System-Level Application: Event-Driven Microservices}{26}{subsubsection.4.1.1.2}%
+\contentsline {subsubsection}{\numberline {c}Service-Level Application: Customized Layered MVC-Service Pattern}{28}{subsubsection.4.1.1.3}%
+\contentsline {subsection}{\numberline {4.1.2}Overall design}{28}{subsection.4.1.2}%
+\contentsline {subsubsection}{\numberline {a}Backend Package Structure}{29}{subsubsection.4.1.2.1}%
+\contentsline {subsubsection}{\numberline {b}Frontend Package Structure}{30}{subsubsection.4.1.2.2}%
+\contentsline {subsection}{\numberline {4.1.3}Detailed package design}{31}{subsection.4.1.3}%
+\contentsline {subsubsection}{\numberline {a}\texttt {agents} Service}{31}{subsubsection.4.1.3.1}%
+\contentsline {subsubsection}{\numberline {b}\texttt {auth} Service}{32}{subsubsection.4.1.3.2}%
+\contentsline {subsubsection}{\numberline {c}\texttt {common} Shared Package}{33}{subsubsection.4.1.3.3}%
+\contentsline {subsubsection}{\numberline {d}\texttt {emails} Service}{33}{subsubsection.4.1.3.4}%
+\contentsline {subsubsection}{\numberline {e}\texttt {flights} Service}{34}{subsubsection.4.1.3.5}%
+\contentsline {subsubsection}{\numberline {f}\texttt {orders} Service}{35}{subsubsection.4.1.3.6}%
+\contentsline {subsubsection}{\numberline {g}\texttt {payments} Service}{36}{subsubsection.4.1.3.7}%
+\contentsline {section}{\numberline {4.2}Detailed design}{37}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}User interface design}{37}{subsection.4.2.1}%
+\contentsline {subsubsection}{\numberline {a}Target Display Specifications}{37}{subsubsection.4.2.1.1}%
+\contentsline {subsubsection}{\numberline {b}UI Design Standards and Conventions}{38}{subsubsection.4.2.1.2}%
+\contentsline {subsubsection}{\numberline {c}Key Interface Designs}{38}{subsubsection.4.2.1.3}%
+\contentsline {subsection}{\numberline {4.2.2}Layer design}{41}{subsection.4.2.2}%
+\contentsline {subsubsection}{\numberline {a}Place Order}{41}{subsubsection.4.2.2.1}%
+\contentsline {subsubsection}{\numberline {b}Pay Order}{42}{subsubsection.4.2.2.2}%
+\contentsline {subsubsection}{\numberline {c}Create Flight}{43}{subsubsection.4.2.2.3}%
+\contentsline {subsubsection}{\numberline {d}Cancel Flight}{43}{subsubsection.4.2.2.4}%
+\contentsline {subsection}{\numberline {4.2.3}Database design}{45}{subsection.4.2.3}%
+\contentsline {subsubsection}{\numberline {a}Agents Service Database}{45}{subsubsection.4.2.3.1}%
+\contentsline {subsubsection}{\numberline {b}Auth Service Database}{46}{subsubsection.4.2.3.2}%
+\contentsline {subsubsection}{\numberline {c}Emails Service Database}{46}{subsubsection.4.2.3.3}%
+\contentsline {subsubsection}{\numberline {d}Flights Service Database}{47}{subsubsection.4.2.3.4}%
+\contentsline {subsubsection}{\numberline {e}Orders Service Database}{48}{subsubsection.4.2.3.5}%
+\contentsline {subsubsection}{\numberline {f}Payments Service Database}{48}{subsubsection.4.2.3.6}%
+\contentsline {section}{\numberline {4.3}Application Building}{49}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Libraries and Tools}{49}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Achievement}{50}{subsection.4.3.2}%
+\contentsline {subsection}{\numberline {4.3.3}Illustration of main functions}{52}{subsection.4.3.3}%
+\contentsline {subsubsection}{\numberline {a}Home Page}{52}{subsubsection.4.3.3.1}%
+\contentsline {subsubsection}{\numberline {b}Customer's Flight Details Page}{53}{subsubsection.4.3.3.2}%
+\contentsline {subsubsection}{\numberline {c}Customer Stripe Payment Page}{53}{subsubsection.4.3.3.3}%
+\contentsline {subsubsection}{\numberline {d}Manager Create Flight Page}{54}{subsubsection.4.3.3.4}%
+\contentsline {subsubsection}{\numberline {e}Manager Update Flight Page}{54}{subsubsection.4.3.3.5}%
+\contentsline {section}{\numberline {4.4}Testing}{55}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Testing Environment and Methodology}{55}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Test Case Design for Core Functionalities}{56}{subsection.4.4.2}%
+\contentsline {subsection}{\numberline {4.4.3}Summary of Test Results}{58}{subsection.4.4.3}%
+\contentsline {section}{\numberline {4.5}Deployment}{58}{section.4.5}%
+\contentsline {subsection}{\numberline {4.5.1}Infrastructure and Cluster Configuration}{59}{subsection.4.5.1}%
+\contentsline {subsection}{\numberline {4.5.2}Kubernetes Deployment Topology }{59}{subsection.4.5.2}%
+\contentsline {subsection}{\numberline {4.5.3}Secrets Management}{60}{subsection.4.5.3}%
+\contentsline {subsection}{\numberline {4.5.4}Automated CI/CD Pipeline}{60}{subsection.4.5.4}%
+\contentsline {chapter}{\numberline {5}SOLUTION AND CONTRIBUTION}{62}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Event-Driven Microservices Architecture over Monolithic Design}{62}{section.5.1}%
+\contentsline {subsection}{\numberline {5.1.1}Problem Statement}{62}{subsection.5.1.1}%
+\contentsline {subsection}{\numberline {5.1.2}Proposed Architectural Solution}{62}{subsection.5.1.2}%
+\contentsline {subsection}{\numberline {5.1.3}Achieved Results}{63}{subsection.5.1.3}%
+\contentsline {section}{\numberline {5.2}Efficient Asynchronous Event Handling Using OCC and the Transactional Outbox Pattern}{64}{section.5.2}%
+\contentsline {subsection}{\numberline {5.2.1}Problem Statement}{64}{subsection.5.2.1}%
+\contentsline {subsection}{\numberline {5.2.2}Proposed Solution}{64}{subsection.5.2.2}%
+\contentsline {subsubsection}{\numberline {a}Producer-Side: Transactional Outbox and Background Worker}{64}{subsubsection.5.2.2.1}%
+\contentsline {subsubsection}{\numberline {b}Consumer-Side: Version Checking with OCC}{64}{subsubsection.5.2.2.2}%
+\contentsline {subsection}{\numberline {5.2.3}Achieved Results}{65}{subsection.5.2.3}%
+\contentsline {section}{\numberline {5.3}Cross-Service Code Reuse and Type-Safe Event Contracts via a Shared NPM Package}{65}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Problem Statement}{65}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Proposed Solution}{66}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Achieved Results}{66}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}Cloud-Native Deployment Process on DigitalOcean Kubernetes (DOKS)}{67}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Problem Statement}{67}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Proposed Solution}{68}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Achieved Results}{68}{subsection.5.4.3}%
+\contentsline {section}{\numberline {5.5}Automated Path-Filtered CI/CD Pipeline Using GitHub Actions}{69}{section.5.5}%
+\contentsline {subsection}{\numberline {5.5.1}Problem Statement}{69}{subsection.5.5.1}%
+\contentsline {subsection}{\numberline {5.5.2}Proposed Solution}{69}{subsection.5.5.2}%
+\contentsline {subsection}{\numberline {5.5.3}Achieved Results}{70}{subsection.5.5.3}%
+\contentsline {chapter}{\numberline {6}CONCLUSION AND FUTURE WORK}{71}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Conclusion}{71}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Comparison with Existing Systems}{71}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Achieved Results and Key Contributions}{71}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}Current Limitations}{72}{subsection.6.1.3}%
+\contentsline {subsection}{\numberline {6.1.4}Lessons Learned}{72}{subsection.6.1.4}%
+\contentsline {section}{\numberline {6.2}Future Work}{72}{section.6.2}%
+\contentsline {chapter}{REFERENCE}{74}{section*.70}%
+\contentsfinish 

@@ -1,0 +1,41 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces General use case diagram}}{8}{figure.caption.8}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Purchase ticket process}}{9}{figure.caption.9}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Refund order process}}{10}{figure.caption.10}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Cancel flight process}}{10}{figure.caption.11}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces \href {https://www.lotharschulz.info/2022/12/08/cdc-and-outbox-pattern-same-same-but-different/}{Transactional Outbox Pattern visualization}}}{22}{figure.caption.22}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Backend Package Diagram}}{29}{figure.caption.26}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Frontend Package Diagram}}{30}{figure.caption.27}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces \texttt {agents} service detailed package design}}{31}{figure.caption.28}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces \texttt {auth} service detailed package design}}{32}{figure.caption.29}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces \texttt {common} detailed package design}}{33}{figure.caption.30}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces \texttt {emails} detailed package design}}{34}{figure.caption.31}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces \texttt {flights} detailed package design}}{35}{figure.caption.32}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces \texttt {orders} detailed package design}}{36}{figure.caption.33}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces \texttt {payments} detailed package design}}{37}{figure.caption.34}%
+\contentsline {figure}{\numberline {4.10}{\ignorespaces Mockup design for customer flight search and flight listing}}{39}{figure.caption.36}%
+\contentsline {figure}{\numberline {4.11}{\ignorespaces Mockup design for flight details and interactive seat selection}}{39}{figure.caption.37}%
+\contentsline {figure}{\numberline {4.12}{\ignorespaces Mockup design for reservation review, countdown timer, and Stripe checkout}}{40}{figure.caption.38}%
+\contentsline {figure}{\numberline {4.13}{\ignorespaces Mockup design for manager flight management and creation}}{40}{figure.caption.39}%
+\contentsline {figure}{\numberline {4.14}{\ignorespaces Sequence diagram for place order use case.}}{41}{figure.caption.40}%
+\contentsline {figure}{\numberline {4.15}{\ignorespaces Sequence diagram for pay order use case.}}{42}{figure.caption.41}%
+\contentsline {figure}{\numberline {4.16}{\ignorespaces Sequence diagram for create flight use case.}}{43}{figure.caption.42}%
+\contentsline {figure}{\numberline {4.17}{\ignorespaces Sequence diagram for cancel flight use case.}}{44}{figure.caption.43}%
+\contentsline {figure}{\numberline {4.18}{\ignorespaces ERD Diagram for \texttt {agents} service.}}{46}{figure.caption.44}%
+\contentsline {figure}{\numberline {4.19}{\ignorespaces ERD Diagram for \texttt {auth} service.}}{46}{figure.caption.45}%
+\contentsline {figure}{\numberline {4.20}{\ignorespaces ERD Diagram for \texttt {emails} service.}}{47}{figure.caption.46}%
+\contentsline {figure}{\numberline {4.21}{\ignorespaces ERD Diagram for \texttt {flights} service.}}{47}{figure.caption.47}%
+\contentsline {figure}{\numberline {4.22}{\ignorespaces ERD Diagram for \texttt {orders} service.}}{48}{figure.caption.48}%
+\contentsline {figure}{\numberline {4.23}{\ignorespaces ERD Diagram for \texttt {payments} service.}}{49}{figure.caption.49}%
+\contentsline {figure}{\numberline {4.24}{\ignorespaces Customer home page.}}{53}{figure.caption.54}%
+\contentsline {figure}{\numberline {4.25}{\ignorespaces Customer's flight details page.}}{53}{figure.caption.55}%
+\contentsline {figure}{\numberline {4.26}{\ignorespaces Customer Stripe payment page.}}{54}{figure.caption.56}%
+\contentsline {figure}{\numberline {4.27}{\ignorespaces Manager create flight page.}}{54}{figure.caption.57}%
+\contentsline {figure}{\numberline {4.28}{\ignorespaces Manager update flight page.}}{55}{figure.caption.58}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsfinish 
+\contentsfinish 

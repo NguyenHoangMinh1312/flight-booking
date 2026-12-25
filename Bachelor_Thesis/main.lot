@@ -1,0 +1,37 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Comparison of Existing Flight Booking Systems}}{6}{table.caption.7}%
+\contentsline {table}{\numberline {2.2}{\ignorespaces Alternative flows for \textit {Sign up} use case}}{11}{table.caption.12}%
+\contentsline {table}{\numberline {2.3}{\ignorespaces Alternative flows for \textit {Pay order} use case}}{12}{table.caption.13}%
+\contentsline {table}{\numberline {2.4}{\ignorespaces Alternative flows for \textit {Refund order} use case}}{13}{table.caption.14}%
+\contentsline {table}{\numberline {2.5}{\ignorespaces Alternative flows for \textit {Update flight} use case}}{14}{table.caption.15}%
+\contentsline {table}{\numberline {2.6}{\ignorespaces Alternative flows for \textit {Cancel flight} use case}}{14}{table.caption.16}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Comparison of virtualization and isolation technologies}}{17}{table.caption.17}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Comparison of container orchestration platforms}}{18}{table.caption.18}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Comparison of primary database technologies}}{19}{table.caption.19}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Comparison of inter-service messaging technologies}}{20}{table.caption.20}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Comparison of delayed job and scheduling mechanisms}}{21}{table.caption.21}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Comparison of backend application frameworks}}{24}{table.caption.23}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Comparison of cloud platforms and managed Kubernetes offerings}}{25}{table.caption.24}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces Mapping of system-level architectural components in the flight booking project}}{27}{table.caption.25}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Target display specifications for the web interface}}{38}{table.caption.35}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Programming languages, frameworks, and application libraries used in the project.}}{49}{table.caption.50}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Databases, external APIs, testing frameworks, and infrastructure tools used in the project.}}{50}{table.caption.51}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Roles, responsibilities, and technical specifications of system components.}}{51}{table.caption.52}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Codebase statistics by microservice and project deliverables.}}{52}{table.caption.53}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Test cases for flight creation and automated ticket generation (\texttt {flights} service).}}{56}{table.caption.59}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Test cases for ticket reservation and order cancellation (\texttt {orders} service).}}{57}{table.caption.60}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Test cases for Stripe payment confirmation and event-driven refund orchestration (\texttt {payments} and \texttt {orders} services).}}{58}{table.caption.61}%
+\contentsline {table}{\numberline {4.10}{\ignorespaces Summary of automated integration and unit test execution results across backend microservices.}}{58}{table.caption.62}%
+\contentsline {table}{\numberline {4.11}{\ignorespaces Hardware and infrastructure configuration for the DigitalOcean Kubernetes (DOKS) deployment.}}{59}{table.caption.63}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Comparison between a monolithic setup and the implemented Event-Driven Microservices platform.}}{63}{table.caption.64}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Failure and concurrency scenarios solved by the Transactional Outbox and OCC implementation.}}{65}{table.caption.65}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Code savings from using the common NPM package.}}{67}{table.caption.66}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Results of deploying the platform on DigitalOcean Kubernetes (DOKS).}}{69}{table.caption.67}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Summary of the 14 path-filtered GitHub Actions CI/CD workflows.}}{70}{table.caption.68}%
+\addvspace {10\p@ }
+\contentsfinish 
+\contentsfinish 

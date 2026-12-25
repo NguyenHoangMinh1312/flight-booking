@@ -1,0 +1,4004 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.1)  25 DEC 2026 10:24
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**main.tex
+(./main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-03-20>
+(/usr/share/texlive/texmf-dist/tex/latex/base/report.cls
+Document Class: report 2025/01/22 v1.4n Standard LaTeX document class
+(/usr/share/texlive/texmf-dist/tex/latex/base/size10.clo
+File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@chapter=\count276
+\c@section=\count277
+\c@subsection=\count278
+\c@subsubsection=\count279
+\c@paragraph=\count280
+\c@subparagraph=\count281
+\c@figure=\count282
+\c@table=\count283
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen150
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty
+
+LaTeX Warning: You have requested release `2026/06/01' of LaTeX,
+               but only release `2025-11-01' is available.
+
+Package: array 2026/01/25 v2.7a Tabular extension package (FMi)
+\col@sep=\dimen151
+\ar@mcellbox=\box53
+\extrarowheight=\dimen152
+\NC@list=\toks17
+\extratabsurround=\skip51
+\backup@length=\skip52
+\ar@cellbox=\box54
+)
+\TX@col@width=\dimen153
+\TX@old@table=\dimen154
+\TX@old@col=\dimen155
+\TX@target=\dimen156
+\TX@delta=\dimen157
+\TX@cols=\count284
+\TX@ftn=\toks18
+) (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrextend.sty
+Package: scrextend 2026/02/02 v3.49.2 KOMA-Script package (extend other classes
+ with features of KOMA-Script classes)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrkbase.sty
+Package: scrkbase 2026/02/02 v3.49.2 KOMA-Script package (KOMA-Script-dependent
+ basics and keyval usage)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrbase.sty
+Package: scrbase 2026/02/02 v3.49.2 KOMA-Script package (KOMA-Script-independen
+t basics and keyval usage)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+Package: scrlfile 2026/02/02 v3.49.2 KOMA-Script package (file load hooks)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+Package: scrlfile-hook 2026/02/02 v3.49.2 KOMA-Script package (using LaTeX hook
+s)
+
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty
+Package: scrlogo 2026/02/02 v3.49.2 KOMA-Script package (logo)
+)))
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks19
+)
+Applying: [2021/05/01] Usage of raw or classic option list on input line 254.
+Already applied: [0000/00/00] Usage of raw or classic option list on input line
+ 370.
+)))
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <13> not available
+(Font)              size <12> substituted on input line 4.
+
+(/usr/share/texlive/texmf-dist/tex/latex/vntex/vietnam.sty
+Package: vietnam 2009/07/12 v1.3 support for Vietnamese
+
+(/usr/share/texlive/texmf-dist/tex/latex/base/ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+
+(/usr/share/texlive/texmf-dist/tex/latex/vntex/t5enc.def
+File: t5enc.def 2006/11/21 v1.4 Vietnamese T5 encoding
+Now handling font encoding T5 ...
+... processing UTF-8 mapping file for font encoding T5
+
+(/usr/share/texlive/texmf-dist/tex/latex/vntex/t5enc.dfu
+File: t5enc.dfu 2006/08/19 v1.1 UTF8 support for Vietnamese
+   defining Unicode char U+00AB (decimal 171)
+   defining Unicode char U+00BB (decimal 187)
+   defining Unicode char U+00C0 (decimal 192)
+   defining Unicode char U+00C1 (decimal 193)
+   defining Unicode char U+00C2 (decimal 194)
+   defining Unicode char U+00C3 (decimal 195)
+   defining Unicode char U+00C8 (decimal 200)
+   defining Unicode char U+00C9 (decimal 201)
+   defining Unicode char U+00CA (decimal 202)
+   defining Unicode char U+00CC (decimal 204)
+   defining Unicode char U+00CD (decimal 205)
+   defining Unicode char U+00D2 (decimal 210)
+   defining Unicode char U+00D3 (decimal 211)
+   defining Unicode char U+00D4 (decimal 212)
+   defining Unicode char U+00D5 (decimal 213)
+   defining Unicode char U+00D9 (decimal 217)
+   defining Unicode char U+00DA (decimal 218)
+   defining Unicode char U+00DD (decimal 221)
+   defining Unicode char U+00E0 (decimal 224)
+   defining Unicode char U+00E1 (decimal 225)
+   defining Unicode char U+00E2 (decimal 226)
+   defining Unicode char U+00E3 (decimal 227)
+   defining Unicode char U+00E8 (decimal 232)
+   defining Unicode char U+00E9 (decimal 233)
+   defining Unicode char U+00EA (decimal 234)
+   defining Unicode char U+00EC (decimal 236)
+   defining Unicode char U+00ED (decimal 237)
+   defining Unicode char U+00F2 (decimal 242)
+   defining Unicode char U+00F3 (decimal 243)
+   defining Unicode char U+00F4 (decimal 244)
+   defining Unicode char U+00F5 (decimal 245)
+   defining Unicode char U+00F9 (decimal 249)
+   defining Unicode char U+00FA (decimal 250)
+   defining Unicode char U+00FD (decimal 253)
+   defining Unicode char U+0102 (decimal 258)
+   defining Unicode char U+0103 (decimal 259)
+   defining Unicode char U+0110 (decimal 272)
+   defining Unicode char U+0111 (decimal 273)
+   defining Unicode char U+0128 (decimal 296)
+   defining Unicode char U+0129 (decimal 297)
+   defining Unicode char U+0131 (decimal 305)
+   defining Unicode char U+0168 (decimal 360)
+   defining Unicode char U+0169 (decimal 361)
+   defining Unicode char U+01A0 (decimal 416)
+   defining Unicode char U+01A1 (decimal 417)
+   defining Unicode char U+01AF (decimal 431)
+   defining Unicode char U+01B0 (decimal 432)
+   defining Unicode char U+1EA0 (decimal 7840)
+   defining Unicode char U+1EA1 (decimal 7841)
+   defining Unicode char U+1EA2 (decimal 7842)
+   defining Unicode char U+1EA3 (decimal 7843)
+   defining Unicode char U+1EA4 (decimal 7844)
+   defining Unicode char U+1EA5 (decimal 7845)
+   defining Unicode char U+1EA6 (decimal 7846)
+   defining Unicode char U+1EA7 (decimal 7847)
+   defining Unicode char U+1EA8 (decimal 7848)
+   defining Unicode char U+1EA9 (decimal 7849)
+   defining Unicode char U+1EAA (decimal 7850)
+   defining Unicode char U+1EAB (decimal 7851)
+   defining Unicode char U+1EAC (decimal 7852)
+   defining Unicode char U+1EAD (decimal 7853)
+   defining Unicode char U+1EAE (decimal 7854)
+   defining Unicode char U+1EAF (decimal 7855)
+   defining Unicode char U+1EB0 (decimal 7856)
+   defining Unicode char U+1EB1 (decimal 7857)
+   defining Unicode char U+1EB2 (decimal 7858)
+   defining Unicode char U+1EB3 (decimal 7859)
+   defining Unicode char U+1EB4 (decimal 7860)
+   defining Unicode char U+1EB5 (decimal 7861)
+   defining Unicode char U+1EB6 (decimal 7862)
+   defining Unicode char U+1EB7 (decimal 7863)
+   defining Unicode char U+1EB8 (decimal 7864)
+   defining Unicode char U+1EB9 (decimal 7865)
+   defining Unicode char U+1EBA (decimal 7866)
+   defining Unicode char U+1EBB (decimal 7867)
+   defining Unicode char U+1EBC (decimal 7868)
+   defining Unicode char U+1EBD (decimal 7869)
+   defining Unicode char U+1EBE (decimal 7870)
+   defining Unicode char U+1EBF (decimal 7871)
+   defining Unicode char U+1EC0 (decimal 7872)
+   defining Unicode char U+1EC1 (decimal 7873)
+   defining Unicode char U+1EC2 (decimal 7874)
+   defining Unicode char U+1EC3 (decimal 7875)
+   defining Unicode char U+1EC4 (decimal 7876)
+   defining Unicode char U+1EC5 (decimal 7877)
+   defining Unicode char U+1EC6 (decimal 7878)
+   defining Unicode char U+1EC7 (decimal 7879)
+   defining Unicode char U+1EC8 (decimal 7880)
+   defining Unicode char U+1EC9 (decimal 7881)
+   defining Unicode char U+1ECA (decimal 7882)
+   defining Unicode char U+1ECB (decimal 7883)
+   defining Unicode char U+1ECC (decimal 7884)
+   defining Unicode char U+1ECD (decimal 7885)
+   defining Unicode char U+1ECE (decimal 7886)
+   defining Unicode char U+1ECF (decimal 7887)
+   defining Unicode char U+1ED0 (decimal 7888)
+   defining Unicode char U+1ED1 (decimal 7889)
+   defining Unicode char U+1ED2 (decimal 7890)
+   defining Unicode char U+1ED3 (decimal 7891)
+   defining Unicode char U+1ED4 (decimal 7892)
+   defining Unicode char U+1ED5 (decimal 7893)
+   defining Unicode char U+1ED6 (decimal 7894)
+   defining Unicode char U+1ED7 (decimal 7895)
+   defining Unicode char U+1ED8 (decimal 7896)
+   defining Unicode char U+1ED9 (decimal 7897)
+   defining Unicode char U+1EDA (decimal 7898)
+   defining Unicode char U+1EDB (decimal 7899)
+   defining Unicode char U+1EDC (decimal 7900)
+   defining Unicode char U+1EDD (decimal 7901)
+   defining Unicode char U+1EDE (decimal 7902)
+   defining Unicode char U+1EDF (decimal 7903)
+   defining Unicode char U+1EE0 (decimal 7904)
+   defining Unicode char U+1EE1 (decimal 7905)
+   defining Unicode char U+1EE2 (decimal 7906)
+   defining Unicode char U+1EE3 (decimal 7907)
+   defining Unicode char U+1EE4 (decimal 7908)
+   defining Unicode char U+1EE5 (decimal 7909)
+   defining Unicode char U+1EE6 (decimal 7910)
+   defining Unicode char U+1EE7 (decimal 7911)
+   defining Unicode char U+1EE8 (decimal 7912)
+   defining Unicode char U+1EE9 (decimal 7913)
+   defining Unicode char U+1EEA (decimal 7914)
+   defining Unicode char U+1EEB (decimal 7915)
+   defining Unicode char U+1EEC (decimal 7916)
+   defining Unicode char U+1EED (decimal 7917)
+   defining Unicode char U+1EEE (decimal 7918)
+   defining Unicode char U+1EEF (decimal 7919)
+   defining Unicode char U+1EF0 (decimal 7920)
+   defining Unicode char U+1EF1 (decimal 7921)
+   defining Unicode char U+1EF2 (decimal 7922)
+   defining Unicode char U+1EF3 (decimal 7923)
+   defining Unicode char U+1EF4 (decimal 7924)
+   defining Unicode char U+1EF5 (decimal 7925)
+   defining Unicode char U+1EF6 (decimal 7926)
+   defining Unicode char U+1EF7 (decimal 7927)
+   defining Unicode char U+1EF8 (decimal 7928)
+   defining Unicode char U+1EF9 (decimal 7929)
+   defining Unicode char U+200C (decimal 8204)
+   defining Unicode char U+2013 (decimal 8211)
+   defining Unicode char U+2014 (decimal 8212)
+   defining Unicode char U+2018 (decimal 8216)
+   defining Unicode char U+2019 (decimal 8217)
+   defining Unicode char U+201A (decimal 8218)
+   defining Unicode char U+201C (decimal 8220)
+   defining Unicode char U+201D (decimal 8221)
+   defining Unicode char U+201E (decimal 8222)
+   defining Unicode char U+2030 (decimal 8240)
+   defining Unicode char U+2031 (decimal 8241)
+   defining Unicode char U+2039 (decimal 8249)
+   defining Unicode char U+203A (decimal 8250)
+   defining Unicode char U+2423 (decimal 9251)
+))
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 11
+6.
+
+(/usr/share/texlive/texmf-dist/tex/latex/vntex/t5cmr.fd
+File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+))
+(/usr/share/texlive/texmf-dist/tex/latex/base/inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks20
+\inpenc@posthook=\toks21
+)
+(/usr/share/texlive/texmf-dist/tex/latex/vntex/vncaps.tex
+File: vncaps.tex 2006/06/07 v1.1 Captions in Vietnamese
+))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count285
+\Gm@cntv=\count286
+\c@Gm@tempcnt=\count287
+\Gm@bindingoffset=\dimen158
+\Gm@wd@mp=\dimen159
+\Gm@odd@mp=\dimen160
+\Gm@even@mp=\dimen161
+\Gm@layoutwidth=\dimen162
+\Gm@layoutheight=\dimen163
+\Gm@layouthoffset=\dimen164
+\Gm@layoutvoffset=\dimen165
+\Gm@dimlist=\toks22
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen166
+\Gin@req@width=\dimen167
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fancybox/fancybox.sty
+Package: fancybox 2010/05/15 1.4
+
+Style option: `fancybox' v1.4 <2010/05/15> (tvz)
+\@fancybox=\box55
+\shadowsize=\dimen168
+\@Sbox=\box56
+\do@VerbBox=\toks23
+\the@fancyput=\toks24
+\this@fancyput=\toks25
+\EndVerbatimTokens=\toks26
+\Verbatim@Outfile=\write3
+\Verbatim@Infile=\read2
+) (/usr/share/texlive/texmf-dist/tex/latex/tools/indentfirst.sty
+Package: indentfirst 2023/07/02 v1.03 Indent first paragraph (DPC)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty
+Package: amsthm 2020/05/29 v2.20.6
+\thm@style=\toks27
+\thm@bodyfont=\toks28
+\thm@headfont=\toks29
+\thm@notefont=\toks30
+\thm@headpunct=\toks31
+\thm@preskip=\skip53
+\thm@postskip=\skip54
+\thm@headsep=\skip55
+\dth@everypar=\toks32
+)
+(/usr/share/texlive/texmf-dist/tex/latex/base/latexsym.sty
+Package: latexsym 1998/08/17 v2.2e Standard LaTeX package (lasy symbols)
+\symlasy=\mathgroup4
+LaTeX Font Info:    Overwriting symbol font `lasy' in version `bold'
+(Font)                  U/lasy/m/n --> U/lasy/b/n on input line 52.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip56
+
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks33
+\ex@=\dimen169
+))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen170
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count288
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count289
+\leftroot@=\count290
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count291
+\DOTSCASE@=\count292
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box57
+\strutbox@=\box58
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen171
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count293
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count294
+\dotsspace@=\muskip17
+\c@parentequation=\count295
+\dspbrk@lvl=\count296
+\tag@help=\toks34
+\row@=\count297
+\column@=\count298
+\maxfields@=\count299
+\andhelp@=\toks35
+\eqnshift@=\dimen172
+\alignsep@=\dimen173
+\tagshift@=\dimen174
+\tagwidth@=\dimen175
+\totwidth@=\dimen176
+\lineht@=\dimen177
+\@envbody=\toks36
+\multlinegap=\skip57
+\multlinetaggap=\skip58
+\mathdisplay@stack=\toks37
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup5
+\symAMSb=\mathgroup6
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/psnfss/times.sty
+Package: times 2020/03/25 PSNFSS-v9.3 (SPQR) 
+)
+(/usr/share/texlive/texmf-dist/tex/latex/enumitem/enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip59
+\enit@outerparindent=\dimen178
+\enit@toks=\toks38
+\enit@inbox=\box59
+\enit@count@id=\count300
+\enitdp@description=\count301
+)
+(/usr/share/texlive/texmf-dist/tex/latex/subfiles/subfiles.sty
+Package: subfiles 2020/11/14 v2.2 Multi-file projects (package)
+
+(/usr/share/texlive/texmf-dist/tex/latex/import/import.sty
+Package: import 2020/04/01  v 6.2
+))
+(/usr/share/texlive/texmf-dist/tex/latex/titlesec/titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box60
+\beforetitleunit=\skip60
+\aftertitleunit=\skip61
+\ttl@plus=\dimen179
+\ttl@minus=\dimen180
+\ttl@toksa=\toks39
+\titlewidth=\dimen181
+\titlewidthlast=\dimen182
+\titlewidthfirst=\dimen183
+)
+(/usr/share/texlive/texmf-dist/tex/latex/titlesec/titletoc.sty
+Package: titletoc 2025/01/04 v2.17 TOC entries
+\ttl@leftsep=\dimen184
+)
+(/usr/share/texlive/texmf-dist/tex/latex/chngcntr/chngcntr.sty
+Package: chngcntr 2018/04/09 v1.1a change counter resetting
+Package chngcntr Info: \counterwithout already defined.
+(chngcntr)             Quitting chngcntr on input line 21.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+Package: pdflscape 2025-06-23 v0.14 Display of landscape pages in PDF
+
+(/usr/share/texlive/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
+Package: pdflscape-nometadata 2025-06-23 v0.14 Display of landscape pages in PD
+F (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/afterpage.sty
+Package: afterpage 2023/07/04 v1.08 After-Page Package (DPC)
+\AP@output=\toks40
+\AP@partial=\box61
+\AP@footins=\box62
+)
+(/usr/share/texlive/texmf-dist/tex/latex/algorithm2e/algorithm2e.sty
+Package: algorithm2e 2017/07/18 v5.2 algorithms environments
+\c@AlgoLine=\count302
+\algocf@hangindent=\skip62
+
+(/usr/share/texlive/texmf-dist/tex/latex/ifoddpage/ifoddpage.sty
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count303
+)
+(/usr/share/texlive/texmf-dist/tex/latex/tools/xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/relsize/relsize.sty
+Package: relsize 2013/03/29 ver 4.1
+)
+\skiptotal=\skip63
+\skiplinenumber=\skip64
+\skiprule=\skip65
+\skiphlne=\skip66
+\skiptext=\skip67
+\skiplength=\skip68
+\algomargin=\skip69
+\skipalgocfslide=\skip70
+\algowidth=\dimen185
+\inoutsize=\dimen186
+\inoutindent=\dimen187
+\interspacetitleruled=\dimen188
+\interspacealgoruled=\dimen189
+\interspacetitleboxruled=\dimen190
+\algocf@ruledwidth=\skip71
+\algocf@inoutbox=\box63
+\algocf@inputbox=\box64
+\AlCapSkip=\skip72
+\AlCapHSkip=\skip73
+\algoskipindent=\skip74
+\algocf@nlbox=\box65
+\algocf@hangingbox=\box66
+\algocf@untilbox=\box67
+\algocf@skipuntil=\skip75
+\algocf@capbox=\box68
+\algocf@lcaptionbox=\skip76
+\algoheightruledefault=\skip77
+\algoheightrule=\skip78
+\algotitleheightruledefault=\skip79
+\algotitleheightrule=\skip80
+\c@algocfline=\count304
+\c@algocfproc=\count305
+\c@algocf=\count306
+\algocf@algoframe=\box69
+\algocf@algobox=\box70
+)
+(/usr/share/texlive/texmf-dist/tex/latex/capt-of/capt-of.sty
+Package: capt-of 2009/12/29 v0.2 standard captions outside of floats
+)
+(/usr/share/texlive/texmf-dist/tex/latex/multirow/multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip81
+\multirow@cntb=\count307
+\multirow@dima=\skip82
+\bigstrutjot=\dimen191
+)
+(/usr/share/texlive/texmf-dist/tex/latex/fancyhdr/fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip83
+\f@nch@offset@elh=\skip84
+\f@nch@offset@erh=\skip85
+\f@nch@offset@olh=\skip86
+\f@nch@offset@orh=\skip87
+\f@nch@offset@elf=\skip88
+\f@nch@offset@erf=\skip89
+\f@nch@offset@olf=\skip90
+\f@nch@offset@orf=\skip91
+\f@nch@height=\skip92
+\f@nch@footalignment=\skip93
+\f@nch@widthL=\skip94
+\f@nch@widthC=\skip95
+\f@nch@widthR=\skip96
+\@temptokenb=\toks41
+)
+(/usr/share/texlive/texmf-dist/tex/latex/appendix/appendix.sty
+Package: appendix 2020/02/08 v1.2c extra appendix facilities
+\c@@pps=\count308
+\c@@ppsavesec=\count309
+\c@@ppsaveapp=\count310
+)
+(/usr/share/texlive/texmf-dist/tex/latex/outlines/outlines.sty
+Package: outlines 2012/1/23 1.1 Ch. Pecheur
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen192
+\captionmargin=\dimen193
+\caption@leftmargin=\dimen194
+\caption@rightmargin=\dimen195
+\caption@width=\dimen196
+\caption@indent=\dimen197
+\caption@parindent=\dimen198
+\caption@hangindent=\dimen199
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count311
+\c@continuedfloat=\count312
+Package caption Info: scrextend package is loaded.
+\caption@addmargin@hsize=\dimen256
+\caption@addmargin@linewidth=\dimen257
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.sty
+\lst@mode=\count313
+\lst@gtempboxa=\box71
+\lst@token=\toks42
+\lst@length=\count314
+\lst@currlwidth=\dimen258
+\lst@column=\count315
+\lst@pos=\count316
+\lst@lostspace=\dimen259
+\lst@width=\dimen260
+\lst@newlines=\count317
+\lst@lineno=\count318
+\lst@maxwidth=\dimen261
+
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count319
+\lst@skipnumbers=\count320
+\lst@framebox=\box72
+)
+(/usr/share/texlive/texmf-dist/tex/latex/listings/listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(/usr/share/texlive/texmf-dist/tex/latex/float/float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count321
+\float@exts=\toks43
+\float@box=\box73
+\@float@everytoks=\toks44
+\@floatcapt=\box74
+)
+(/usr/share/texlive/texmf-dist/tex/latex/caption/subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count322
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count323
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xurl/xurl.sty
+Package: xurl 2022/01/09 v 0.10 modify URL breaks
+
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+))
+(/usr/share/texlive/texmf-dist/tex/latex/glossaries/base/glossaries.sty
+Package: glossaries 2026/03/06 v5.0 (NLCT)
+
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+Package: xkeyval 2025/11/04 v2.10 package option processing (HA)
+
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex
+\XKV@toks=\toks45
+\XKV@tempa@toks=\toks46
+\XKV@tempb@toks=\toks47
+)
+\XKV@depth=\count324
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+))
+(/usr/share/texlive/texmf-dist/tex/latex/mfirstuc/mfirstuc.sty
+Package: mfirstuc 2025/04/03 v2.09 (NLCT)
+
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count325
+)
+\@glsmfirst=\toks48
+\@glsmrest=\toks49
+)
+(/usr/share/texlive/texmf-dist/tex/latex/xfor/xfor.sty
+Package: xfor 2009/02/05 v1.05 (NLCT)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/datatool/datatool-base.sty
+Package: datatool-base 2025/12/04 v3.4.3 (NLCT)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tracklang/tracklang.sty
+Package: tracklang 2025/03/11 v1.6.6 (NLCT) Track Languages
+
+(/usr/share/texlive/texmf-dist/tex/generic/tracklang/tracklang.tex))
+\l__datatool_tmpa_int=\count326
+\l__datatool_tmpb_int=\count327
+\l__datatool_tmpc_int=\count328
+\l__datatool_tmpd_int=\count329
+\l__datatool_count_int=\count330
+\l__datatool_tmp_datatype_int=\count331
+\l__datatool_tmpa_dim=\dimen262
+\l__datatool_tmpb_dim=\dimen263
+
+(/usr/share/texlive/texmf-dist/tex/latex/datatool/datatool-l3fp.def
+File: datatool-l3fp.def 2025/12/04 v3.4.3 (NLCT)
+)
+\@dtl@toks=\toks50
+\@dtl@tmpcount=\count332
+\dtl@tmplength=\skip97
+\l__datatool_measure_box=\box75
+\dtl@sortresult=\count333
+
+(/usr/share/texlive/texmf-dist/tex/latex/datatool/datatool-utf8.ldf
+File: datatool-utf8.ldf 2025/12/04 v3.4.3 (NLCT)
+)
+\@dtl@datatype=\count334
+\c_datatool_unknown_int=\count335
+\l__datatool_year_int=\count336
+\l__datatool_month_int=\count337
+\l__datatool_day_int=\count338
+\l__datatool_hour_int=\count339
+\l__datatool_minute_int=\count340
+\l__datatool_second_int=\count341
+\l__datatool_tzhour_int=\count342
+\l__datatool_tzminute_int=\count343
+\l__datatool_julian_int=\count344
+\l__datatool_local_julian_int=\count345
+\l__datatool_prefix_int=\count346
+\l__datatool_suffix_int=\count347
+\@dtl@foreach@level=\count348
+\dtl@codeA=\count349
+\dtl@codeB=\count350
+)
+\gls@level=\count351
+\@gls@tmpb=\toks51
+\gls@tmplen=\skip98
+\l__glossaries_tmpa_dim=\dimen264
+\l__glossaries_tmpb_dim=\dimen265
+\glskeylisttok=\toks52
+\glslabeltok=\toks53
+\glsshorttok=\toks54
+\glslongtok=\toks55
+
+(/usr/share/texlive/texmf-dist/tex/latex/glossaries/styles/glossary-hypernav.st
+y
+Package: glossary-hypernav 2026/03/06 v5.0 (NLCT)
+) (/usr/share/texlive/texmf-dist/tex/latex/glossaries/styles/glossary-list.sty
+Package: glossary-list 2026/03/06 v5.0 (NLCT)
+\glslistdottedwidth=\skip99
+) (/usr/share/texlive/texmf-dist/tex/latex/glossaries/styles/glossary-long.sty
+Package: glossary-long 2026/03/06 v5.0 (NLCT)
+
+(/usr/share/texlive/texmf-dist/tex/latex/tools/longtable.sty
+Package: longtable 2026-01-28 v4.27 Multi-page Table package (DPC)
+\LTleft=\skip100
+\LTright=\skip101
+\LTpre=\skip102
+\LTpost=\skip103
+\LTchunksize=\count352
+\LTcapwidth=\dimen266
+\LT@head=\box76
+\LT@firsthead=\box77
+\LT@foot=\box78
+\LT@lastfoot=\box79
+\LT@gbox=\box80
+\LT@cols=\count353
+\LT@rows=\count354
+\c@LT@tables=\count355
+\c@LT@chunks=\count356
+\LT@p@ftn=\toks56
+)
+\glsdescwidth=\skip104
+\glspagelistwidth=\skip105
+)
+(/usr/share/texlive/texmf-dist/tex/latex/glossaries/styles/glossary-super.sty
+Package: glossary-super 2026/03/06 v5.0 (NLCT)
+
+(/usr/share/texlive/texmf-dist/tex/latex/supertabular/supertabular.sty
+Package: supertabular 2025/06/26 v4.2d the supertabular environment
+\c@tracingst=\count357
+\ST@wd=\dimen267
+\ST@rightskip=\skip106
+\ST@leftskip=\skip107
+\ST@parfillskip=\skip108
+\ST@pageleft=\dimen268
+\ST@headht=\dimen269
+\ST@tailht=\dimen270
+\ST@pagesofar=\dimen271
+\ST@pboxht=\dimen272
+\ST@rowht=\dimen273
+\ST@prevht=\dimen274
+\ST@toadd=\dimen275
+\ST@dimen=\dimen276
+\ST@pbox=\box81
+))
+(/usr/share/texlive/texmf-dist/tex/latex/glossaries/styles/glossary-tree.sty
+Package: glossary-tree 2026/03/06 v5.0 (NLCT)
+\l__glossaries_tree_max_known_level_int=\count358
+\l__glossaries_tree_offset_dim=\dimen277
+\l__glossaries_tree_namewidth_dim=\dimen278
+\l__glossaries_tree_symbolwidth_dim=\dimen279
+\l__glossaries_tree_prenamesym_width_dim=\dimen280
+\l__glossaries_tree_presubnamesym_width_dim=\dimen281
+\l__glossaries_tree_namewidth_padding_dim=\dimen282
+\l__glossaries_tree_symbolwidth_padding_dim=\dimen283
+\l__glossaries_tree_namesymbolwidth_dim=\dimen284
+\l__glossaries_tree_namesymbolwidth_padding_dim=\dimen285
+\l__glossaries_tree_level_int=\count359
+\glstreeindent=\skip109
+))
+(/usr/share/texlive/texmf-dist/tex/latex/glossaries/styles/glossary-superragged
+.sty
+Package: glossary-superragged 2026/03/06 v5.0 (NLCT)
+) (/usr/share/texlive/texmf-dist/tex/latex/setspace/setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+(/usr/share/texlive/texmf-dist/tex/latex/parskip/parskip.sty
+Package: parskip 2021-03-14 v2.0h non-zero parskip adjustments
+
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)))
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/tocbasic.sty
+Package: tocbasic 2026/02/02 v3.49.2 KOMA-Script package (handling toc-files)
+\scr@dte@tocline@numberwidth=\skip110
+\scr@dte@tocline@numbox=\box82
+)
+(/usr/share/texlive/texmf-dist/tex/latex/blindtext/blindtext.sty
+Package: blindtext 2012/01/06 V2.0 blindtext-Package
+\c@blindtext=\count360
+\c@Blindtext=\count361
+\c@blind@countparstart=\count362
+\blind@countxx=\count363
+\blindtext@numBlindtext=\count364
+\blind@countyy=\count365
+\c@blindlist=\count366
+\c@blindlistlevel=\count367
+\c@blindlist@level=\count368
+\blind@listitem=\count369
+\c@blind@listcount=\count370
+\c@blind@levelcount=\count371
+\blind@mathformula=\count372
+\blind@Mathformula=\count373
+\c@blind@randomcount=\count374
+\c@blind@randommax=\count375
+\c@blind@pangramcount=\count376
+\c@blind@pangrammax=\count377
+)
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.sty
+Package: biblatex 2025/07/10 v3.21 programmable bibliographies (PK/MW)
+
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.sty
+Package: logreq 2010/08/04 v1.0 xml request logger
+\lrq@indent=\count378
+
+(/usr/share/texlive/texmf-dist/tex/latex/logreq/logreq.def
+File: logreq.def 2010/08/04 v1.0 logreq spec v1.0
+))
+\c@tabx@nest=\count379
+\c@listtotal=\count380
+\c@listcount=\count381
+\c@liststart=\count382
+\c@liststop=\count383
+\c@citecount=\count384
+\c@citetotal=\count385
+\c@multicitecount=\count386
+\c@multicitetotal=\count387
+\c@instcount=\count388
+\c@maxnames=\count389
+\c@minnames=\count390
+\c@maxitems=\count391
+\c@minitems=\count392
+\c@citecounter=\count393
+\c@maxcitecounter=\count394
+\c@savedcitecounter=\count395
+\c@uniquelist=\count396
+\c@uniquename=\count397
+\c@refsection=\count398
+\c@refsegment=\count399
+\c@maxextratitle=\count400
+\c@maxextratitleyear=\count401
+\c@maxextraname=\count402
+\c@maxextradate=\count403
+\c@maxextraalpha=\count404
+\c@abbrvpenalty=\count405
+\c@highnamepenalty=\count406
+\c@lownamepenalty=\count407
+\c@maxparens=\count408
+\c@parenlevel=\count409
+\blx@tempcnta=\count410
+\blx@tempcntb=\count411
+\blx@tempcntc=\count412
+\c@blx@maxsection=\count413
+\blx@maxsegment@0=\count414
+\blx@notetype=\count415
+\blx@parenlevel@text=\count416
+\blx@parenlevel@foot=\count417
+\blx@sectionciteorder@0=\count418
+\blx@sectionciteorderinternal@0=\count419
+\blx@entrysetcounter=\count420
+\blx@biblioinstance=\count421
+\labelnumberwidth=\skip111
+\labelalphawidth=\skip112
+\biblabelsep=\skip113
+\bibitemsep=\skip114
+\bibnamesep=\skip115
+\bibinitsep=\skip116
+\bibparsep=\skip117
+\bibhang=\skip118
+\blx@bcfin=\read3
+\blx@bcfout=\write4
+\blx@langwohyphens=\language89
+\c@mincomprange=\count422
+\c@maxcomprange=\count423
+\c@mincompwidth=\count424
+Package biblatex Info: Trying to load biblatex default data model...
+Package biblatex Info: ... file 'blx-dm.def' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-dm.def
+File: blx-dm.def 2025/07/10 v3.21 biblatex datamodel (PK/MW)
+)
+Package biblatex Info: Trying to load biblatex style data model...
+Package biblatex Info: ... file 'ieee.dbx' not found.
+Package biblatex Info: Trying to load biblatex custom data model...
+Package biblatex Info: ... file 'biblatex-dm.cfg' not found.
+\c@afterword=\count425
+\c@savedafterword=\count426
+\c@annotator=\count427
+\c@savedannotator=\count428
+\c@author=\count429
+\c@savedauthor=\count430
+\c@bookauthor=\count431
+\c@savedbookauthor=\count432
+\c@commentator=\count433
+\c@savedcommentator=\count434
+\c@editor=\count435
+\c@savededitor=\count436
+\c@editora=\count437
+\c@savededitora=\count438
+\c@editorb=\count439
+\c@savededitorb=\count440
+\c@editorc=\count441
+\c@savededitorc=\count442
+\c@foreword=\count443
+\c@savedforeword=\count444
+\c@holder=\count445
+\c@savedholder=\count446
+\c@introduction=\count447
+\c@savedintroduction=\count448
+\c@namea=\count449
+\c@savednamea=\count450
+\c@nameb=\count451
+\c@savednameb=\count452
+\c@namec=\count453
+\c@savednamec=\count454
+\c@translator=\count455
+\c@savedtranslator=\count456
+\c@shortauthor=\count457
+\c@savedshortauthor=\count458
+\c@shorteditor=\count459
+\c@savedshorteditor=\count460
+\c@labelname=\count461
+\c@savedlabelname=\count462
+\c@institution=\count463
+\c@savedinstitution=\count464
+\c@lista=\count465
+\c@savedlista=\count466
+\c@listb=\count467
+\c@savedlistb=\count468
+\c@listc=\count469
+\c@savedlistc=\count470
+\c@listd=\count471
+\c@savedlistd=\count472
+\c@liste=\count473
+\c@savedliste=\count474
+\c@listf=\count475
+\c@savedlistf=\count476
+\c@location=\count477
+\c@savedlocation=\count478
+\c@organization=\count479
+\c@savedorganization=\count480
+\c@origlocation=\count481
+\c@savedoriglocation=\count482
+\c@origpublisher=\count483
+\c@savedorigpublisher=\count484
+\c@publisher=\count485
+\c@savedpublisher=\count486
+\c@language=\count487
+\c@savedlanguage=\count488
+\c@origlanguage=\count489
+\c@savedoriglanguage=\count490
+\c@pageref=\count491
+\c@savedpageref=\count492
+\shorthandwidth=\skip119
+\shortjournalwidth=\skip120
+\shortserieswidth=\skip121
+\shorttitlewidth=\skip122
+\shortauthorwidth=\skip123
+\shorteditorwidth=\skip124
+\locallabelnumberwidth=\skip125
+\locallabelalphawidth=\skip126
+\localshorthandwidth=\skip127
+\localshortjournalwidth=\skip128
+\localshortserieswidth=\skip129
+\localshorttitlewidth=\skip130
+\localshortauthorwidth=\skip131
+\localshorteditorwidth=\skip132
+Package biblatex Info: Trying to load compatibility code...
+Package biblatex Info: ... file 'blx-compat.def' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-compat.def
+File: blx-compat.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
+)
+Package biblatex Info: Trying to load BibTeX backend compatibility...
+Package biblatex Info: ... file 'blx-bibtex.def' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-bibtex.def
+File: blx-bibtex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
+
+
+Package biblatex Warning: Using fall-back bibtex backend:
+(biblatex)                functionality may be reduced/unavailable.
+
+)
+Package biblatex Info: Trying to load generic definitions...
+Package biblatex Info: ... file 'biblatex.def' found.
+ (/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.def
+File: biblatex.def 2025/07/10 v3.21 biblatex compatibility (PK/MW)
+\c@textcitecount=\count493
+\c@textcitetotal=\count494
+\c@textcitemaxnames=\count495
+\c@biburlbigbreakpenalty=\count496
+\c@biburlbreakpenalty=\count497
+\c@biburlnumpenalty=\count498
+\c@biburlucpenalty=\count499
+\c@biburllcpenalty=\count500
+\biburlbigskip=\muskip19
+\biburlnumskip=\muskip20
+\biburlucskip=\muskip21
+\biburllcskip=\muskip22
+\c@smartand=\count501
+)
+Package biblatex Info: Trying to load bibliography style 'ieee'...
+Package biblatex Info: ... file 'ieee.bbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex-ieee/ieee.bbx
+File: ieee.bbx 2025-08-01 v1.4f biblatex bibliography style
+Package biblatex Info: Trying to load bibliography style 'numeric-comp'...
+Package biblatex Info: ... file 'numeric-comp.bbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/numeric-comp.bbx
+File: numeric-comp.bbx 2025/07/10 v3.21 biblatex bibliography style (PK/MW)
+Package biblatex Info: Trying to load bibliography style 'numeric'...
+Package biblatex Info: ... file 'numeric.bbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/numeric.bbx
+File: numeric.bbx 2025/07/10 v3.21 biblatex bibliography style (PK/MW)
+Package biblatex Info: Trying to load bibliography style 'standard'...
+Package biblatex Info: ... file 'standard.bbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/bbx/standard.bbx
+File: standard.bbx 2025/07/10 v3.21 biblatex bibliography style (PK/MW)
+\c@bbx:relatedcount=\count502
+\c@bbx:relatedtotal=\count503
+))))
+Package biblatex Info: Trying to load citation style 'ieee'...
+Package biblatex Info: ... file 'ieee.cbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex-ieee/ieee.cbx
+File: ieee.cbx 2025-08-01 v1.4f biblatex citation style
+Package biblatex Info: Trying to load citation style 'numeric-verb'...
+Package biblatex Info: ... file 'numeric-verb.cbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/cbx/numeric-verb.cbx
+File: numeric-verb.cbx 2025/07/10 v3.21 biblatex citation style (PK/MW)
+Package biblatex Info: Redefining '\cite'.
+Package biblatex Info: Redefining '\parencite'.
+Package biblatex Info: Redefining '\footcite'.
+Package biblatex Info: Redefining '\footcitetext'.
+Package biblatex Info: Redefining '\smartcite'.
+Package biblatex Info: Redefining '\textcite'.
+Package biblatex Info: Redefining '\supercite'.
+Package biblatex Info: Redefining '\parencites'.
+Package biblatex Info: Redefining '\smartcites'.
+Package biblatex Info: Redefining '\textcites'.
+))
+Package biblatex Info: Trying to load configuration file...
+Package biblatex Info: ... file 'biblatex.cfg' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/biblatex.cfg
+File: biblatex.cfg 
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Document encoding is UTF8 ....
+
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+Package: expl3 2026-03-20 L3 programming layer (loader) 
+
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
+File: l3backend-pdftex.def 2026-02-18 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count504
+))
+Package biblatex Info: ... and expl3
+(biblatex)             2026-03-20 L3 programming layer (loader) 
+(biblatex)             is new enough (at least 2020/04/06),
+(biblatex)             setting 'casechanger=expl3'.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/blx-case-expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+Package: blx-case-expl3 2025/07/10 v3.21 expl3 case changing code for biblatex
+))
+
+LaTeX Warning: \include should only be used after \begin{document} on input lin
+e 66.
+
+No file lstlisting.
+(./glossary.tex) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+Package: hyperref 2026-04-24 v7.01q Hypertext links for LaTeX
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+Package: nameref 2026-01-29 v2.58 Cross-referencing by name of section
+
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+)
+\c@section@level=\count505
+)
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen286
+\Hy@linkcounter=\count506
+\Hy@pagecounter=\count507
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def
+File: pd1enc.def 2026-04-24 v7.01q Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count508
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+File: puenc.def 2026-04-24 v7.01q Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4199.
+Package hyperref Info: Link nesting OFF on input line 4204.
+Package hyperref Info: Hyper index ON on input line 4207.
+Package hyperref Info: Plain pages OFF on input line 4214.
+Package hyperref Info: Backreferencing OFF on input line 4219.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4466.
+\c@Hy@tempcnt=\count509
+LaTeX Info: Redefining \url on input line 4805.
+\XeTeXLinkMargin=\dimen287
+
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count510
+\Field@Width=\dimen288
+\Fld@charsize=\dimen289
+Package hyperref Info: Hyper figures OFF on input line 6091.
+Package hyperref Info: Link nesting OFF on input line 6096.
+Package hyperref Info: Hyper index ON on input line 6099.
+Package hyperref Info: backreferencing OFF on input line 6106.
+Package hyperref Info: Link coloring OFF on input line 6111.
+Package hyperref Info: Link coloring with OCG OFF on input line 6116.
+Package hyperref Info: PDF/A mode OFF on input line 6121.
+\Hy@abspage=\count511
+\c@Item=\count512
+\c@Hfootnote=\count513
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
+File: hpdftex.def 2026-04-24 v7.01q Hyperref driver for pdfTeX
+\Fld@listcount=\count514
+\c@bookmark@seq@number=\count515
+
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip133
+)
+(/usr/share/texlive/texmf-dist/tex/latex/hypcap/hypcap.sty
+Package: hypcap 2024-07-26 v1.13 Adjusting the anchors of captions (HO)
+
+(/usr/share/texlive/texmf-dist/tex/latex/letltxmacro/letltxmacro.sty
+Package: letltxmacro 2019/12/03 v1.6 Let assignment for LaTeX macros (HO)
+))
+\c@example=\count516
+\@quotelevel=\count517
+\@quotereset=\count518
+LaTeX Font Info:    Trying to load font information for T5+ptm on input line 17
+0.
+
+(/usr/share/texlive/texmf-dist/tex/latex/vntex/t5ptm.fd
+File: t5utm.fd 2005/08/24 Fontinst v1.929 font definitions for T5/ptm.
+)
+
+LaTeX Warning: Unused global option(s):
+    [13pt,3p].
+
+(./main.aux
+
+LaTeX Warning: Label `tab:placeholder' multiply defined.
+
+
+LaTeX Warning: Label `tab:placeholder' multiply defined.
+
+
+LaTeX Warning: Label `tab:placeholder' multiply defined.
+
+
+LaTeX Warning: Label `tab:placeholder' multiply defined.
+
+)
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 170.
+LaTeX Font Info:    ... okay on input line 170.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 170.
+LaTeX Font Info:    ... okay on input line 170.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 170.
+LaTeX Font Info:    ... okay on input line 170.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 170.
+LaTeX Font Info:    ... okay on input line 170.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 170.
+LaTeX Font Info:    ... okay on input line 170.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 170.
+LaTeX Font Info:    ... okay on input line 170.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 170.
+LaTeX Font Info:    ... okay on input line 170.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 170.
+LaTeX Font Info:    ... okay on input line 170.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 170.
+LaTeX Font Info:    ... okay on input line 170.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 170.
+LaTeX Font Info:    ... okay on input line 170.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: twoside 
+* h-part:(L,W,R)=(99.58464pt, 426.79135pt, 71.13188pt)
+* v-part:(T,H,B)=(56.9055pt, 731.23584pt, 56.9055pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=426.79135pt
+* \textheight=731.23584pt
+* \oddsidemargin=27.31465pt
+* \evensidemargin=-1.1381pt
+* \topmargin=-52.36449pt
+* \headheight=10.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=111.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=11.69997pt plus 5.19942pt minus 2.60054pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidetrue
+* \@mparswitchtrue
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count519
+\scratchdimen=\dimen290
+\scratchbox=\box83
+\nofMPsegments=\count520
+\nofMParguments=\count521
+\everyMPshowfont=\toks57
+\MPscratchCnt=\count522
+\MPscratchDim=\dimen291
+\MPnumerator=\count523
+\makeMPintoPDFobject=\count524
+\everyMPtoPDFconversion=\toks58
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+
+(/usr/share/texlive/texmf-dist/tex/latex/grfext/grfext.sty
+Package: grfext 2019/12/03 v1.3 Manage graphics extensions (HO)
+)
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+Package grfext Info: Graphics extension search list:
+(grfext)             [.pdf,.png,.jpg,.mps,.jpeg,.jbig2,.jb2,.PDF,.PNG,.JPG,.JPE
+G,.JBIG2,.JB2,.eps]
+(grfext)             \AppendGraphicsExtensions on input line 504.
+
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
+e
+))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: hypcap package is loaded.
+Package caption Info: listings package is loaded.
+Package caption Info: longtable package is loaded.
+
+(/usr/share/texlive/texmf-dist/tex/latex/caption/ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: supertabular package is loaded.
+Package caption Info: End \AtBeginDocument code.
+\c@lstlisting=\count525
+Package tocbasic Info: omitting babel extension for `lol'
+(tocbasic)             because of missing \bbl@set@language on input line 170.
+Package biblatex Info: Trying to load language 'english'...
+Package biblatex Info: ... file 'english.lbx' found.
+
+(/usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/english.lbx
+File: english.lbx 2025/07/10 v3.21 biblatex localization (PK/MW)
+)
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Automatic encoding selection.
+(biblatex)             Assuming data encoding 'utf8'.
+Package biblatex Info: Input encoding 'utf8' detected.
+Package biblatex Info: Data encoding 'utf8' specified.
+(biblatex)             No need to reencode data.
+\openout4 = `main-blx.bib'.
+
+Package biblatex Info: Trying to load bibliographic data...
+Package biblatex Info: ... file 'main.bbl' found.
+ (./main.bbl)
+Package biblatex Info: Reference section=0 on input line 170.
+Package biblatex Info: Reference segment=0 on input line 170.
+Package hyperref Info: Link coloring OFF on input line 170.
+(./main.out) (./main.out)
+\@outlinefile=\write5
+\openout5 = `main.out'.
+
+ (./Cover.tex
+LaTeX Font Info:    Calculating math sizes for size <13> on input line 41.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <6.5> not available
+(Font)              size <6> substituted on input line 41.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <13> not available
+(Font)              size <12> substituted on input line 41.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <6.5> not available
+(Font)              size <6> substituted on input line 41.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <13> not available
+(Font)              size <12> substituted on input line 41.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <6.5> not available
+(Font)              size <6> substituted on input line 41.
+
+LaTeX Font Info:    Trying to load font information for U+lasy on input line 41
+.
+(/usr/share/texlive/texmf-dist/tex/latex/base/ulasy.fd
+File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
+)
+
+LaTeX Font Warning: Font shape `U/lasy/m/n' in size <13> not available
+(Font)              size <12> substituted on input line 41.
+
+
+LaTeX Font Warning: Font shape `U/lasy/m/n' in size <6.5> not available
+(Font)              size <6> substituted on input line 41.
+
+LaTeX Font Info:    Trying to load font information for U+msa on input line 41.
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 41.
+
+
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+) [1
+
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-di
+st/fonts/enc/dvips/vntex/t5.enc}]) (./Cover2.tex
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.43 \end{titlepage}
+                     [1]) (./Chapter/0_2_acknowledgment.tex) [1]
+(./Chapter/0_3_abstract.tex) [2] (./main.toc
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.i}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.44 ...pter 2 Requirements}{16}{subsection.3.1.2}
+                                                  % [1
+
+]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.ii}) has
+ been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.67 ...Script Backend Ecosystem}{23}{section.3.8}
+                                                  % [2]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [3]
+[4])
+\tf@toc=\write6
+\openout6 = `main.toc'.
+
+ [5] [6
+
+
+] (./main.lof
+LaTeX Font Info:    Trying to load font information for T5+pcr on input line 12
+.
+
+(/usr/share/texlive/texmf-dist/tex/latex/vntex/t5pcr.fd
+File: t5ucr.fd 2005/08/24 Fontinst v1.929 font definitions for T5/pcr.
+))
+\tf@lof=\write7
+\openout7 = `main.lof'.
+
+ [7
+
+] (./main.lot
+Overfull \hbox (9.65767pt too wide) in paragraph at lines 20--20
+ [][] []\T5/ptm/m/n/13 Ta-ble []Programming lan-guages, frame-works, and ap-pli
+-ca-tion li-braries 
+ []
+
+
+Overfull \hbox (15.50763pt too wide) in paragraph at lines 25--25
+ [][] []\T5/ptm/m/n/13 Ta-ble []Test cases for ticket reser-va-tion and or-der 
+can-cel-la-tion (\T5/pcr/m/n/13 orders 
+ []
+
+
+Overfull \hbox (2.94969pt too wide) in paragraph at lines 30--30
+ [][] []\T5/ptm/m/n/13 Ta-ble []Comparison be-tween a mono-lithic setup and the
+ im-ple-mented 
+ []
+
+[8
+
+]
+Overfull \hbox (5.08086pt too wide) in paragraph at lines 34--34
+ [][] []\T5/ptm/m/n/13 Ta-ble []Summary of the 14 path-filtered GitHub Ac-tions
+ CI/CD work- 
+ []
+
+)
+\tf@lot=\write8
+\openout8 = `main.lot'.
+
+ [9] (./Chapter/0_5_Danh_muc_viet_tat.tex
+Overfull \hbox (15.0pt too wide) in paragraph at lines 43--44
+[][] 
+ []
+
+)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [10
+
+]
+CHAPTER 1.
+(./Chapter/1_Introduction.tex
+Overfull \hbox (2.19559pt too wide) in paragraph at lines 20--22
+\T5/ptm/m/n/13 tick-et-ing, where trans-ac-tion re-li-a-bil-ity and re-source a
+vail-abil-ity are es-sen-tial. There-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has 
+been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.35 I
+      n particular, event-driven communication enables independent services ...
+[1
+
+]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[2]
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 5
+4.
+ (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+Overfull \hbox (10.93155pt too wide) in paragraph at lines 65--66
+\T5/ptm/m/n/13 prob-lems in on-line reser-va-tion sys-tems, and de-fines the fu
+nc-tional and non-functional
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[3{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc}])
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[4]
+CHAPTER 2.
+(./Chapter/2_Survey.tex
+Overfull \hbox (6.06956pt too wide) in paragraph at lines 25--26
+\T5/ptm/m/n/13 can sub-mit re-fund re-quests through their ac-counts, re-view e
+s-ti-mated re-fund amounts,
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [5
+
+]
+Overfull \hbox (13.61057pt too wide) in paragraph at lines 62--63
+[]\T5/ptm/b/n/13 Ensuring re-li-able inter-service com-mu-ni-ca-tion\T5/ptm/m/n
+/13 : Over-reliance on syn-chronous
+ []
+
+
+Underfull \vbox (badness 4193) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[6]
+<Figure/General UseCase Diagram.png, id=925, 934.24031pt x 925.20656pt>
+File: Figure/General UseCase Diagram.png Graphic file (type png)
+<use Figure/General UseCase Diagram.png>
+Package pdftex.def Info: Figure/General UseCase Diagram.png  used on input line
+ 88.
+(pdftex.def)             Requested size: 362.77525pt x 359.26207pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[7]
+Overfull \hbox (19.19955pt too wide) in paragraph at lines 95--96
+\T5/ptm/m/n/13 They fa-cil-i-tate the asyn-chronous pro-cess-ing of pay-ment ev
+ents and sup-port transaction-
+ []
+
+<Figure/Purchase a ticket AD.png, id=931, 1480.02937pt x 1304.62407pt>
+File: Figure/Purchase a ticket AD.png Graphic file (type png)
+<use Figure/Purchase a ticket AD.png>
+Package pdftex.def Info: Figure/Purchase a ticket AD.png  used on input line 12
+7.
+(pdftex.def)             Requested size: 426.79135pt x 376.20125pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[8 <./Figure/General UseCase Diagram.png>]
+<Figure/Refund order AD.png, id=937, 1513.15312pt x 895.84688pt>
+File: Figure/Refund order AD.png Graphic file (type png)
+<use Figure/Refund order AD.png>
+Package pdftex.def Info: Figure/Refund order AD.png  used on input line 136.
+(pdftex.def)             Requested size: 426.79135pt x 252.6808pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[9 <./Figure/Purchase a ticket AD.png>]
+<Figure/Cancel flight AD.png, id=945, 1294.8375pt x 689.57625pt>
+File: Figure/Cancel flight AD.png Graphic file (type png)
+<use Figure/Cancel flight AD.png>
+Package pdftex.def Info: Figure/Cancel flight AD.png  used on input line 145.
+(pdftex.def)             Requested size: 426.79135pt x 227.28728pt.
+
+Overfull \hbox (0.47954pt too wide) in paragraph at lines 149--150
+\T5/ptm/m/n/13 vices dur-ing the flight can-cel-la-tion pro-cess. Key fea-tures
+ in-clude inter-service event
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[10 <./Figure/Refund order AD.png> <./Figure/Cancel flight AD.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 180--180
+[]|\T5/ptm/m/n/13 Required fields are
+ []
+
+
+Underfull \hbox (badness 1371) in paragraph at lines 180--180
+\T5/ptm/m/n/13 and shows the er-ror
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 180--180
+[]|\T5/ptm/m/n/13 The sys-tem shows
+ []
+
+
+Underfull \hbox (badness 1077) in paragraph at lines 180--180
+\T5/ptm/m/n/13 an no-ti-fi-ca-tion er-ror.
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[11]
+Underfull \hbox (badness 10000) in paragraph at lines 224--224
+[]|\T5/ptm/m/n/13 Required fields are
+ []
+
+
+Underfull \hbox (badness 5475) in paragraph at lines 224--224
+[]|\T5/ptm/m/n/13 The Stripe pop up
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[12]
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[13]
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
+[]|\T5/ptm/m/n/13 Required fields are
+ []
+
+
+Underfull \hbox (badness 1371) in paragraph at lines 301--301
+\T5/ptm/m/n/13 and shows the er-ror
+ []
+
+
+Underfull \hbox (badness 1024) in paragraph at lines 332--332
+[]|\T5/ptm/m/n/13 The sys-tem shows a
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[14])
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[15]
+CHAPTER 3.
+(./Chapter/3_Methodology.tex
+Overfull \hbox (0.42554pt too wide) in paragraph at lines 4--5
+[]\T5/ptm/m/n/13 Building on the sys-tem re-quire-ments and five core chal-leng
+es iden-ti-fied in Chap-
+ []
+
+
+Overfull \hbox (3.71754pt too wide) in paragraph at lines 19--20
+\T5/ptm/m/n/13 hardware-level iso-la-tion, VMs in-cur heavy mem-ory foot-prints
+, sig-nif-i-cant CPU
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 32--32
+[]|\T5/ptm/b/n/13 Evaluation Met-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 32--32
+[]|\T5/ptm/b/n/13 Virtualization
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 32--32
+[]|\T5/ptm/b/n/13 Resource Over-
+ []
+
+
+Underfull \hbox (badness 4792) in paragraph at lines 32--32
+[]|\T5/ptm/m/n/13 Minimal ($\OMS/cmsy/m/n/12 ^^Y \OT1/cmr/m/n/12 20$\T5/ptm/m/n
+/13 --$\OT1/cmr/m/n/12 50$ \T5/ptm/m/n/13 MB
+ []
+
+
+Underfull \hbox (badness 1436) in paragraph at lines 32--32
+[]|\T5/ptm/m/n/13 High ($\OT1/cmr/m/n/12 1$\T5/ptm/m/n/13 --$\OT1/cmr/m/n/12 4$
+ \T5/ptm/m/n/13 GB RAM per
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 32--32
+[]|\T5/ptm/m/n/13 Full disk im-age
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 32--32
+[]|\T5/ptm/b/n/13 Orchestration
+ []
+
+
+Underfull \hbox (badness 2080) in paragraph at lines 32--32
+[]|\T5/ptm/m/n/13 Industry stan-dard (Ku-ber-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [16
+
+]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[17]
+Overfull \hbox (0.22061pt too wide) in paragraph at lines 64--65
+[]\T5/ptm/b/n/13 Configuration and Se-cret En-cap-su-la-tion\T5/ptm/m/n/13 : Se
+-curely man-ages and in-jects sen-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 77--77
+[]|\T5/ptm/b/n/13 HashiCorp No-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 77--77
+[]|\T5/ptm/m/n/13 Advanced
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 77--77
+[]|\T5/ptm/b/n/13 Ingress &
+ []
+
+
+Underfull \hbox (badness 4429) in paragraph at lines 77--77
+[]|\T5/ptm/m/n/13 Basic port map-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 77--77
+[]|\T5/ptm/m/n/13 Universal (EKS,
+ []
+
+
+Overfull \hbox (0.30855pt too wide) in paragraph at lines 91--92
+[]\T5/ptm/m/n/13 To sup-port the Database-per-Service pat-tern and mod-u-lar-it
+y re-quire-ments, Mon-
+ []
+
+
+Underfull \vbox (badness 2903) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[18]
+Overfull \hbox (0.23251pt too wide) in paragraph at lines 122--124
+\T5/ptm/m/n/13 ser-vice de-pen-den-cies as crit-i-cal re-quire-ments. In a syn-
+chronous REST-driven book-
+ []
+
+
+Underfull \vbox (badness 1917) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[19]
+Overfull \hbox (3.52155pt too wide) in paragraph at lines 128--129
+\T5/ptm/m/n/13 curely hold-ing un-ac-knowl-edged mes-sages in per-sis-tent stor
+-age dur-ing ser-vice down-
+ []
+
+
+Overfull \hbox (1.9496pt too wide) in paragraph at lines 133--134
+[]\T5/ptm/b/n/13 Apache Kafka\T5/ptm/m/n/13 : Of-fers high through-put, but in-
+tro-duces high ar-chi-tec-tural com-
+ []
+
+
+Overfull \hbox (4.43259pt too wide) in paragraph at lines 134--135
+\T5/ptm/m/n/13 com-plex con-fig-u-ra-tion re-quire-ments for stream per-sis-ten
+ce com-pared to NATS. 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 148--148
+[]|\T5/ptm/m/n/13 Pub/Sub +
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 148--148
+[]|\T5/ptm/m/n/13 Queue / Ex-
+ []
+
+
+Underfull \hbox (badness 2318) in paragraph at lines 148--148
+[]|\T5/ptm/b/n/13 Memory Foot-
+ []
+
+
+Underfull \hbox (badness 2409) in paragraph at lines 148--148
+[]|\T5/ptm/m/n/13 Ultra-low ($\OML/cmm/m/it/12 < \OT1/cmr/m/n/12 50$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 148--148
+[]|\T5/ptm/m/n/13 Distributed disk
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 148--148
+[]|\T5/ptm/m/n/13 Optional disk
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 148--148
+[]|\T5/ptm/b/n/13 Operational
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 148--148
+[]|\T5/ptm/m/n/13 High (JVM,
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[20]
+Overfull \hbox (15.82484pt too wide) in paragraph at lines 171--172
+\T5/ptm/m/n/13 ring cron job that queries Mon-goDB ev-ery minute for ex-pired o
+r-ders ($[] \OML/cmm/m/it/12 <
+ []
+
+
+Overfull \hbox (0.21983pt too wide) in paragraph at lines 172--173
+\T5/ptm/m/n/13 can sim-u-late de-layed queues us-ing mes-sage TTL and dead-lett
+er rout-ing. How-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/b/n/13 Redis +
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/b/n/13 MongoDB
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+\T5/ptm/b/n/13 Cron
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/b/n/13 RabbitMQ
+ []
+
+
+Underfull \hbox (badness 7558) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Yes (Re-dis
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Yes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+\T5/ptm/m/n/13 (database
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Yes (mes-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Millisecond
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Millisecond
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Periodic
+ []
+
+
+Underfull \hbox (badness 3792) in paragraph at lines 184--184
+\T5/ptm/m/n/13 (e.g., 60 s
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Variable /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+\T5/ptm/m/n/13 Head-of-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Low in-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+\T5/ptm/m/n/13 memory
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Periodic
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+\T5/ptm/m/n/13 heavy DB
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Moderate
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Native ex-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+\T5/ptm/m/n/13 po-nen-tial
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 184--184
+[]|\T5/ptm/m/n/13 Dead-letter
+ []
+
+
+Overfull \hbox (4.06554pt too wide) in paragraph at lines 189--190
+[]\T5/ptm/m/n/13 As demon-strated in Ta-ble []3.5[], Re-dis is se-lected be-cau
+se it pro-vides crash-resilient
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[21]
+<Figure/Transactional Outbox Pattern.png, id=1055, 708.6475pt x 274.02374pt>
+File: Figure/Transactional Outbox Pattern.png Graphic file (type png)
+<use Figure/Transactional Outbox Pattern.png>
+Package pdftex.def Info: Figure/Transactional Outbox Pattern.png  used on input
+ line 198.
+(pdftex.def)             Requested size: 341.43437pt x 132.02747pt.
+
+Overfull \hbox (4.09462pt too wide) in paragraph at lines 208--209
+[]\T5/ptm/b/n/13 Cleanup / Mark-ing\T5/ptm/m/n/13 : Once pub-lished, the back-g
+round pro-cess marks the record
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[22 <./Figure/Transactional Outbox Pattern.png>]
+Overfull \hbox (3.09282pt too wide) in paragraph at lines 229--230
+[]\T5/ptm/b/n/13 Atomic En-force-ment: \T5/ptm/m/n/13 Mon-goDB con-di-tional up
+-dates en-sure that only a newer
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[23]
+Overfull \hbox (23.65955pt too wide) in paragraph at lines 251--252
+[]\T5/ptm/b/n/13 NestJS\T5/ptm/m/n/13 : In-tro-duces un-nec-es-sary boil-er-pla
+te and re-flec-tion over-head for lightweight
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 265--265
+[]|\T5/ptm/m/n/11.86258 Low
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 265--265
+\T5/ptm/m/n/11.86258 ($\OMS/cmsy/m/n/12 ^^Y \OT1/cmr/m/n/12 50[]100$
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 265--265
+[]|\T5/ptm/m/n/11.86258 Moderate
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[24]
+Underfull \hbox (badness 10000) in paragraph at lines 311--311
+[]|\T5/ptm/m/n/11.86258 Free (VM
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 311--311
+[]|\T5/ptm/m/n/11.86258 Requires
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 311--311
+\T5/ptm/m/n/11.86258 ALB Con-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 311--311
+[]|\T5/ptm/m/n/11.86258 Requires
+ []
+
+
+Underfull \hbox (badness 3536) in paragraph at lines 311--311
+\T5/ptm/m/n/11.86258 Ingress Con-
+ []
+
+)
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[25]
+CHAPTER 4.
+(./Chapter/4_Experiment_evaluation.tex
+Underfull \hbox (badness 3291) in paragraph at lines 39--39
+[]|\T5/ptm/b/n/13 Concrete Re-spon-si-bil-ity and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+[]|\T5/ptm/m/n/13 Routes ex-ter-nal HTTP
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\T5/ptm/m/n/13 re-quests by URL path
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\T5/ptm/m/n/13 (\T5/pcr/m/n/13 /api/users/*\T5/ptm/m/n/13 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\T5/pcr/m/n/13 /api/flights/*\T5/ptm/m/n/13 , etc.)
+ []
+
+
+Underfull \hbox (badness 2980) in paragraph at lines 39--39
+\T5/ptm/m/n/13 vid-ing sep-a-rate in-ter-faces for
+ []
+
+
+Underfull \hbox (badness 6510) in paragraph at lines 39--39
+[]|\T5/ptm/m/n/13 Manages air-port data, flight
+ []
+
+
+Underfull \hbox (badness 1558) in paragraph at lines 39--39
+\T5/ptm/m/n/13 ticket avail-abil-ity (\T5/pcr/m/n/13 flights-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\T5/ptm/m/n/13 15-minute pay-ment win-
+ []
+
+
+Underfull \hbox (badness 1715) in paragraph at lines 39--39
+\T5/ptm/m/n/13 dows, and or-der can-cel-la-tions
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\T5/ptm/m/n/13 (\T5/pcr/m/n/13 orders-mongo\T5/ptm/m/n/13 , \T5/pcr/m/n/13 orde
+rs-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+[]|\T5/ptm/m/n/13 Processes Stripe pay-ment
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\T5/ptm/m/n/13 in-tents, web-hook call-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\T5/ptm/m/n/13 backs, and au-to-mated re-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\T5/ptm/m/n/13 funds (\T5/pcr/m/n/13 payments-mongo\T5/ptm/m/n/13 ,
+ []
+
+
+Underfull \hbox (badness 4144) in paragraph at lines 39--39
+[]|\T5/ptm/m/n/13 Purely event-driven con-sumer
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+[]|\T5/ptm/m/n/13 Private NPM pack-age
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\T5/ptm/m/n/13 (\T5/pcr/m/n/13 @mint1312-flight-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 39--39
+\T5/pcr/m/n/13 booking/common\T5/ptm/m/n/13 ) shar-ing
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [26
+
+]
+Overfull \hbox (3.12056pt too wide) in paragraph at lines 44--44
+ |[]\T5/ptm/b/n/13 Service-Level Ap-pli-ca-tion: Cus-tomized Lay-ered MVC-Servi
+ce Pat-
+ []
+
+
+Overfull \hbox (2.49269pt too wide) in paragraph at lines 45--46
+[]\T5/ptm/m/n/13 Each back-end mi-croser-vice (\T5/pcr/m/n/13 auth\T5/ptm/m/n/1
+3 , \T5/pcr/m/n/13 flights\T5/ptm/m/n/13 , \T5/pcr/m/n/13 or-ders\T5/ptm/m/n/13
+ , \T5/pcr/m/n/13 pay-ments\T5/ptm/m/n/13 , \T5/pcr/m/n/13 emails\T5/ptm/m/n/13
+ ,
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[27]
+Overfull \hbox (7.73462pt too wide) in paragraph at lines 54--55
+[]\T5/ptm/b/n/13 Service Layer (\T5/pcr/b/n/13 services/\T5/ptm/b/n/13 )\T5/ptm
+/m/n/13 : En-cap-su-lates busi-ness rules, trans-ac-tional work-
+ []
+
+
+Overfull \hbox (17.64061pt too wide) in paragraph at lines 56--57
+[]\T5/ptm/b/n/13 Model Layer (\T5/pcr/b/n/13 models/\T5/ptm/b/n/13 )\T5/ptm/m/n
+/13 : De-fines Type-Script in-ter-faces and Mon-goose schemas
+ []
+
+
+Overfull \hbox (31.86171pt too wide) in paragraph at lines 68--69
+\T5/pcr/m/n/13 or-ders\T5/ptm/m/n/13 , \T5/pcr/m/n/13 pay-ments\T5/ptm/m/n/13 ,
+ \T5/pcr/m/n/13 emails\T5/ptm/m/n/13 , and \T5/pcr/m/n/13 agent\T5/ptm/m/n/13 )
+ and one shared li-brary pack-age (\T5/pcr/m/n/13 common\T5/ptm/m/n/13 ). 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[28]
+<Figure/backend_package_diagram.png, id=1131, 1867.72781pt x 1687.05281pt>
+File: Figure/backend_package_diagram.png Graphic file (type png)
+<use Figure/backend_package_diagram.png>
+Package pdftex.def Info: Figure/backend_package_diagram.png  used on input line
+ 72.
+(pdftex.def)             Requested size: 426.79135pt x 385.49124pt.
+
+Overfull \hbox (15.98969pt too wide) in paragraph at lines 82--83
+\T5/ptm/m/n/13 by REST-facing ser-vices (\T5/pcr/m/n/13 auth\T5/ptm/m/n/13 , \T
+5/pcr/m/n/13 flights\T5/ptm/m/n/13 , \T5/pcr/m/n/13 or-ders\T5/ptm/m/n/13 , \T5
+/pcr/m/n/13 pay-ments\T5/ptm/m/n/13 , and \T5/pcr/m/n/13 agent\T5/ptm/m/n/13 ).
+
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[29 <./Figure/backend_package_diagram.png>]
+<Figure/frontend_package_diagram.png, id=1139, 1252.68pt x 1269.24188pt>
+File: Figure/frontend_package_diagram.png Graphic file (type png)
+<use Figure/frontend_package_diagram.png>
+Package pdftex.def Info: Figure/frontend_package_diagram.png  used on input lin
+e 95.
+(pdftex.def)             Requested size: 384.1096pt x 389.1808pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[30 <./Figure/frontend_package_diagram.png>]
+Overfull \hbox (14.2447pt too wide) in paragraph at lines 112--113
+[]\T5/ptm/m/n/13 Regarding de-pen-den-cies, \T5/pcr/m/n/13 pages \T5/ptm/m/n/13
+ de-pends on \T5/pcr/m/n/13 com-po-nents\T5/ptm/m/n/13 , \T5/pcr/m/n/13 types\T
+5/ptm/m/n/13 , and \T5/pcr/m/n/13 utils\T5/ptm/m/n/13 ,
+ []
+
+<Figure/agents_class_design.png, id=1147, 1785.67125pt x 980.16188pt>
+File: Figure/agents_class_design.png Graphic file (type png)
+<use Figure/agents_class_design.png>
+Package pdftex.def Info: Figure/agents_class_design.png  used on input line 127
+.
+(pdftex.def)             Requested size: 426.79135pt x 234.25656pt.
+
+Overfull \hbox (2.78061pt too wide) in paragraph at lines 132--133
+\T5/ptm/m/n/13 lis-ten-ers. Re-quests pass through \T5/pcr/m/n/13 routes\T5/ptm
+/m/n/13 , \T5/pcr/m/n/13 con-trollers\T5/ptm/m/n/13 , and \T5/pcr/m/n/13 ser-vi
+ces\T5/ptm/m/n/13 , where
+ []
+
+
+Overfull \hbox (2.01366pt too wide) in paragraph at lines 132--133
+\T5/pcr/m/n/13 chat-Ser-vice \T5/ptm/m/n/13 in-vokes \T5/pcr/m/n/13 Flight-Book
+ingA-gent \T5/ptm/m/n/13 and man-ages con-ver-sa-tion his-
+ []
+
+
+Overfull \hbox (4.79565pt too wide) in paragraph at lines 132--133
+\T5/ptm/m/n/13 fines a one-to-many com-po-si-tion be-tween \T5/pcr/m/n/13 User 
+\T5/ptm/m/n/13 and \T5/pcr/m/n/13 Chat-Ses-sion\T5/ptm/m/n/13 , while \T5/pcr/m
+/n/13 User-
+ []
+
+
+Overfull \hbox (23.87885pt too wide) in paragraph at lines 132--133
+\T5/pcr/m/n/13 Cre-at-edLis-tener \T5/ptm/m/n/13 ex-tends the com-mon NATS lis-
+tener and ag-gre-gates \T5/pcr/m/n/13 NatsWrap-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[31 <./Figure/agents_class_design.png>]
+<Figure/auth_class_design.png, id=1155, 2096.58281pt x 1289.56781pt>
+File: Figure/auth_class_design.png Graphic file (type png)
+<use Figure/auth_class_design.png>
+Package pdftex.def Info: Figure/auth_class_design.png  used on input line 139.
+(pdftex.def)             Requested size: 426.79135pt x 262.49377pt.
+
+Overfull \hbox (73.95566pt too wide) in paragraph at lines 144--145
+\T5/ptm/m/n/13 and busi-ness \T5/pcr/m/n/13 ser-vices\T5/ptm/m/n/13 , with shar
+ed mid-dle-ware han-dling val-i-da-tion and \T5/pcr/m/n/13 utils::Password
+ []
+
+
+Overfull \hbox (57.28885pt too wide) in paragraph at lines 144--145
+\T5/ptm/m/n/13 tend the com-mon NATS pub-lisher and use event con-tracts from \
+T5/pcr/m/n/13 com-mon::events::auth\T5/ptm/m/n/13 . 
+ []
+
+<Figure/common_class_design.png, id=1157, 2243.38126pt x 1174.3875pt>
+File: Figure/common_class_design.png Graphic file (type png)
+<use Figure/common_class_design.png>
+Package pdftex.def Info: Figure/common_class_design.png  used on input line 151
+.
+(pdftex.def)             Requested size: 426.79135pt x 223.40474pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[32 <./Figure/auth_class_design.png>]
+Overfull \hbox (14.62161pt too wide) in paragraph at lines 156--157
+[]\T5/ptm/m/n/13 The shared \T5/pcr/m/n/13 com-mon \T5/ptm/m/n/13 li-brary is o
+r-ga-nized into four sub-packages: \T5/pcr/m/n/13 events\T5/ptm/m/n/13 , \T5/pc
+r/m/n/13 types\T5/ptm/m/n/13 ,
+ []
+
+<Figure/emails_class_design.png, id=1166, 1213.53375pt x 823.57687pt>
+File: Figure/emails_class_design.png Graphic file (type png)
+<use Figure/emails_class_design.png>
+Package pdftex.def Info: Figure/emails_class_design.png  used on input line 163
+.
+(pdftex.def)             Requested size: 426.79135pt x 289.65112pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[33 <./Figure/common_class_design.png>]
+Overfull \hbox (25.43953pt too wide) in paragraph at lines 168--169
+\T5/pcr/m/n/13 start \T5/ptm/m/n/13 mod-ule ini-tial-izes NATS, reg-is-ters fou
+r event lis-ten-ers, and starts \T5/pcr/m/n/13 EmailSend-
+ []
+
+
+Overfull \hbox (7.81078pt too wide) in paragraph at lines 168--169
+\T5/pcr/m/n/13 Worker\T5/ptm/m/n/13 . These lis-ten-ers ex-tend the com-mon NAT
+S lis-tener, ag-gre-gate \T5/pcr/m/n/13 NatsWrap-
+ []
+
+
+Overfull \hbox (8.05872pt too wide) in paragraph at lines 168--169
+\T5/ptm/m/n/13 de-pends on the \T5/pcr/m/n/13 IEmailSer-vice \T5/ptm/m/n/13 in-
+ter-face, im-ple-mented by \T5/pcr/m/n/13 Re-sendE-mailSer-
+ []
+
+<Figure/flights_class_design.png, id=1174, 2267.47125pt x 1413.78188pt>
+File: Figure/flights_class_design.png Graphic file (type png)
+<use Figure/flights_class_design.png>
+Package pdftex.def Info: Figure/flights_class_design.png  used on input line 17
+5.
+(pdftex.def)             Requested size: 426.79135pt x 266.09737pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[34 <./Figure/emails_class_design.png>]
+<Figure/orders_class_design.png, id=1182, 2548.27031pt x 1386.68062pt>
+File: Figure/orders_class_design.png Graphic file (type png)
+<use Figure/orders_class_design.png>
+Package pdftex.def Info: Figure/orders_class_design.png  used on input line 187
+.
+(pdftex.def)             Requested size: 426.79135pt x 232.24135pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[35 <./Figure/flights_class_design.png>]
+<Figure/payments_class_design.png, id=1191, 2042.38031pt x 1504.11937pt>
+File: Figure/payments_class_design.png Graphic file (type png)
+<use Figure/payments_class_design.png>
+Package pdftex.def Info: Figure/payments_class_design.png  used on input line 1
+99.
+(pdftex.def)             Requested size: 426.79135pt x 314.29077pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[36 <./Figure/orders_class_design.png>]
+Overfull \hbox (29.75562pt too wide) in paragraph at lines 204--205
+\T5/ptm/m/n/13 pay-ment cre-ation, con-fir-ma-tion, web-hook pro-cess-ing, and 
+or-der lookup. The \T5/pcr/m/n/13 payment-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[37 <./Figure/payments_class_design.png>]
+<Figure/mockup_customer_home.png, id=1205, 1405.25pt x 877.2775pt>
+File: Figure/mockup_customer_home.png Graphic file (type png)
+<use Figure/mockup_customer_home.png>
+Package pdftex.def Info: Figure/mockup_customer_home.png  used on input line 24
+7.
+(pdftex.def)             Requested size: 362.77525pt x 226.46704pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[38]
+<Figure/mockup_seat_selection.png, id=1212, 1405.25pt x 939.51pt>
+File: Figure/mockup_seat_selection.png Graphic file (type png)
+<use Figure/mockup_seat_selection.png>
+Package pdftex.def Info: Figure/mockup_seat_selection.png  used on input line 2
+56.
+(pdftex.def)             Requested size: 362.77525pt x 242.53221pt.
+<Figure/mockup_order_payment.png, id=1213, 1405.25pt x 920.43875pt>
+File: Figure/mockup_order_payment.png Graphic file (type png)
+<use Figure/mockup_order_payment.png>
+Package pdftex.def Info: Figure/mockup_order_payment.png  used on input line 26
+5.
+(pdftex.def)             Requested size: 362.77525pt x 237.60901pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[39 <./Figure/mockup_customer_home.png> <./Figure/mockup_seat_selection.png>]
+<Figure/mockup_manager_flights.png, id=1221, 1405.25pt x 939.51pt>
+File: Figure/mockup_manager_flights.png Graphic file (type png)
+<use Figure/mockup_manager_flights.png>
+Package pdftex.def Info: Figure/mockup_manager_flights.png  used on input line 
+274.
+(pdftex.def)             Requested size: 362.77525pt x 242.53221pt.
+
+Underfull \vbox (badness 2556) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[40 <./Figure/mockup_order_payment.png> <./Figure/mockup_manager_flights.png>]
+<Figure/place_order_sd.png, id=1229, 2055.17813pt x 2008.50375pt>
+File: Figure/place_order_sd.png Graphic file (type png)
+<use Figure/place_order_sd.png>
+Package pdftex.def Info: Figure/place_order_sd.png  used on input line 291.
+(pdftex.def)             Requested size: 426.79135pt x 417.07857pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[41 <./Figure/place_order_sd.png>]
+<Figure/pay_order_sd.png, id=1238, 1930.96407pt x 1486.05188pt>
+File: Figure/pay_order_sd.png Graphic file (type png)
+<use Figure/pay_order_sd.png>
+Package pdftex.def Info: Figure/pay_order_sd.png  used on input line 303.
+(pdftex.def)             Requested size: 426.79135pt x 328.45168pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[42 <./Figure/pay_order_sd.png>]
+<Figure/create_flight_sd.png, id=1246, 1359.57938pt x 753.5653pt>
+File: Figure/create_flight_sd.png Graphic file (type png)
+<use Figure/create_flight_sd.png>
+Package pdftex.def Info: Figure/create_flight_sd.png  used on input line 315.
+(pdftex.def)             Requested size: 426.79135pt x 236.54643pt.
+
+Overfull \hbox (6.69087pt too wide) in paragraph at lines 320--321
+[]\T5/ptm/m/n/13 A man-ager sub-mits flight de-tails (\T5/pcr/m/n/13 flightNumb
+er\T5/ptm/m/n/13 , \T5/pcr/m/n/13 route\T5/ptm/m/n/13 , \T5/pcr/m/n/13 sched-ul
+e\T5/ptm/m/n/13 , \T5/pcr/m/n/13 rows\T5/ptm/m/n/13 ,
+ []
+
+
+Overfull \hbox (34.87755pt too wide) in paragraph at lines 320--321
+\T5/ptm/m/n/13 dates the in-put, saves the flight along with its gen-er-ated ti
+ck-ets, stores \T5/pcr/m/n/13 ticket:created
+ []
+
+
+Overfull \hbox (0.63478pt too wide) in paragraph at lines 320--321
+\T5/ptm/m/n/13 pub-lishes a \T5/pcr/m/n/13 ticket:created \T5/ptm/m/n/13 event 
+to NATS Jet-Stream for each gen-er-ated ticket,
+ []
+
+<Figure/cancel_flight_sd.png, id=1248, 2116.90875pt x 3318.3975pt>
+File: Figure/cancel_flight_sd.png Graphic file (type png)
+<use Figure/cancel_flight_sd.png>
+Package pdftex.def Info: Figure/cancel_flight_sd.png  used on input line 327.
+(pdftex.def)             Requested size: 426.79135pt x 668.98439pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[43 <./Figure/create_flight_sd.png>]
+Overfull \hbox (30.35178pt too wide) in paragraph at lines 332--334
+[]\T5/ptm/m/n/13 When a man-ager in-vokes \T5/pcr/m/n/13 DELETE /api/flights/{f
+lightId}\T5/ptm/m/n/13 , the \T5/pcr/m/n/13 flights
+ []
+
+
+Overfull \hbox (62.0476pt too wide) in paragraph at lines 332--334
+\T5/ptm/m/n/13 ser-vice marks the flight and all as-so-ci-ated tick-ets as \T5/
+pcr/m/n/13 can-celed\T5/ptm/m/n/13 , records \T5/pcr/m/n/13 ticket:canceled
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[44 <./Figure/cancel_flight_sd.png>]
+Overfull \hbox (70.30368pt too wide) in paragraph at lines 335--336
+\T5/ptm/m/n/13 and cus-tomer email no-ti-fi-ca-tion. If the re-fund fails, \T5/
+pcr/m/n/13 pay-ments \T5/ptm/m/n/13 emits \T5/pcr/m/n/13 payment:refund-
+ []
+
+
+Overfull \hbox (71.16173pt too wide) in paragraph at lines 335--336
+\T5/pcr/m/n/13 failed\T5/ptm/m/n/13 , and \T5/pcr/m/n/13 or-ders \T5/ptm/m/n/13
+ marks the or-der as \T5/pcr/m/n/13 refund-failed \T5/ptm/m/n/13 and emits \T5/
+pcr/m/n/13 order:refund-
+ []
+
+<Figure/agents_erd.png, id=1262, 329.23pt x 294.09875pt>
+File: Figure/agents_erd.png Graphic file (type png)
+<use Figure/agents_erd.png>
+Package pdftex.def Info: Figure/agents_erd.png  used on input line 347.
+(pdftex.def)             Requested size: 213.39568pt x 190.62788pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[45]
+Overfull \hbox (40.54558pt too wide) in paragraph at lines 353--354
+\T5/ptm/m/n/13 ver-i-fi-ca-tion codes while track-ing retry \T5/pcr/m/n/13 at-t
+empts \T5/ptm/m/n/13 and re-send cooldowns (\T5/pcr/m/n/13 lastSentAt\T5/ptm/m/
+n/13 ).
+ []
+
+
+Overfull \hbox (0.86967pt too wide) in paragraph at lines 353--354
+\T5/ptm/m/n/13 The \T5/pcr/m/n/13 out-boxes \T5/ptm/m/n/13 col-lec-tion stores 
+\T5/pcr/m/n/13 user:created \T5/ptm/m/n/13 and \T5/pcr/m/n/13 user:otp-requeste
+d
+ []
+
+<Figure/auth_erd.png, id=1269, 603.25375pt x 378.41376pt>
+File: Figure/auth_erd.png Graphic file (type png)
+<use Figure/auth_erd.png>
+Package pdftex.def Info: Figure/auth_erd.png  used on input line 357.
+(pdftex.def)             Requested size: 256.07741pt x 160.63028pt.
+<Figure/emails_erd.png, id=1271, 176.66pt x 107.40125pt>
+File: Figure/emails_erd.png Graphic file (type png)
+<use Figure/emails_erd.png>
+Package pdftex.def Info: Figure/emails_erd.png  used on input line 367.
+(pdftex.def)             Requested size: 128.0387pt x 77.84177pt.
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[46 <./Figure/agents_erd.png> <./Figure/auth_erd.png>]
+Overfull \hbox (66.06459pt too wide) in paragraph at lines 373--374
+\T5/ptm/m/n/13 mistic con-cur-rency \T5/pcr/m/n/13 ver-sion \T5/ptm/m/n/13 fiel
+d. Do-main events (\T5/pcr/m/n/13 ticket:created\T5/ptm/m/n/13 , \T5/pcr/m/n/13
+ ticket:updated\T5/ptm/m/n/13 ,
+ []
+
+<Figure/flights_erd.png, id=1281, 756.8275pt x 644.4075pt>
+File: Figure/flights_erd.png Graphic file (type png)
+<use Figure/flights_erd.png>
+Package pdftex.def Info: Figure/flights_erd.png  used on input line 377.
+(pdftex.def)             Requested size: 426.79135pt x 363.39278pt.
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[47 <./Figure/emails_erd.png> <./Figure/flights_erd.png>]
+<Figure/orders_erd.png, id=1292, 795.97375pt x 494.84875pt>
+File: Figure/orders_erd.png Graphic file (type png)
+<use Figure/orders_erd.png>
+Package pdftex.def Info: Figure/orders_erd.png  used on input line 387.
+(pdftex.def)             Requested size: 426.79135pt x 265.32666pt.
+<Figure/payments_erd.png, id=1294, 900.36375pt x 343.2825pt>
+File: Figure/payments_erd.png Graphic file (type png)
+<use Figure/payments_erd.png>
+Package pdftex.def Info: Figure/payments_erd.png  used on input line 397.
+(pdftex.def)             Requested size: 426.79135pt x 162.72563pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[48 <./Figure/orders_erd.png (PNG copy)>]
+Underfull \hbox (badness 10000) in paragraph at lines 427--427
+[]|\T5/pcr/m/n/11.86258 @stripe/stripe-js \T5/ptm/m/n/11.86258 9.17.0, \T5/pcr/
+m/n/11.86258 @stripe/react-
+ []
+
+
+Underfull \hbox (badness 7203) in paragraph at lines 451--451
+[]|\T5/ptm/m/n/11.86258 NATS Server 2.10 with Jet-Stream (\T5/pcr/m/n/11.86258 
+nats:2.10-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[49 <./Figure/payments_erd.png>]
+Overfull \hbox (18.8497pt too wide) in paragraph at lines 463--464
+[]\T5/ptm/b/n/13 Six Back-end Mi-croser-vices (\T5/pcr/b/n/13 auth\T5/ptm/b/n/1
+3 , \T5/pcr/b/n/13 flights\T5/ptm/b/n/13 , \T5/pcr/b/n/13 or-ders\T5/ptm/b/n/13
+ , \T5/pcr/b/n/13 pay-ments\T5/ptm/b/n/13 , \T5/pcr/b/n/13 emails\T5/ptm/b/n/13
+ ,
+ []
+
+
+Overfull \hbox (6.79716pt too wide) in paragraph at lines 467--468
+[]\T5/ptm/b/n/13 Shared NPM Li-brary (\T5/pcr/b/n/13 @mint1312-flight-booking/c
+ommon\T5/ptm/b/n/13 )\T5/ptm/m/n/13 : A ver-
+ []
+
+
+Overfull \hbox (33.05855pt too wide) in paragraph at lines 469--470
+[]\T5/ptm/b/n/13 Kubernetes In-fras-truc-ture (\T5/pcr/b/n/13 infra\T5/ptm/b/n/
+13 )\T5/ptm/m/n/13 : Declar-a-tive man-i-fests for lo-cal Kind/Skaffold
+ []
+
+
+Overfull \hbox (2.21754pt too wide) in paragraph at lines 516--516
+[]|\T5/ptm/b/n/11.86258 Component| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Identity &
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 Ac-cess Ser-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Handles au-then-ti-ca-tion,
+ []
+
+
+Underfull \hbox (badness 3138) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 OTP email ver-i-fi-ca-tion,
+ []
+
+
+Underfull \hbox (badness 2285) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 pass-word hash-ing, JWT
+ []
+
+
+Underfull \hbox (badness 2762) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 ses-sions, and user pro-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Flight Cat-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 a-log &
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 In-ven-tory
+ []
+
+
+Underfull \hbox (badness 1668) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Manages air-ports, flight
+ []
+
+
+Underfull \hbox (badness 1400) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 sched-ules, cabin con-fig-
+ []
+
+
+Underfull \hbox (badness 7888) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 u-ra-tions, ticket gen-er-a-
+ []
+
+
+Underfull \hbox (badness 1616) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 tion, flight search, can-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Reservation
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 & Or-der
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 Life-cy-cle
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Manages seat reser-va-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 tions, pre-vents double-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 booking, sched-ules
+ []
+
+
+Underfull \hbox (badness 1824) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 pay-ment ex-pi-ra-tion, and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 co-or-di-nates or-der and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Integrates Stripe pay-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 ments and web-hooks,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 pro-cesses au-to-mated
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 re-funds through back-
+ []
+
+
+Overfull \hbox (2.91072pt too wide) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Asynchronous
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 No-ti-fi-ca-tion
+ []
+
+
+Underfull \hbox (badness 4927) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Synchronizes user con-
+ []
+
+
+Underfull \hbox (badness 3407) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 trans-ac-tional emails via
+ []
+
+
+Underfull \hbox (badness 4048) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 Re-send us-ing a Redis-
+ []
+
+
+Underfull \hbox (badness 3449) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 tional As-sis-
+ []
+
+
+Underfull \hbox (badness 5345) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 chat-bot with multi-turn
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 his-tory and tools for
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Shared Ker-
+ []
+
+
+Underfull \hbox (badness 2213) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Provides shared au-then-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 4 sub-packages; ver-sion
+ []
+
+
+Underfull \hbox (badness 2726) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Web Pre-sen-
+ []
+
+
+Underfull \hbox (badness 1590) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 ta-tion Ap-pli-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Provides cus-tomer and
+ []
+
+
+Underfull \hbox (badness 1975) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 man-ager in-ter-faces, seat
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Orchestration
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 & De-ploy-
+ []
+
+
+Underfull \hbox (badness 5245) in paragraph at lines 516--516
+[]|\T5/ptm/m/n/11.86258 Defines Ku-ber-netes re-
+ []
+
+
+Underfull \hbox (badness 4303) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 con-fig-u-ra-tions for lo-cal
+ []
+
+
+Underfull \hbox (badness 1484) in paragraph at lines 516--516
+\T5/ptm/m/n/11.86258 Ingress over-lays, Skaf-fold
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[50]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[51]
+<Figure/customer_home_page.png, id=1322, 2569.6pt x 1367.1075pt>
+File: Figure/customer_home_page.png Graphic file (type png)
+<use Figure/customer_home_page.png>
+Package pdftex.def Info: Figure/customer_home_page.png  used on input line 551.
+
+(pdftex.def)             Requested size: 362.77525pt x 192.99998pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[52]
+<Figure/customer_flight_details_page.png, id=1329, 2569.6pt x 1367.1075pt>
+File: Figure/customer_flight_details_page.png Graphic file (type png)
+<use Figure/customer_flight_details_page.png>
+Package pdftex.def Info: Figure/customer_flight_details_page.png  used on input
+ line 561.
+(pdftex.def)             Requested size: 362.77525pt x 192.99998pt.
+<Figure/customer_stripe_page.png, id=1331, 2569.6pt x 1367.1075pt>
+File: Figure/customer_stripe_page.png Graphic file (type png)
+<use Figure/customer_stripe_page.png>
+Package pdftex.def Info: Figure/customer_stripe_page.png  used on input line 57
+1.
+(pdftex.def)             Requested size: 362.77525pt x 192.99998pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[53 <./Figure/customer_home_page.png> <./Figure/customer_flight_details_page.pn
+g>]
+<Figure/manager_create_flight_page.png, id=1343, 2569.6pt x 1367.1075pt>
+File: Figure/manager_create_flight_page.png Graphic file (type png)
+<use Figure/manager_create_flight_page.png>
+Package pdftex.def Info: Figure/manager_create_flight_page.png  used on input l
+ine 581.
+(pdftex.def)             Requested size: 362.77525pt x 192.99998pt.
+<Figure/manager_update_flight_page.png, id=1345, 2569.6pt x 1367.1075pt>
+File: Figure/manager_update_flight_page.png Graphic file (type png)
+<use Figure/manager_update_flight_page.png>
+Package pdftex.def Info: Figure/manager_update_flight_page.png  used on input l
+ine 591.
+(pdftex.def)             Requested size: 362.77525pt x 192.99998pt.
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[54 <./Figure/customer_stripe_page.png> <./Figure/manager_create_flight_page.pn
+g>]
+Overfull \hbox (12.28156pt too wide) in paragraph at lines 601--602
+[]\T5/ptm/m/n/13 To en-sure func-tional cor-rect-ness, trans-ac-tional in-tegri
+ty, and re-li-able asyn-chronous
+ []
+
+
+Overfull \hbox (39.17989pt too wide) in paragraph at lines 606--607
+\T5/ptm/m/n/13 send, are re-placed with Jest mocks un-der \T5/pcr/m/n/13 src/__
+mocks__/\T5/ptm/m/n/13 . A shared \T5/pcr/m/n/13 signin(role)
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[55 <./Figure/manager_update_flight_page.png>]
+Underfull \hbox (badness 7685) in paragraph at lines 657--657
+[]|\T5/pcr/m/n/10.83347 POST /api/flights \T5/ptm/m/n/10.83347 with-
+ []
+
+
+Underfull \hbox (badness 2042) in paragraph at lines 657--657
+[]|\T5/pcr/m/n/10.83347 400 Bad Re-quest\T5/ptm/m/n/10.83347 ; re-quest val-i-d
+a-
+ []
+
+
+Underfull \hbox (badness 7203) in paragraph at lines 657--657
+[]|\T5/pcr/m/n/10.83347 400 Bad Re-quest\T5/ptm/m/n/10.83347 ; ref-er-en-tial i
+n-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 657--657
+[]|\T5/ptm/m/n/10.83347 Invalid rows, columns
+ []
+
+
+Underfull \hbox (badness 6995) in paragraph at lines 657--657
+\T5/ptm/m/n/10.83347 ($[] \OT1/cmr/m/n/10.95 [1\OML/cmm/m/it/10.95 ; \OT1/cmr/m
+/n/10.95 26]$\T5/ptm/m/n/10.83347 ), cabin tiers, or
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 657--657
+[]|\T5/pcr/m/n/10.83347 400 Bad Re-quest\T5/ptm/m/n/10.83347 ; in-valid cabin
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 657--657
+[]|\T5/ptm/m/n/10.83347 Valid man-ager re-quest for
+ []
+
+
+Underfull \hbox (badness 1275) in paragraph at lines 657--657
+[]|\T5/ptm/m/n/10.83347 Valid re-quest with-out op-tional
+ []
+
+
+Underfull \hbox (badness 2119) in paragraph at lines 698--698
+[]|\T5/ptm/m/n/10.83347 Unauthenticated re-quest, miss-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 698--698
+[]|\T5/pcr/m/n/10.83347 400 Bad Re-quest\T5/ptm/m/n/10.83347 ; book-ing re-
+ []
+
+
+Underfull \hbox (badness 1681) in paragraph at lines 698--698
+[]|\T5/pcr/m/n/10.83347 400 Bad Re-quest\T5/ptm/m/n/10.83347 ; book-ing cut-off
+
+ []
+
+
+Underfull \hbox (badness 1292) in paragraph at lines 698--698
+[]|\T5/pcr/m/n/10.83347 400 Bad Re-quest\T5/ptm/m/n/10.83347 ; double-booking
+ []
+
+
+Underfull \hbox (badness 7649) in paragraph at lines 698--698
+[]|\T5/pcr/m/n/10.83347 201 Cre-ated\T5/ptm/m/n/10.83347 ; re-leased ticket be-
+
+ []
+
+
+Underfull \hbox (badness 5592) in paragraph at lines 698--698
+[]|\T5/pcr/m/n/10.83347 401 Unau-tho-rized \T5/ptm/m/n/10.83347 or \T5/pcr/m/n/
+10.83347 400 Bad
+ []
+
+
+Underfull \hbox (badness 1527) in paragraph at lines 698--698
+[]|\T5/ptm/m/n/10.83347 State + White-
+ []
+
+
+Underfull \hbox (badness 1527) in paragraph at lines 698--698
+[]|\T5/ptm/m/n/10.83347 State + White-
+ []
+
+
+Underfull \hbox (badness 4726) in paragraph at lines 698--698
+[]|\T5/ptm/m/n/10.83347 Cancel a paid or \T5/pcr/m/n/10.83347 Re-fund-
+ []
+
+
+Underfull \hbox (badness 6708) in paragraph at lines 698--698
+\T5/pcr/m/n/10.83347 Failed \T5/ptm/m/n/10.83347 or-der, or a flight-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[56]
+Underfull \hbox (badness 3291) in paragraph at lines 730--730
+[]|\T5/ptm/m/n/10.83347 Missing or in-valid \T5/pcr/m/n/10.83347 stripe-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 730--730
+[]|\T5/pcr/m/n/10.83347 400 Bad Re-quest\T5/ptm/m/n/10.83347 ; forged web-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 730--730
+[]|\T5/ptm/m/n/10.83347 Unsupported event, miss-ing
+ []
+
+
+Underfull \hbox (badness 6876) in paragraph at lines 730--730
+[]|\T5/ptm/m/n/10.83347 State (Idem-po-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 730--730
+[]|\T5/ptm/m/n/10.83347 Duplicate \T5/pcr/m/n/10.83347 pay-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 730--730
+\T5/pcr/m/n/10.83347 ment_intent.succeeded
+ []
+
+
+Underfull \hbox (badness 3838) in paragraph at lines 730--730
+[]|\T5/pcr/m/n/10.83347 200 OK\T5/ptm/m/n/10.83347 ; per-sists Pay-ment and one
+
+ []
+
+
+Underfull \hbox (badness 4024) in paragraph at lines 730--730
+\OML/cmm/m/it/10.95 v[]$\T5/ptm/m/n/10.83347 ) or out-of-order ($\OML/cmm/m/it/
+10.95 v >
+ []
+
+
+Underfull \hbox (badness 1596) in paragraph at lines 730--730
+[]|\T5/ptm/m/n/10.83347 Duplicates are ac-knowl-edged and ig-
+ []
+
+
+Underfull \hbox (badness 1527) in paragraph at lines 730--730
+[]|\T5/ptm/m/n/10.83347 State + White-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 730--730
+[]|\T5/pcr/m/n/10.83347 TicketCanceledListener
+ []
+
+
+Underfull \hbox (badness 1189) in paragraph at lines 730--730
+\T5/ptm/m/n/10.83347 pro-cesses valid events for un-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 730--730
+\T5/ptm/m/n/10.83347 re-served, un-paid, paid, and
+ []
+
+
+Underfull \hbox (badness 3019) in paragraph at lines 730--730
+\T5/ptm/m/n/10.83347 the event; emits \T5/pcr/m/n/10.83347 or-der:canceled
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 730--730
+[]|\T5/ptm/m/n/10.83347 Refund pro-cess-ing from
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 730--730
+\T5/pcr/m/n/10.83347 order:awaiting-refund
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[57]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[58]
+Underfull \hbox (badness 6608) in paragraph at lines 780--780
+[]|\T5/ptm/m/n/11.86258 DigitalOcean Ku-ber-netes (DOKS), clus-ter \T5/pcr/m/n/
+11.86258 flight-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 780--780
+[]|\T5/ptm/m/n/11.86258 Container Reg-istry &
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 780--780
+[]|\T5/ptm/m/n/11.86258 Docker Hub (\T5/pcr/m/n/11.86258 mint1312/*\T5/ptm/m/n/
+11.86258 ), built on \T5/pcr/m/n/11.86258 node:22-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 780--780
+\T5/pcr/m/n/11.86258 alpine\T5/ptm/m/n/11.86258 , \T5/pcr/m/n/11.86258 redis:7.
+4-alpine\T5/ptm/m/n/11.86258 , \T5/pcr/m/n/11.86258 nats:2.10-
+ []
+
+
+Underfull \hbox (badness 4726) in paragraph at lines 780--780
+[]|\T5/ptm/m/n/11.86258 External En-try-point &
+ []
+
+
+Underfull \hbox (badness 1158) in paragraph at lines 780--780
+[]|\T5/ptm/m/n/11.86258 DigitalOcean Cloud Load Bal-ancer $\OMS/cmsy/m/n/12 !$ 
+\T5/ptm/m/n/11.86258 Ingress-NGINX
+ []
+
+
+Overfull \hbox (19.2516pt too wide) in paragraph at lines 788--789
+\T5/ptm/m/n/13 man-i-fests in \T5/pcr/m/n/13 in-fra/k8s/ \T5/ptm/m/n/13 and the
+ pro-duc-tion Ingress con-fig-u-ra-tion in \T5/pcr/m/n/13 infra/k8s-
+ []
+
+
+Underfull \vbox (badness 2495) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[59]
+Overfull \hbox (13.5579pt too wide) in paragraph at lines 801--802
+\T5/ptm/m/n/13 vices and the Next.js fron-tend. The AI agent also com-mu-ni-cat
+es with \T5/pcr/m/n/13 flights-
+ []
+
+
+Overfull \hbox (0.1166pt too wide) in paragraph at lines 829--830
+\T5/ptm/m/n/13 and pro-duc-tion con-fig-u-ra-tions, syn-chro-niz-ing clus-ter r
+e-sources with the repos-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[60])
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[61]
+CHAPTER 5.
+(./Chapter/5_Solution_contribution.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [62
+
+]
+Overfull \hbox (10.35754pt too wide) in paragraph at lines 28--29
+[]\T5/ptm/m/n/13 Second, \T5/ptm/b/n/13 Database-per-Service with Lo-cal Data C
+opies \T5/ptm/m/n/13 re-moves shared database
+ []
+
+
+Overfull \hbox (8.79752pt too wide) in paragraph at lines 30--31
+[]\T5/ptm/m/n/13 Third, \T5/ptm/b/n/13 Event-Driven Work-flows \T5/ptm/m/n/13 c
+on-nect ser-vices asyn-chronously through NATS
+ []
+
+
+Underfull \hbox (badness 3668) in paragraph at lines 48--48
+[]|\T5/ptm/b/n/11.86258 Implemented Mi-croser-vices
+ []
+
+
+Underfull \hbox (badness 2261) in paragraph at lines 48--48
+\T5/ptm/m/n/11.86258 email or AI mod-ule brings
+ []
+
+
+Underfull \hbox (badness 6608) in paragraph at lines 48--48
+[]|\T5/ptm/m/n/11.86258 Shared database locks and
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+[]|\T5/ptm/b/n/11.86258 Service Avail-abil-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 48--48
+[]|\T5/ptm/m/n/11.86258 Each ser-vice and NATS
+ []
+
+
+Underfull \hbox (badness 1194) in paragraph at lines 48--48
+\T5/ptm/m/n/11.86258 worker group can be scaled
+ []
+
+
+Underfull \hbox (badness 3590) in paragraph at lines 48--48
+[]|\T5/ptm/m/n/11.86258 One large test suite; ev-ery
+ []
+
+
+Underfull \hbox (badness 1077) in paragraph at lines 48--48
+\T5/ptm/m/n/11.86258 small change re-quires a full
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[63]
+Overfull \hbox (5.09264pt too wide) in paragraph at lines 74--75
+[]\T5/ptm/m/n/13 Each ser-vice that pub-lishes events (\T5/pcr/m/n/13 auth\T5/p
+tm/m/n/13 , \T5/pcr/m/n/13 flights\T5/ptm/m/n/13 , \T5/pcr/m/n/13 or-ders\T5/pt
+m/m/n/13 , and \T5/pcr/m/n/13 pay-ments\T5/ptm/m/n/13 )
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[64]
+Underfull \hbox (badness 1062) in paragraph at lines 109--109
+[]|\T5/ptm/b/n/11.86258 Database save fails
+ []
+
+
+Underfull \hbox (badness 5519) in paragraph at lines 109--109
+[]|\T5/ptm/m/n/11.86258 MongoDB trans-ac-tion rolls
+ []
+
+
+Underfull \hbox (badness 3568) in paragraph at lines 109--109
+\T5/ptm/m/n/11.86258 back; no out-box record is
+ []
+
+
+Underfull \hbox (badness 4378) in paragraph at lines 109--109
+\T5/pcr/m/n/11.86258 out-boxes \T5/ptm/m/n/11.86258 ta-ble un-til the
+ []
+
+
+Underfull \hbox (badness 4132) in paragraph at lines 109--109
+[]|\T5/ptm/m/n/11.86258 Old data in $\OML/cmm/m/it/12 v[]$ \T5/ptm/m/n/11.86258
+ over-writes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 109--109
+[]|$\OML/cmm/m/it/12 v[]$ \T5/ptm/m/n/11.86258 is re-jected with
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 109--109
+\T5/pcr/m/n/11.86258 msg.nak()\T5/ptm/m/n/11.86258 ; $\OML/cmm/m/it/12 v[]$ \T5
+/ptm/m/n/11.86258 is ap-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 109--109
+[]|\T5/ptm/b/n/11.86258 Duplicate
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 109--109
+\T5/ptm/b/n/11.86258 event de-liv-ered
+ []
+
+
+Underfull \hbox (badness 1231) in paragraph at lines 109--109
+\T5/ptm/m/n/11.86258 risk-ing du-pli-cate re-funds or
+ []
+
+
+Underfull \hbox (badness 1769) in paragraph at lines 109--109
+\T5/ptm/m/n/11.86258 al-ready pro-cessed and calls
+ []
+
+
+Underfull \vbox (badness 3690) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[65]
+Overfull \hbox (5.31493pt too wide) in paragraph at lines 130--131
+\T5/ptm/m/n/13 built and pub-lished to NPM as \T5/pcr/m/n/13 @mint1312-flight-b
+ooking/common\T5/ptm/m/n/13 . Writ-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+[]|\T5/ptm/b/n/11.86258 Error Classes
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+[]|\T5/ptm/m/n/11.86258 Removes 28 du-pli-cate
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+\T5/ptm/m/n/11.86258 files; keeps er-ror re-
+ []
+
+
+Underfull \hbox (badness 1442) in paragraph at lines 155--155
+\T5/ptm/m/n/11.86258 sponses iden-ti-cal across
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+[]|\T5/ptm/b/n/11.86258 Middlewares
+ []
+
+
+Overfull \hbox (7.51373pt too wide) in paragraph at lines 155--155
+\T5/ptm/m/n/11.86258 (\T5/pcr/m/n/11.86258 middlewares/\T5/ptm/m/n/11.86258 )| 
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+[]|\T5/ptm/m/n/11.86258 Removes 20 du-pli-cate
+ []
+
+
+Underfull \hbox (badness 5133) in paragraph at lines 155--155
+[]|\T5/ptm/m/n/11.86258 Checks event types at
+ []
+
+
+Underfull \hbox (badness 1215) in paragraph at lines 155--155
+\T5/ptm/m/n/11.86258 com-pile time across 13
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 155--155
+[]|\T5/ptm/b/n/11.86258 Status Enums
+ []
+
+
+Underfull \hbox (badness 4403) in paragraph at lines 155--155
+\T5/ptm/m/n/11.86258 flight, and re-fund sta-
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[66]
+Overfull \hbox (54.39168pt too wide) in paragraph at lines 172--173
+\T5/ptm/m/n/13 must reach the right mi-croser-vice through a sin-gle do-main (\
+T5/pcr/m/n/13 flight-booking.shop\T5/ptm/m/n/13 )
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[67]
+Overfull \hbox (16.3018pt too wide) in paragraph at lines 186--187
+\T5/ptm/m/n/13 (\T5/pcr/m/n/13 node:22-alpine\T5/ptm/m/n/13 , \T5/pcr/m/n/13 re
+dis:7.4-alpine\T5/ptm/m/n/13 , \T5/pcr/m/n/13 nats:2.10-alpine\T5/ptm/m/n/13 ) 
+to keep
+ []
+
+
+Overfull \hbox (33.37064pt too wide) in paragraph at lines 187--188
+[]\T5/ptm/b/n/13 Kubernetes Se-crets\T5/ptm/m/n/13 : Sen-si-tive keys (\T5/pcr/
+m/n/13 jwt-secret\T5/ptm/m/n/13 , \T5/pcr/m/n/13 stripe-secret\T5/ptm/m/n/13 , 
+\T5/pcr/m/n/13 resend-
+ []
+
+
+Overfull \hbox (43.3639pt too wide) in paragraph at lines 193--194
+[]\T5/ptm/m/n/13 The plat-form was de-ployed to DOKS and made avail-able at \T5
+/pcr/m/n/13 flight-booking.shop\T5/ptm/m/n/13 .
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[68]
+Overfull \hbox (9.12267pt too wide) in paragraph at lines 216--217
+[]\T5/ptm/m/n/13 Managing seven ap-pli-ca-tion con-tain-ers (\T5/pcr/m/n/13 aut
+h\T5/ptm/m/n/13 , \T5/pcr/m/n/13 flights\T5/ptm/m/n/13 , \T5/pcr/m/n/13 or-ders
+\T5/ptm/m/n/13 , \T5/pcr/m/n/13 pay-ments\T5/ptm/m/n/13 ,
+ []
+
+
+Overfull \hbox (7.27966pt too wide) in paragraph at lines 229--230
+\T5/ptm/m/n/13 watch only their own folder (for ex-am-ple, \T5/pcr/m/n/13 paths
+: ["or-ders/**"]\T5/ptm/m/n/13 ). When
+ []
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[69]
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+[]|\T5/ptm/b/n/11.86258 CI Test Work-flows
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\T5/ptm/m/n/11.86258 (\T5/pcr/m/n/11.86258 tests-*.yml\T5/ptm/m/n/11.86258 , 6
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+[]|\T5/pcr/m/n/11.86258 pull_request \T5/ptm/m/n/11.86258 on
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\T5/ptm/m/n/11.86258 (\T5/pcr/m/n/11.86258 deploy-*.yml\T5/ptm/m/n/11.86258 , 7
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+[]|\T5/pcr/m/n/11.86258 push \T5/ptm/m/n/11.86258 to \T5/pcr/m/n/11.86258 main 
+\T5/ptm/m/n/11.86258 on
+ []
+
+
+Underfull \hbox (badness 2707) in paragraph at lines 254--254
+[]|\T5/ptm/m/n/11.86258 Zero-downtime up-dates in 1--2
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+[]|\T5/ptm/b/n/11.86258 CD In-fra Work-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\T5/ptm/b/n/11.86258 flow \T5/ptm/m/n/11.86258 (\T5/pcr/m/n/11.86258 deploy-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 254--254
+\T5/pcr/m/n/11.86258 manifests.yml\T5/ptm/m/n/11.86258 , 1
+ []
+
+)
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[70]
+CHAPTER 6.
+(./Chapter/6_Conclusion.tex
+Overfull \hbox (17.70497pt too wide) in paragraph at lines 18--19
+[]\T5/ptm/b/n/13 Shared NPM Li-brary\T5/ptm/m/n/13 : Pub-lished \T5/pcr/m/n/13 
+@mint1312-flight-booking/common
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [71
+
+]
+Overfull \hbox (5.25156pt too wide) in paragraph at lines 26--27
+[]\T5/ptm/b/n/13 Testing Scope\T5/ptm/m/n/13 : Au-to-mated tests only cover fiv
+e back-end ser-vices. The \T5/pcr/m/n/13 agents
+ []
+
+
+Overfull \hbox (9.60664pt too wide) in paragraph at lines 27--28
+[]\T5/ptm/b/n/13 Database Setup and Ob-serv-abil-ity\T5/ptm/m/n/13 : Al-though 
+\T5/pcr/m/n/13 Per-sis-tentVol-ume-Claim\T5/ptm/m/n/13 s
+ []
+
+
+Overfull \hbox (13.06462pt too wide) in paragraph at lines 45--46
+[]\T5/ptm/b/n/13 Multi-Passenger and Multi-Leg Book-ings\T5/ptm/m/n/13 : Up-dat
+e the \T5/pcr/m/n/13 or-ders \T5/ptm/m/n/13 and \T5/pcr/m/n/13 flights
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[72])
+
+Package fancyhdr Warning: \headheight is too small (10.0pt): 
+(fancyhdr)                Make it at least 15.59995pt, for example:
+(fancyhdr)                \setlength{\headheight}{15.59995pt}.
+(fancyhdr)                You might also make \topmargin smaller:
+(fancyhdr)                \addtolength{\topmargin}{-5.59995pt}.
+
+[73]
+Overfull \hbox (8.50772pt too wide) in paragraph at lines 317--317
+\T5/ptm/m/it/13 work for node.js\T5/ptm/m/n/13 , 2024. Ac-cessed: Mar. 15, 2026
+. [On-line]. Avail-able: []$\T5/pcr/m/n/13 https :
+ []
+
+
+Overfull \hbox (44.43591pt too wide) in paragraph at lines 317--317
+\T5/ptm/m/n/13 Ac-cessed: Mar. 15, 2026. [On-line]. Avail-able: []$\T5/pcr/m/n/
+13 https : / / docs . digitalocean .
+ []
+
+
+Overfull \hbox (4.10371pt too wide) in paragraph at lines 317--317
+\T5/ptm/m/n/13 2026. [On-line]. Avail-able: []$\T5/pcr/m/n/13 https : / / marti
+nfowler . com / articles /
+ []
+
+
+Overfull \hbox (3.11739pt too wide) in paragraph at lines 317--317
+[]\T5/ptm/m/n/13 B. Burns, B. Grant, D. Op-pen-heimer, E. Brewer, and J. Wilkes
+, ``Borg, omega,
+ []
+
+
+Package glossaries Warning: No \printnoidxglossary or \printnoidxglossaries
+ found. (Remove \makenoidxglossaries if you don't want any glossaries.)
+This document will not have a glossary.
+
+[74
+
+] (./main.aux)
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-03-20>
+ ***********
+
+
+LaTeX Font Warning: Size substitutions with differences
+(Font)              up to 1.0pt have occurred.
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: There were multiply-defined labels.
+
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: A469DDD180528C326FA8815939A0947A;23673.
+
+Package biblatex Warning: Please (re)run BibTeX on the file(s):
+(biblatex)                main
+(biblatex)                and rerun LaTeX afterwards.
+
+Package logreq Info: Writing requests to 'main.run.xml'.
+\openout1 = `main.run.xml'.
+
+ ) 
+Here is how much of TeX's memory you used:
+ 34633 strings out of 467363
+ 649621 string characters out of 5419001
+ 1552794 words of memory out of 6000000
+ 62757 multiletter control sequences out of 15000+600000
+ 698941 words of font info for 119 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 108i,18n,107p,2505b,1286s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/tex
+mf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/share/texlive/texmf-dist
+/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/pub
+lic/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/urw
+vn/ucrb8v.pfb></usr/share/texlive/texmf-dist/fonts/type1/vntex/urwvn/ucrr8v.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/vntex/urwvn/utmb8v.pfb></usr/share/
+texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-d
+ist/fonts/type1/vntex/urwvn/utmr8v.pfb></usr/share/texlive/texmf-dist/fonts/typ
+e1/vntex/urwvn/utmri8v.pfb>
+Output written on main.pdf (88 pages, 4026659 bytes).
+PDF statistics:
+ 1681 PDF objects out of 1728 (max. 8388607)
+ 1371 compressed objects within 14 object streams
+ 419 named destinations out of 1000 (max. 500000)
+ 1062 words of extra memory for PDF output out of 10000 (max. 10000000)
+

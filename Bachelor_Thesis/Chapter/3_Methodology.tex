@@ -217,7 +217,7 @@ This pattern guaranties that business mutations and outbound events are coupled 
 Optimistic Concurrency Control (OCC) is a concurrency management technique that detects conflicting updates using version numbers. Instead of locking records, it allows operations to proceed and validates their versions before applying changes.
 
 \subsection{Problem-Solution Mapping to Chapter 2 Requirements}
-Our application follows the Database-per-service pattern. As discussed in Section \ref{subsection:2.4}, maintaining data consistency across microservices is essential.
+Our application follows the Database-per-service pattern. As discussed in Section \ref{section:2.4}, maintaining data consistency across microservices is essential.
 
 As described in Section \ref{sec:3.4_nats}, NATS JetStream provides At-Least-Once Delivery but does not guarantee the order in which events are processed. For example, when a flight ticket is updated twice, the \texttt{flights} service publishes two events to the \texttt{orders} service. Due to network delays or processing failures, the older event may arrive after the newer one, potentially overwriting the latest ticket price with an outdated value.
 
@@ -276,7 +276,7 @@ As shown in Table \ref{tab:backend_comparison}, Express.js with TypeScript provi
 Continuous Integration and Continuous Deployment (CI/CD) automate code testing, building, and release pipelines. \textbf{GitHub Actions} is an event-driven automation platform that uses declarative YAML configurations to execute testing, container building, and deployment tasks within ephemeral virtual runners.
 
 \subsection{Problem-Solution Mapping to Chapter 2 Requirements}
-\ref{section:2.1.3} emphasized Deployability and Maintainability. In a microservices architecture with multiple independent deployable services, manually executing unit tests, building Docker containers, tagging releases, and executing cluster deployments is unsustainable and prone to human error.
+\ref{subsection:2.1.3} emphasized Deployability and Maintainability. In a microservices architecture with multiple independent deployable services, manually executing unit tests, building Docker containers, tagging releases, and executing cluster deployments is unsustainable and prone to human error.
 
 GitHub Actions resolves this through dedicated multi-workflow automation:
 \begin{itemize}
